@@ -1,0 +1,19 @@
+[
+ {"type":"cover2","glow":"pink","gpos":"85% 8%","kicker":"Antes de hacer tu web","kcol":"l","fig":"3 FUGAS",
+  "figsize":{"ig":190,"tt":160},
+  "title":"Una web bonita no vende si no sabes [[dónde se te van]] los clientes",
+  "sub":"Por eso primero diagnosticamos y después diseñamos. Estas 3 fugas se ven desde afuera."},
+ {"type":"step","kicker":"Fuga 01","ghost":"01","title":"Un botón de WhatsApp [[sin mensaje listo]]",
+  "why":"El cliente toca, se abre el chat en blanco y no sabe qué escribir. Muchos lo cierran ahí mismo.",
+  "foot":"Un mensaje precargado le ahorra el primer paso."},
+ {"type":"step","kicker":"Fuga 02","ghost":"02","title":"Lo básico [[escondido]]",
+  "why":"Qué vendes, cuánto cuesta, dónde estás y a qué hora abres. Si hay que buscarlo, el cliente se va al de al lado.",
+  "foot":"Lo que más preguntan va arriba, no al final."},
+ {"type":"step","kicker":"Fuga 03","ghost":"03","title":"No saber [[cuántos llegan]]",
+  "why":"Sin medir, no sabes si la web te trae clientes o solo está ahí. Visitas, mensajes y llamadas: eso se puede contar.",
+  "foot":"Lo que no se mide no se puede mejorar."},
+ {"type":"close","glow":"lime","gpos":"10% 0%","kicker":"Sitio REX · lanzamiento · 5 cupos","kcol":"l",
+  "title":"Tu web con diagnóstico por [[$249.990]] + IVA",
+  "sub":"Solo para los primeros 5 negocios (normal $349.990 + IVA). Incluye AFV completo, 3 competidores, Google conectado y medición. Pago en 3 partes.",
+  "cta":"¿Quieres saber más? Escríbeme por WhatsApp: +56 9 3561 3004"}
+]
