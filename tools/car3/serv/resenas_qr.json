@@ -1,0 +1,20 @@
+[
+ {"type":"cover2","glow":"pink","gpos":"85% 8%","kicker":"Ficha de Google","kcol":"l","fig":"3 PASOS",
+  "figsize":{"ig":190,"tt":160},
+  "title":"Cómo sumar [[reseñas reales]] sin rogar ni regalar nada",
+  "sub":"Antes de elegir dónde ir, la gente lee lo que dicen otros. Que tu local tenga qué mostrar.",
+  "src":"Fuente: Ayuda de Perfil de Empresa en Google"},
+ {"type":"step","kicker":"Paso 01","ghost":"01","title":"Saca tu [[enlace y QR]] oficial",
+  "why":"Google te da un enlace y un código QR para pedir reseñas, desde tu perfil: Leer reseñas → Consigue más reseñas.",
+  "foot":"El QR se descarga desde el computador, no desde el celular."},
+ {"type":"step","kicker":"Paso 02","ghost":"02","title":"Pídela en el [[momento justo]]",
+  "why":"Cuando el cliente se va contento: QR en el mesón, en la boleta o al final del chat de WhatsApp.",
+  "foot":"Un pedido corto y en persona funciona mejor que un cartel genérico."},
+ {"type":"step","kicker":"Paso 03","ghost":"03","title":"Nunca [[a cambio]] de descuentos",
+  "why":"Google prohíbe ofrecer productos o descuentos a cambio de reseñas: lo trata como interacción falsa.",
+  "foot":"Y responde todas, buenas y malas: muestra que escuchas."},
+ {"type":"close","glow":"lime","gpos":"10% 0%","kicker":"Ficha de Google · lista para vender","kcol":"l",
+  "title":"Que te encuentre [[el que ya te busca]]",
+  "sub":"Tu ficha completa con horario, fotos, categorías y QR de reseñas por $29.990 + IVA. Antes, gratis: te muestro 2-3 fugas de tu ficha.",
+  "cta":"¿Quieres saber más? Escríbeme por WhatsApp: +56 9 3561 3004"}
+]
