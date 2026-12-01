@@ -1,0 +1,20 @@
+[
+ {"type":"cover2","glow":"pink","gpos":"85% 8%","kicker":"Ficha de Google","kcol":"l","fig":"3 TIPOS",
+  "figsize":{"ig":190,"tt":160},
+  "title":"Las fotos que [[Google recomienda]] para que te elijan",
+  "sub":"En Maps la gente compara locales mirando fotos. Si no hay, elige al de al lado.",
+  "src":"Fuente: Ayuda de Perfil de Empresa en Google"},
+ {"type":"step","kicker":"Foto 01","ghost":"01","title":"[[Fachada]] desde la calle",
+  "why":"Google sugiere al menos 3 fotos exteriores, desde cada lado por donde llega el cliente y a distintas horas.",
+  "foot":"Que el que viene caminando reconozca tu local al tiro."},
+ {"type":"step","kicker":"Foto 02","ghost":"02","title":"Cómo se ve [[por dentro]]",
+  "why":"Al menos 3 del interior: cómo se siente estar adentro como cliente, el ambiente.",
+  "foot":"Luz natural y orden. Nada de fotos oscuras de celular."},
+ {"type":"step","kicker":"Foto 03","ghost":"03","title":"Lo que [[más vendes]]",
+  "why":"Al menos 3 de tus productos o servicios más pedidos, bien iluminados. Google pide que muestren la realidad, sin filtros exagerados ni IA.",
+  "foot":"JPG o PNG, ideal 720 x 720 px o más."},
+ {"type":"close","glow":"lime","gpos":"10% 0%","kicker":"Ficha de Google · con 8 fotos","kcol":"l",
+  "title":"Que te elijan [[antes de llegar]]",
+  "sub":"Tu ficha completa con horario, categorías, QR de reseñas y 8 fotos profesionales por $44.990 + IVA (sin fotos: $29.990 + IVA). Antes, gratis: 2-3 fugas de tu ficha.",
+  "cta":"¿Quieres saber más? Escríbeme por WhatsApp: +56 9 3561 3004"}
+]
