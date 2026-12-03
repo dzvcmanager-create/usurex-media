@@ -1,0 +1,19 @@
+[
+ {"type":"cover2","glow":"pink","gpos":"85% 8%","kicker":"Restoranes y cafés","kcol":"l","fig":"3 COSAS",
+  "figsize":{"ig":190,"tt":160},
+  "title":"Tu carta también va [[en Google]]",
+  "sub":"Este verano el turista elige dónde comer desde Maps. Si no ve tu carta, entra al de al lado."},
+ {"type":"step","kicker":"Cosa 01","ghost":"01","title":"El [[enlace a tu carta]]",
+  "why":"Google te deja poner la dirección web donde se ve tu menú. El cliente la abre directo desde tu ficha.",
+  "foot":"Fuente: Ayuda de Perfil de Empresa en Google."},
+ {"type":"step","kicker":"Cosa 02","ghost":"02","title":"Platos con [[precio]]",
+  "why":"En tu perfil puedes cargar platos con descripción y precio. Sin precio, muchos ni preguntan.",
+  "foot":"Los cambios tardan entre 24 y 48 horas en verse."},
+ {"type":"step","kicker":"Cosa 03","ghost":"03","title":"Fotos de tus [[mejores platos]]",
+  "why":"Google recomienda sumar fotos de la carta y de tus mejores platos. La comida se elige primero con los ojos.",
+  "foot":"Fotos reales, con buena luz. Nada de imágenes de internet."},
+ {"type":"close","glow":"lime","gpos":"10% 0%","kicker":"Pack local · comida","kcol":"l",
+  "title":"Que te elijan [[antes de llegar]]",
+  "sub":"Ficha de Google, 10 fotos de tus platos y carta digital hasta 25 productos con QR para las mesas. $89.990 + IVA.",
+  "cta":"¿Quieres saber más? Escríbeme por WhatsApp: +56 9 3561 3004"}
+]
