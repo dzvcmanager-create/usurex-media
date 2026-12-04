@@ -1,0 +1,19 @@
+[
+ {"type":"cover2","glow":"pink","gpos":"85% 8%","kicker":"Fugas de venta","kcol":"l","fig":"3 FUGAS",
+  "figsize":{"ig":190,"tt":160},
+  "title":"Lo que tu cliente ve [[antes de escribirte]]",
+  "sub":"Te revisa desde el celular en segundos. Si algo no cuadra, se va sin avisar."},
+ {"type":"step","kicker":"Fuga 01","ghost":"01","title":"Ficha sin [[botón de sitio]]",
+  "why":"Google muestra el botón 'Sitio web' solo si cargas la dirección. Sin él, el que quiere ver más no tiene dónde.",
+  "foot":"Se agrega desde tu Perfil de Empresa en Google."},
+ {"type":"step","kicker":"Fuga 02","ghost":"02","title":"Instagram sin [[cómo escribirte]]",
+  "why":"Bio sin WhatsApp, sin dirección y sin horario. El cliente tiene que adivinar, y no adivina: busca otro.",
+  "foot":"Un enlace directo a WhatsApp con mensaje listo ayuda."},
+ {"type":"step","kicker":"Fuga 03","ghost":"03","title":"Web que [[no dice precios]]",
+  "why":"Si tiene que preguntar todo, muchos ni preguntan. Un 'desde $' ya filtra y da confianza.",
+  "foot":"No hace falta la lista completa: basta un rango."},
+ {"type":"close","glow":"lime","gpos":"10% 0%","kicker":"AFV express · gratis","kcol":"l",
+  "title":"Te muestro [[tus 3 fugas]]",
+  "sub":"Reviso tu ficha, Instagram o web y te digo qué arreglar, en 1 página. Ficha de Google desde $29.990 + IVA · Sitio Express $99.990 + IVA.",
+  "cta":"¿Quieres saber más? Escríbeme por WhatsApp: +56 9 3561 3004"}
+]
