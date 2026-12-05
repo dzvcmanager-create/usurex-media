@@ -1,0 +1,19 @@
+[
+ {"type":"cover2","glow":"pink","gpos":"85% 8%","kicker":"Tu ficha de Google","kcol":"l","fig":"3 NÚMEROS",
+  "figsize":{"ig":170,"tt":140},
+  "title":"¿Te están encontrando? Tu ficha [[ya te lo dice]]",
+  "sub":"Google te muestra gratis cuántos te vieron y qué hicieron. Casi nadie lo revisa."},
+ {"type":"step","kicker":"Número 01","ghost":"01","title":"[[Vistas]] de tu perfil",
+  "why":"Cuántas personas vieron tu ficha en Google y Maps. Si son pocas, el problema es que no te encuentran.",
+  "foot":"Fuente: Ayuda de Perfil de Empresa en Google."},
+ {"type":"step","kicker":"Número 02","ghost":"02","title":"[[Búsquedas]] que te mostraron",
+  "why":"Las palabras que usó la gente para llegar a ti. Te dice si te buscan por tu nombre o por lo que vendes.",
+  "foot":"Se actualiza a inicios de cada mes."},
+ {"type":"step","kicker":"Número 03","ghost":"03","title":"Llamadas, [[clics]] e indicaciones",
+  "why":"Lo que hicieron después de verte. Muchas vistas y pocos clics al sitio: algo no los convence o no tienes web.",
+  "foot":"Requiere ficha verificada."},
+ {"type":"close","glow":"lime","gpos":"10% 0%","kicker":"Ficha + sitio · con diagnóstico","kcol":"l",
+  "title":"Que te encuentre [[el que ya te busca]]",
+  "sub":"Ficha de Google lista desde $29.990 + IVA. Sitio Express de 1 página en 5 días por $99.990 + IVA, con AFV express incluido.",
+  "cta":"¿Quieres saber más? Escríbeme por WhatsApp: +56 9 3561 3004"}
+]
