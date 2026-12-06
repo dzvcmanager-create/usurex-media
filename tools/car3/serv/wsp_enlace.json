@@ -1,0 +1,19 @@
+[
+ {"type":"cover2","glow":"pink","gpos":"85% 8%","kicker":"WhatsApp que vende","kcol":"l","fig":"3 PASOS",
+  "figsize":{"ig":170,"tt":145},
+  "title":"Tu botón de WhatsApp [[con mensaje listo]]",
+  "sub":"Gratis y en 5 minutos. El cliente toca una vez y ya te está escribiendo."},
+ {"type":"step","kicker":"Paso 01","ghost":"01","title":"Tu [[enlace directo]]",
+  "why":"wa.me/ seguido de tu número completo con código de país: sin +, sin ceros al inicio, sin espacios ni guiones.",
+  "foot":"Fuente: Ayuda de WhatsApp, 'Cómo usar la función de clic para chatear'."},
+ {"type":"step","kicker":"Paso 02","ghost":"02","title":"Agrega el [[mensaje listo]]",
+  "why":"Al final del enlace suma ?text= y tu frase, por ejemplo 'Hola, vengo de la web, quiero cotizar'. El chat ya no se abre en blanco.",
+  "foot":"Si llega 'vengo de la web', sabes de dónde vino."},
+ {"type":"step","kicker":"Paso 03","ghost":"03","title":"Ponlo [[donde te buscan]]",
+  "why":"En tu web, en la bio de Instagram y como QR en el mesón. WhatsApp Business genera el QR con mensaje predeterminado.",
+  "foot":"Un enlace distinto por lugar: así mides cuál trae más."},
+ {"type":"close","glow":"lime","gpos":"10% 0%","kicker":"Sitio Express · listo en 5 días","kcol":"l",
+  "title":"Una web que [[te trae mensajes]]",
+  "sub":"1 página con lo que vendes, ubicación, horario y WhatsApp con mensaje listo. Incluye AFV express. $99.990 + IVA, solo 5 cupos al mes.",
+  "cta":"¿Quieres saber más? Escríbeme por WhatsApp: +56 9 3561 3004"}
+]
