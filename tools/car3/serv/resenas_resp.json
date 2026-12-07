@@ -1,0 +1,19 @@
+[
+ {"type":"cover2","glow":"pink","gpos":"85% 8%","kicker":"Reseñas que venden","kcol":"l","fig":"3 REGLAS",
+  "figsize":{"ig":170,"tt":145},
+  "title":"Cómo responder reseñas [[sin perder clientes]]",
+  "sub":"Tu respuesta la lee el próximo cliente, no solo el que opinó."},
+ {"type":"step","kicker":"Regla 01","ghost":"01","title":"Breve y [[amable]]",
+  "why":"Google pide responder con amabilidad y profesionalismo, de forma breve y sencilla. Tus respuestas son públicas.",
+  "foot":"Fuente: Ayuda de Perfil de Empresa en Google."},
+ {"type":"step","kicker":"Regla 02","ghost":"02","title":"La mala, [[rápido y honesto]]",
+  "why":"Responde lo antes posible, pide disculpas si corresponde y comunícate con honestidad. Puedes invitarlo a seguir la conversación en privado.",
+  "foot":"Fuente: Ayuda de Perfil de Empresa en Google."},
+ {"type":"step","kicker":"Regla 03","ghost":"03","title":"Sin [[regalos a cambio]]",
+  "why":"Ofrecer descuentos o regalos por una reseña, o para que borren una negativa, está estrictamente prohibido. Y nunca compartas datos privados del cliente.",
+  "foot":"Fuente: Ayuda de Perfil de Empresa en Google."},
+ {"type":"close","glow":"lime","gpos":"10% 0%","kicker":"Ficha de Google · $29.990 + IVA","kcol":"l",
+  "title":"Que te elija el que [[ya te está buscando]]",
+  "sub":"Ficha completa con horario, fotos, categorías y QR de reseñas. Antes, gratis: AFV express con 2-3 fugas visibles de tu ficha.",
+  "cta":"¿Quieres saber más? Escríbeme por WhatsApp: +56 9 3561 3004"}
+]
