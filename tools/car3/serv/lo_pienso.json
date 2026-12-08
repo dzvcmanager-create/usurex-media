@@ -1,0 +1,19 @@
+[
+ {"type":"cover2","glow":"pink","gpos":"85% 8%","kicker":"Ventas","kcol":"l","fig":"3 RAZONES",
+  "figsize":{"ig":170,"tt":145},
+  "title":"\"Lo voy a pensar\" [[no siempre es un no]]",
+  "sub":"Muchas veces es una duda que nadie le respondió a tiempo."},
+ {"type":"step","kicker":"Razón 01","ghost":"01","title":"No vio [[cuánto cuesta]]",
+  "why":"Si tiene que preguntar el precio, se lo lleva para la casa y compara. Un precio o un 'desde' a la vista corta esa duda.",
+  "foot":"El que llega sabiendo el precio, llega más decidido."},
+ {"type":"step","kicker":"Razón 02","ghost":"02","title":"No vio [[pruebas]]",
+  "why":"Fotos reales del local y del trabajo, y reseñas de otros clientes. Sin eso, elegirte se siente como un riesgo.",
+  "foot":"La confianza se decide antes de escribirte."},
+ {"type":"step","kicker":"Razón 03","ghost":"03","title":"No sabe [[cómo seguir]]",
+  "why":"Si reservar o comprar le pide varios pasos, lo deja para después. Y después llega otro negocio primero.",
+  "foot":"Un botón de WhatsApp con mensaje listo: un toque y está conversando."},
+ {"type":"close","glow":"lime","gpos":"10% 0%","kicker":"Sitio Express · listo en 5 días","kcol":"l",
+  "title":"Una página que [[responde antes de que pregunten]]",
+  "sub":"Precios, fotos, reseñas, ubicación y WhatsApp con mensaje listo en 1 página. Incluye AFV express. $99.990 + IVA, 5 cupos al mes.",
+  "cta":"¿Quieres saber más? Escríbeme por WhatsApp: +56 9 3561 3004"}
+]
