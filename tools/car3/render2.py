@@ -37,11 +37,11 @@ def slide(s, i, n, fmt):
     if s["type"] == "cover":
         body = f'''<div class="chat">{"".join(bubble(b) for b in s["chat"])}</div>
         <div class="bottom">{kick}<h1 class="big">{hl(s["title"])}</h1>
-        <p class="sub">{hl(s["sub"])}</p><div class="swipe">DESLIZA &nbsp;&nbsp; →</div></div>'''
+        <p class="sub">{hl(s["sub"])}</p><div class="swipe">{html.escape(s.get("swipe","DESLIZA")) if s.get("swipe","DESLIZA") else ""} &nbsp;&nbsp; →</div></div>'''
     elif s["type"] == "cover2":
         fig = f'<div class="fig" style="font-size:{s.get("figsize",{"ig":250,"tt":210})[fmt]}px">{hl(s["fig"])}</div>' if s.get("fig") else ""
         body = f'''<div class="spacer"></div>{kick}{fig}<h1 class="big c2">{hl(s["title"])}</h1>
-        <p class="sub">{hl(s["sub"])}</p><div class="swipe">DESLIZA &nbsp;&nbsp; →</div>'''
+        <p class="sub">{hl(s["sub"])}</p><div class="swipe">{html.escape(s.get("swipe","DESLIZA")) if s.get("swipe","DESLIZA") else ""} &nbsp;&nbsp; →</div>'''
     elif s["type"] == "step":
         quote = f'<div class="bub in q"><div>{hl(s["quote"])}</div><div class="tm">{html.escape(s.get("qtime","cliente"))}</div></div>' if s.get("quote") else ""
         why = f'<p class="why">{hl(s["why"])}</p>' if s.get("why") else ""
