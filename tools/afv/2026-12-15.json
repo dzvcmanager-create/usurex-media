@@ -1,0 +1,138 @@
+[
+ {
+  "slug": "nina-bar",
+  "nombre": "Nina Bar Restaurant",
+  "meta": "Viña del Mar · 4,5 ★ en Google · 802 reseñas",
+  "gancho": "802 personas ya te evaluaron. El problema no es que no te busquen: [[es lo que encuentran.]]",
+  "fugas": [
+   {
+    "t": "El botón «Sitio web» lleva a Instagram",
+    "d": "El que te encuentra en Google no ve carta, precios ni cómo reservar en un toque: tiene que escarbar entre posts.",
+    "fix": "Carta digital con precios y WhatsApp para reservar, enlazada desde la ficha."
+   },
+   {
+    "t": "No hay carta enlazada",
+    "d": "La sección de menú solo muestra fotos. En verano, el que compara precios elige al local que muestra su carta.",
+    "fix": "Carta digital con precios + QR en las mesas."
+   },
+   {
+    "t": "El horario confunde",
+    "d": "El mismo día aparece dos veces: el domingo dice «12–6 PM» y «12–2 AM». El que quiere ir de noche no sabe si está abierto.",
+    "fix": "Un solo horario claro por día en la ficha de Google."
+   }
+  ],
+  "oferta": {
+   "titulo": "Pack local comida",
+   "detalle": "Ficha de Google completa, 10 fotos de tus platos y carta digital (hasta 25 productos) con QR para las mesas.",
+   "precio": "$89.990 + IVA"
+  },
+  "fuente": "Fuente: ficha pública en Wanderlog (datos de Google Maps)"
+ },
+ {
+  "slug": "empanadas-emilu",
+  "nombre": "Empanadas Emilú",
+  "meta": "Viña del Mar · 4,5 ★ en Google · 272 reseñas",
+  "gancho": "272 reseñas con 4,5: la gente te recomienda. Pero el que te busca por primera vez [[se topa con esto:]]",
+  "fugas": [
+   {
+    "t": "El botón «Sitio web» lleva a Instagram",
+    "d": "Para saber qué empanadas hay y cuánto cuestan, el cliente tiene que revisar posts. El que tiene hambre ahora no espera.",
+    "fix": "Carta digital con precios enlazada desde la ficha."
+   },
+   {
+    "t": "No aparece una página propia",
+    "d": "En tu ficha no hay un enlace a una carta ni a un pedido directo: todo depende de que el cliente te escriba y espere respuesta.",
+    "fix": "Carta con precios y botón de WhatsApp con mensaje listo."
+   }
+  ],
+  "oferta": {
+   "titulo": "Pack local comida",
+   "detalle": "Ficha de Google completa, 10 fotos de tus productos y carta digital (hasta 25 productos) con QR.",
+   "precio": "$89.990 + IVA"
+  },
+  "fuente": "Fuente: ficha pública en Wanderlog (datos de Google Maps)"
+ },
+ {
+  "slug": "el-faro-empanadas",
+  "nombre": "El Faro Empanadas",
+  "meta": "Concón · 4,1 ★ en Google · 101 reseñas",
+  "gancho": "En verano la Av. Borgoño se llena de gente eligiendo dónde comer en el celular. [[Esto es lo que ven de ti:]]",
+  "fugas": [
+   {
+    "t": "El botón «Sitio web» no lleva a tu local",
+    "d": "En tu ficha, ese botón abre una búsqueda de Google, no una página de El Faro. El que toca ahí se pierde.",
+    "fix": "Enlazar tu propia carta desde la ficha."
+   },
+   {
+    "t": "No se ve la carta ni los precios",
+    "d": "El que está a una cuadra compara en el celular. Si no ve qué empanadas hay y cuánto cuestan, sigue de largo.",
+    "fix": "Carta digital con precios y QR."
+   },
+   {
+    "t": "Sin Instagram enlazado",
+    "d": "No aparecen fotos recientes de tus empanadas para antojar al que te está mirando.",
+    "fix": "10 fotos de tus productos en la ficha."
+   }
+  ],
+  "oferta": {
+   "titulo": "Pack local comida",
+   "detalle": "Ficha de Google completa, 10 fotos de tus empanadas y carta digital (hasta 25 productos) con QR.",
+   "precio": "$89.990 + IVA"
+  },
+  "fuente": "Fuente: ficha pública en Spinach Guide (datos de Google Maps)"
+ },
+ {
+  "slug": "trisquel-concon",
+  "nombre": "Trisquel Café y Pastelería",
+  "meta": "Concón · 4,9 ★ en Google · 85 reseñas",
+  "gancho": "4,9 es nota de excelencia. Pero hoy tu ficha [[manda a parte de tus clientes a otro perfil.]]",
+  "fugas": [
+   {
+    "t": "El botón «Sitio web» lleva a otra cuenta",
+    "d": "En tu ficha, ese botón abre el Instagram @macagu, no @trisquelcl: el que te busca termina en otro perfil.",
+    "fix": "Corregir el enlace de la ficha (se hace en minutos)."
+   },
+   {
+    "t": "No aparece una página propia",
+    "d": "Sin carta enlazada, el que busca pastelería saludable en Concón no ve qué tienes ni cuánto cuesta antes de ir.",
+    "fix": "Carta con precios enlazada desde la ficha."
+   },
+   {
+    "t": "Tu nota merece más reseñas",
+    "tipo": "oportunidad",
+    "d": "85 reseñas con 4,9. Más reseñas le dan confianza al que te está comparando con otro café.",
+    "fix": "Pedirlas con un QR de reseñas en el mesón."
+   }
+  ],
+  "oferta": {
+   "titulo": "Ficha de Google",
+   "detalle": "Enlace corregido, ficha completa y botón de WhatsApp. Con 8 fotos de tus productos: $44.990 + IVA.",
+   "precio": "desde $29.990 + IVA"
+  },
+  "fuente": "Fuente: ficha pública en Spinach Guide (datos de Google Maps)"
+ },
+ {
+  "slug": "cafe-entre-cerros",
+  "nombre": "Café Entre Cerros",
+  "meta": "Cerro Alegre, Valparaíso · 4,5 ★ en Google · 828 reseñas",
+  "gancho": "828 reseñas: eres de los cafés más evaluados del cerro. Pero el turista que te encuentra en Google [[choca con esto:]]",
+  "fugas": [
+   {
+    "t": "El botón «Sitio web» lleva a Facebook",
+    "d": "El turista ve un muro de publicaciones, no la carta ni los precios. Y muchos ni siquiera usan Facebook.",
+    "fix": "Carta digital con precios enlazada desde la ficha."
+   },
+   {
+    "t": "Tus fotos quedan a dos pasos",
+    "d": "El enlace principal va a Facebook y no a tu Instagram (@entrecerrosvalparaiso), que es donde están las fotos que antojan.",
+    "fix": "10 fotos actualizadas directo en la ficha de Google."
+   }
+  ],
+  "oferta": {
+   "titulo": "Pack local comida",
+   "detalle": "Ficha de Google completa, 10 fotos y carta digital (hasta 25 productos) con QR para las mesas.",
+   "precio": "$89.990 + IVA"
+  },
+  "fuente": "Fuente: ficha pública en Spinach Guide (datos de Google Maps)"
+ }
+]
