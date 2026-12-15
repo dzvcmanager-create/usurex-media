@@ -3,7 +3,7 @@
 import sys,subprocess,pathlib
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
-    b=p.chromium.launch();g=b.new_page(viewport={'width':1080,'height':1920});g.goto('file://'+str(pathlib.Path(sys.argv[1]).resolve()))
+    b=p.chromium.launch();g=b.new_page(viewport={'width':1080,'height':1920});g.goto('file://'+str(pathlib.Path(sys.argv[1]).resolve()));g.wait_for_load_state('load')
     g.evaluate("()=>Promise.all(['A','U'].map(f=>document.fonts.load('60px '+f)).concat(['600','800'].map(w=>document.fonts.load(w+' 40px I'))))")
     if sys.argv[2]=='--foto':
         for t in sys.argv[3].split(','): g.evaluate(f'draw({t})');g.screenshot(path=f'{sys.argv[4]}/f{t}.jpg',type='jpeg',quality=85)

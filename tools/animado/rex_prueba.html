@@ -1,0 +1,30 @@
+<meta charset=utf-8><style>
+@font-face{font-family:A;src:url(../afv/fonts/anton-latin-400-normal.woff2)}@font-face{font-family:U;src:url(../afv/fonts/unbounded-latin-800-normal.woff2)}
+@font-face{font-family:I;font-weight:600;src:url(../afv/fonts/inter-tight-latin-600-normal.woff2)}@font-face{font-family:I;font-weight:800;src:url(../afv/fonts/inter-tight-latin-800-normal.woff2)}
+*{margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#0d0d0c;position:relative}
+#f{position:absolute;inset:0}#c{position:absolute;inset:0}#r{position:absolute;left:-60px;top:760px;width:1200px;height:1200px;transform-origin:50% 60%}
+#r img{position:absolute;inset:0;width:100%;height:100%}#j{transform-origin:64.6% 35.1%}
+.t{position:absolute;left:84px;white-space:nowrap;transform-origin:0 70%}.u{font:800 66px U;color:#F3F0E9}.a{font:400 178px/1 A}
+#b{position:absolute;inset:0;background:#fff}</style>
+<div id=f></div><div id=c><div id=r><img src=rex/fondo.png><img id=y src=rex/rayos.png><img id=j src=rex/mandibula.png><img src=rex/superior.png><img id=x src=rex/equis.png></div></div><div id=T></div><div id=b></div>
+<script>
+const $=i=>document.getElementById(i),cl=x=>Math.min(1,Math.max(0,x)),pr=(t,a,d)=>cl((t-a)/d),back=x=>x<=0?0:x>=1?1:1+2.4*Math.pow(x-1,3)+1.4*Math.pow(x-1,2);
+// sílabas [inicio, fuerza]: en el video final salen del audio real
+const S=[[.75,.9],[.93,.6],[1.1,.7],[1.28,1],[1.55,.6],[1.72,.6],[1.9,1],[3.0,.8],[3.17,.7],[3.36,.9],[3.55,.7],[3.75,.8],[3.95,.6],[4.15,.7],[4.4,1],[4.62,.8],[4.85,1]];
+const P='#ED0A84',L='#C6EA12',W=[[.75,2.75,[['u','¿SABES',205,.75],['u','POR QUÉ',290,.95],['a','SE VAN?',385,1.5,P]]],[2.95,9,[['u','LES DISTE',185,2.95],['a','SOLO UN',268,3.5,L],['a','NÚMERO.',462,4.35,P]]]];
+const G=[.28,1.9,4.4];
+function draw(t){
+ let a=0;for(const [s,k] of S){const u=(t-s)/.2;if(u>0&&u<1)a=Math.max(a,k*Math.sin(Math.PI*Math.pow(u,.75)))}
+ if(t<.62)a=t>.25?1:.2; const fin=pr(t,5.15,.25);a=Math.max(a,fin*.9);
+ $('j').style.transform=`rotate(${(1-a)*15.5}deg)`;
+ const e=back(pr(t,.0,.42));let q=0;for(const g of G){const u=t-g;if(u>=0&&u<.45)q=Math.max(q,1-u/.45)}
+ const sx=q*Math.sin(t*97)*20,sy=q*Math.cos(t*83)*18;
+ $('c').style.transform=`translate(${sx}px,${sy}px)`;
+ $('r').style.transform=`translateY(${(1-e)*1300+Math.sin(t*2.2)*9-a*10}px) scale(${1+q*.05+pr(t,2.9,2.2)*.05}) rotate(${Math.sin(t*1.7)*1.2-a*1.6}deg)`;
+ const fl=.25+.75*Math.abs(Math.sin(t*9)*Math.sin(t*5.3));$('y').style.cssText=`mix-blend-mode:screen;opacity:${Math.max(fl*.7,q)};filter:blur(${4+q*8}px) brightness(1.5)`;
+ const lx=Math.max(q,Math.pow(Math.max(0,Math.sin(t*2.6+1)),24));$('x').style.cssText=`opacity:${lx};filter:drop-shadow(0 0 10px #fff) drop-shadow(0 0 26px ${P}) drop-shadow(0 0 26px ${P})`;
+ $('f').style.background=`radial-gradient(900px 900px at 50% 68%,rgba(237,10,132,${.22+q*.25}),transparent 70%)`;
+ $('b').style.opacity=Math.max(0,1-Math.abs(t-.3)/.07)*.75;
+ $('T').innerHTML=W.filter(w=>t>=w[0]&&t<w[1]).map(w=>w[2].map(([c,x,y,s,col])=>{const k=back(pr(t,s,.22));return k>0?`<div class="t ${c}" style="top:${y}px;color:${col||'#F3F0E9'};transform:translate(${sx*.5}px,${sy*.5}px) scale(${c=='a'?1.7-.7*k:.7+.3*k});opacity:${cl(k*1.6)}">${x}</div>`:''}).join('')).join('');
+}
+</script>
