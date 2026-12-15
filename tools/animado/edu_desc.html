@@ -1,0 +1,28 @@
+<meta charset=utf-8><style>
+@font-face{font-family:A;src:url(../afv/fonts/anton-latin-400-normal.woff2)}@font-face{font-family:U;src:url(../afv/fonts/unbounded-latin-800-normal.woff2)}
+@font-face{font-family:I;font-weight:600;src:url(../afv/fonts/inter-tight-latin-600-normal.woff2)}@font-face{font-family:I;font-weight:800;src:url(../afv/fonts/inter-tight-latin-800-normal.woff2)}
+*{margin:0}body{width:1080px;height:1920px;overflow:hidden}svg{display:block}text{font-family:U;font-weight:800}</style>
+<div style="position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;opacity:0"><img src=rex/brazos.png><img src=rex/explica_fondo.png><img src=rex/explica_mandibula.png><img src=rex/explica_superior.png><img src=rex/llamame_fondo.png><img src=rex/llamame_mandibula.png><img src=rex/llamame_superior.png></div>
+<svg id=s width=1080 height=1920 viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src=desc_datos.js></script>
+<script src=lib.js></script>
+<script>
+
+const FIN=f(11)+1.4,VE='#1fa35b';
+// pila de 10 billetes de $1.000: 7 costo, 3 ganancia
+const pila=(t,x,y,a,com=0,gris=1)=>[...Array(10)].map((_,i)=>{const k=sp(t,a+i*.06,.5),gan=i>=7,fu=i==9?com:0;return k&&fu<1?billete(x+fu*260,y-i*74-fu*120+(1-k)*-300,k*(1.5-fu*1.1),gan?VE:'#8f8778',1-fu*.6,fu*80+(i%2?1.5:-1.5)):''}).join('');
+function s1(t){const m=Math.abs(Math.sin(t*7));return R(0,0,1080,1920,0,'#0d0d0c')+`<circle cx="560" cy="1260" r="620" fill="${P}" opacity=".25"/><circle cx="560" cy="1260" r="430" fill="${P}" opacity=".35"/>`+T(84,300,66,'#fff','TU DESCUENTO')+T(84,500,190,L,'SE COME TU','A').replace('font-size="190"',`font-size="${Math.min(190,190*872/W('SE COME TU',190))}"`)+T(84,700,190,P,'GANANCIA','A')
+ +[...Array(7)].map((_,i)=>{const u=(t*.8+i/7)%1;return billete(-120+u*480,820+i%3*90+u*(1140-820-i%3*90),.95*(1-u*.65),VE,u>.94?0:1,u*200+i*40)}).join('')+REX(t,'explica',660,1480+(1-out(cl((t+.35)/.6)))*600,1.08)}
+function s2(t){const a=v(1),b=v(2);return bg(t,'#ffe3b8','#fbd79d')+(t<b-.1?X(t,E[1],460,200,K,'¿ME HACES UN')+X(t,a+.6,670,210,P,'DESCUENTITO?'):Un(t,b-.05,330,66,K,'CUIDADO CON EL')+X(t,b+.3,600,280,P,'SÍ RÁPIDO'))+persona(t,540,1180,1.25,t<b?'feliz':'normal',Math.sin(t*2)*.4,-.1,CLI,habla(t,1))+[0,1].map(i=>g(`translate(${i?900:180} ${980+Math.sin(t*3+i*2)*24}) rotate(${i?14:-14})`,R(-90,-60,180,120,60,L)+cen(0,38,104,K,'%'))).join('')+R(0,1640,1080,280,0,'#b9743a')}
+function s3(t){const a=v(3),c=v(4),co=c+2.2,com=io(pr(t,co,.7)),r=v(5),q1=a+1.9,q2=a+3.6;
+ const gan=t<co+.4?3000:2000;return bg(t,C,'#efe8da')+chip(t,E[2]+.05,'HAGAMOS LA CUENTA',K,L)+(t<c-.1?Un(t,E[2],310,62,K,'VENDES A $10.000')+X(t,q2,500,180,VE,'GANAS $3.000'):t<co+.5?Un(t,c-.05,310,62,K,'10% DE DESCUENTO')+X(t,c+1.2,500,180,P,'SON $1.000'):Un(t,co+.5,310,62,K,'AHORA GANAS SOLO')+X(t,co+.7,520,230,P,'$2.000'))
+ +pila(t,330,1480,E[2]+.2,com)+(t>q1?pop(t,q1,620,1030,R(0,0,340,170,40,'#8f8778')+T(36,70,42,'#fff','Te cuesta','I','font-weight="800"')+T(36,144,72,'#fff','$7.000','A')):'')+(t>q2?pop(t,q2,620,820,R(0,0,340,170,40,t>co+.4?P:VE)+T(36,70,42,'#fff','Ganas','I','font-weight="800"')+T(36,144,72,'#fff',num(gan),'A')):'')
+ +(t>co-.4?REX(t,'explica',860,1750+(1-sp(t,co-.4,.6))*900,.82)+globo(t,r,99,470,1335,'¡Me comí un tercio!',L,K,48,40):'')}
+function s4(t){const a=v(6),b=a+2.2;return bg(t,P,'#f5279a')+(t<a+1.5?X(t,E[3],470,210,'#fff','¿QUÉ PUEDES')+X(t,E[3]+.2,690,210,K,'HACER?'):X(t,a+1.5,440,200,'#fff','NO BAJES')+X(t,a+1.7,640,200,'#fff','EL PRECIO.')+X(t,b+.8,880,250,L,'SUMA ALGO.'))+REX(t,'brazos',560,1620+(1-sp(t,E[3],.8))*900,1)}
+const regalo=(t,x,y,k)=>g(`translate(${x} ${y}) scale(${k}) rotate(${Math.sin(t*2)*2})`,R(-190,-110,380,300,24,P)+R(-210,-150,420,90,20,'#b70766')+R(-34,-150,68,340,0,L)+`<path d="M0 -150 C-140 -270 -170 -130 0 -150 C140 -270 170 -130 0 -150" fill="${L}" stroke="#a9c90f" stroke-width="8"/>`);
+function s5(t){const a=v(7),b=v(8);return bg(t,L,'#bbe00c')+chip(t,E[4]-.1,t<b?'DILE ASÍ':'SACA LA CUENTA',K,L)+(t<b-.1?pop(t,a-.1,84,270,R(0,0,872,450,60,K)+`<path d="M170 446 h100 l-80 84z" fill="${K}"/>`+T(56,110,56,'#fff','El precio se mantiene,','I','font-weight="800"')+T(56,192,56,L,'pero te lo envuelvo','I',`font-weight="800" opacity="${t>a+1.9?1:.25}"`)+T(56,274,56,L,'para regalo','I',`font-weight="800" opacity="${t>a+1.9?1:.25}"`)+T(56,356,56,'#ff8fcb','y te incluyo una tarjeta.','I',`font-weight="800" opacity="${t>a+3.7?1:.25}"`))+persona(t,300,1270,.95,'feliz',.7,0,LU,habla(t,7))+(t>a+1.9?pop(t,a+1.9,750,1300,regalo(t,0,0,1)):'')+(t>a+3.7?pop(t,a+3.7,820,1060,g('rotate(10)',R(-130,-80,260,160,20,'#fff')+cora(0,0,1))):'')
+  :Un(t,b,310,62,K,'EL DETALLE CUESTA $300')+X(t,b+2,560,230,P,'GANAS $2.700')+[['Con descuento','$2.000',.2,'#8f8778',2000],['Con detalle','$2.700',2,VE,2700]].map(([n,p,d,c,w],i)=>sube(t,b+d,T(84,760+i*330,50,K,n,'I','font-weight="800"')+R(84,790+i*330,872*w/3000*io(pr(t,b+d,.8)),170,40,c)+T(120,912+i*330,110,'#fff',p,'A'))).join('')+regalo(t,540,1640,.8))}
+function s6(t){const a=v(9);return bg(t,'#5b2a78','#68338a')+Un(t,E[5],320,66,C,'¿Y SI INSISTE?')+X(t,a+1,540,190,L,'DESCUENTO SOLO')+X(t,a+1.8,760,210,'#ff8fcb','SI LLEVA DOS')+pop(t,a+.4,320,1200,regalo(t,0,0,1.1))+pop(t,a+1.8,770,1200,regalo(t+1,0,0,1.1))+(t>a+2?pop(t,a+2,545,1190,`<circle r="80" fill="${L}"/>`+cen(0,44,130,K,'+')):'')}
+function s7(t){const a=v(10),b=v(11);return bg(t,P,'#f5279a')+X(t,E[6]-.05,450,250,L,'CUIDA')+X(t,E[6]+.1,690,230,'#fff','TU PLATA.')+seguir(t,a+.9,850)+coment(t,b,1020,'Yo les respondo: __')+firma(1130)+REX(t,'llamame',560,1690+(1-sp(t,E[6],.8))*900,.88)}
+correr([0,v(1)-.25,v(3)-.25,v(6)-.25,v(7)-.25,v(9)-.2,v(10)-.25,FIN],[s1,s2,s3,s4,s5,s6,s7],['#ffe3b8',C,P,L,'#5b2a78',P]);
+</script>

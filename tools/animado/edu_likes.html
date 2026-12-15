@@ -1,0 +1,34 @@
+<meta charset=utf-8><style>
+@font-face{font-family:A;src:url(../afv/fonts/anton-latin-400-normal.woff2)}@font-face{font-family:U;src:url(../afv/fonts/unbounded-latin-800-normal.woff2)}
+@font-face{font-family:I;font-weight:600;src:url(../afv/fonts/inter-tight-latin-600-normal.woff2)}@font-face{font-family:I;font-weight:800;src:url(../afv/fonts/inter-tight-latin-800-normal.woff2)}
+*{margin:0}body{width:1080px;height:1920px;overflow:hidden}svg{display:block}text{font-family:U;font-weight:800}</style>
+<div style="position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;opacity:0"><img src=rex/brazos.png><img src=rex/explica_fondo.png><img src=rex/explica_mandibula.png><img src=rex/explica_superior.png><img src=rex/llamame_fondo.png><img src=rex/llamame_mandibula.png><img src=rex/llamame_superior.png></div>
+<svg id=s width=1080 height=1920 viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src=likes_datos.js></script>
+<script src=lib.js></script>
+<script>
+
+const NI={...LU,pelo:'#8a4a1f',luz:'#a96130',ropa:'#ffb020',pl:'#d98c00'},CAJ={...CAR,tipo:'lacio',ropa:'#e2304a'},FIN=f(10)+1.4;
+// 1 la caja
+function s1(t){const a=v(1),b=v(2);return R(0,0,1080,1920,0,'#bfe6f5')+[0,1,2].map(i=>R(70,760+i*150,940,16,8,'#8cc3d8')+[0,1,2,3,4,5,6].map(j=>R(100+j*130,690+i*150-(j*i%3)*8,84,72+(j*i%3)*8,14,['#ED0A84','#ffb020','#5b2a78','#1fa79a'][(i+j)%4])).join('')).join('')
+ +T(84,300,62,K,'¿PAGAS EL ARRIENDO')+T(84,540,236,P,'CON LIKES?','A').replace('font-size="236"',`font-size="${Math.min(236,236*872/W('CON LIKES?',236))}"`)
+ +persona(t,790,1120,.86,t>b-.1?'mal':'normal',-.8,0,CAJ,Math.max(habla(t,0),habla(t,2)))+R(0,1400,1080,520,0,'#e8573f')+R(0,1400,1080,30,0,'#b93d28')
+ +g('translate(800 1330)',R(-150,-70,300,150,24,K)+R(-130,-52,260,72,12,'#c6ea12')+cen(0,6,62,K,'$40.000'))
+ +(t>a-.35?REX(t,'llamame',330,1500+(1-sp(t,a-.35,.6))*900,.92):REX(t,'explica',330,1500,.92))
+ +(t>a+.9?[0,1,2,3,4,5,6,7].map(i=>{const u=((t-a-.9)*.7+i*.13)%1;return cora(330+u*420,1180-Math.sin(u*Math.PI)*260+i%3*40,.9+i%3*.2,P,Math.sin(u*Math.PI))}).join(''):'')
+ +globo(t,b,b+2.6,470,690,'Aquí se paga con plata',K,L,44,60)}
+// 2 el Nico
+function s2(t){const a=v(3),q=v(4),n=Math.round(cl((t-a-1.2)/2.4)*312);return bg(t,'#ffe3b8','#fbd79d')+chip(t,E[1]+.05,'CASO INVENTADO',K,L)+(t<a+4.1?Un(t,E[1],320,64,K,'PUBLICA TODOS')+X(t,a+1,530,210,P,'LOS DÍAS'):X(t,a+4.1,440,210,K,'Y NADIE')+X(t,a+4.35,660,210,P,'LE COMPRA'))
+ +persona(t,330,1180,1.02,t>a+4?'mal':'feliz',.8,t>a+4?0:-.2,NI,habla(t,4))+g(`translate(770 1130) rotate(${4+Math.sin(t*2)*2})`,R(-190,-330,380,700,50,K)+R(-168,-306,336,652,34,'#fff')+R(-168,-306,336,360,34,'#ffb020')+g('translate(0 -130)',zapa0())+cora(-110,110,.8)+T(-62,128,58,K,String(n),'A')+T(-140,220,36,'#8f8778','Ventas','I','font-weight="800"')+T(-140,308,84,P,'0','A'))
+ +(t<a+4.2?[0,1,2,3,4].map(i=>{const u=(t*.6+i*.2)%1;return cora(680+i*50+Math.sin(u*6+i)*26,940-u*420,.55+i%3*.14,P,Math.sin(u*Math.PI))}).join(''):'')+R(0,1660,1080,260,0,'#b9743a')}
+function zapa0(){return `<circle r="100" fill="#fff"/><path d="M-60 34 q60 46 120 0" stroke="${K}" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="-32" cy="-16" r="13" fill="${K}"/><circle cx="32" cy="-16" r="13" fill="${K}"/>`}
+// 3 el error
+function s3(t){const a=v(5),q=[a+2.6,a+3.5,a+4.5],it=(i,tx)=>pop(t,q[i],84,700+i*210,R(0,0,872,176,46,'#fff')+T(50,112,64,K,tx,'I','font-weight="800"')+g('translate(776 88)',no(0,0,1.15)));return bg(t,'#5b2a78','#68338a')+chip(t,E[2]+.05,'EL ERROR',L,K)+(t<q[0]-.2?X(t,E[2],450,210,C,'ENTRETIENE…')+pop(t,a+.4,540,950,g(`scale(${1+Math.sin(t*6)*.05})`,cora(0,0,5))):Un(t,q[0]-.2,320,62,C,'PERO NUNCA DICE')+X(t,q[0]-.1,520,180,L,'CÓMO COMPRAR'))+it(0,'Qué vende')+it(1,'Cuánto cuesta')+it(2,'Cómo comprarle')}
+const tarj=(t,i,a,n,c,c2,l1,res,dib,tag)=>bg(t,c,c2)+chip(t,-1,'RECETA DE TRES',K,L)+pop(t,E[i]-.1,176,400,`<circle r="100" fill="${K}"/>`+cen(0,64,170,L,n))+sube(t,E[i],T(310,458,Math.min(200,200*650/W(l1,200)),c==L?P:'#fff',l1,'A'))+g(`translate(520 ${960+(1-sp(t,E[i]+.05,.8))*600}) rotate(${Math.sin(t*1.6)*1.2})`,R(-400,-370,800,760,50,'#00000022')+R(-412,-386,800,760,50,'#fff')+`<circle cx="-340" cy="-314" r="40" fill="#ffb020"/>`+T(-280,-300,42,K,'El Nico','I','font-weight="800"')+dib)+(t>a+tag?pop(t,a+tag,500,1480,R(-400,-70,800,140,70,K)+cen(0,32,88,L,res,'A',700)):'');
+function s4(t){const a=v(6);return tarj(t,3,a,'1',P,'#f5279a','ENSEÑA','ASÍ TE DESCUBREN',R(-360,-240,700,560,30,'#ffe3b8')+T(-320,-130,60,K,'3 formas de limpiar','I','font-weight="800"')+T(-320,-60,60,K,'tus zapatillas','I','font-weight="800"')+[0,1,2].map(i=>pop(t,a+2.6+i*.35,-290,40+i*100,ok(0,0,.6)+R(50,-16,420-i*60,32,16,'#d9b98f'))).join(''),4.1)}
+function s5(t){const a=v(7);return tarj(t,4,a,'2','#1fa79a','#27b5a8','DEMUESTRA','ASÍ CONFÍAN',R(-360,-240,340,560,30,'#8f8778')+R(0,-240,340,560,30,L)+T(-330,-170,50,'#fff','ANTES','A')+T(30,-170,50,K,'DESPUÉS','A')+zapato(-190,60,'#b7a68f')+zapato(170,60,P)+(t>a+1.5?pop(t,a+1.5,-330,200,R(0,0,640,104,50,K)+T(36,68,44,'#fff','Opinión de un cliente real','I','font-weight="800"')):''),3.4)}
+const zapato=(x,y,c)=>g(`translate(${x} ${y}) scale(1.25)`,`<path d="M-110 30 V-44 q0 -16 18 -14 q26 4 40 -12 q12 -14 28 -4 L34 -22 q22 14 54 18 q26 4 26 34z" fill="${c}"/><path d="M-112 26 H116 v14 q0 16 -18 16 H-96 q-16 0 -16 -16z" fill="#fff"/><path d="M-30 -60 l22 -18 M-8 -46 l22 -18 M14 -32 l22 -16" stroke="#fff" stroke-width="8" stroke-linecap="round"/>`);
+function s6(t){const a=v(8);return tarj(t,5,a,'3',L,'#bbe00c','¡VENDE!','FOTO + PRECIO + CÓMO',R(-360,-240,700,330,30,'#ffd1e8')+g(`translate(-20 -60) scale(${sp(t,a+2.7,.6)*1.2})`,zapato(0,0,P))+pop(t,a+3.3,-340,120,R(0,0,330,120,30,P)+cen(165,92,96,'#fff','$29.990','A',290))+pop(t,a+4,20,120,R(0,0,330,120,30,'#1fbf63')+cen(165,80,50,'#fff','Escríbeme','I'))+T(-330,320,40,'#8f8778','Talla 36 a 42 · Retiro o envío','I','font-weight="800"'),4.6)}
+function s7(t){const a=v(9),b=v(10);return bg(t,P,'#f5279a')+X(t,E[6]-.05,420,200,'#fff','LOS LIKES NO')+X(t,a+.5,620,200,K,'PAGAN EL')+X(t,a+.9,830,220,L,'ARRIENDO.')+seguir(t,b+.9,960)+coment(t,b+2.1,1120,'Me falta la número __')+firma(1226)+REX(t,'llamame',560,1750+(1-sp(t,E[6],.8))*900,.86)}
+correr([0,v(3)-.25,v(5)-.25,v(6)-.25,v(7)-.2,v(8)-.2,v(9)-.25,FIN],[s1,s2,s3,s4,s5,s6,s7],['#ffe3b8','#5b2a78',P,'#1fa79a',L,P]);
+</script>
