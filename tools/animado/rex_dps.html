@@ -1,0 +1,50 @@
+<meta charset=utf-8><style>
+@font-face{font-family:A;src:url(../afv/fonts/anton-latin-400-normal.woff2)}@font-face{font-family:U;src:url(../afv/fonts/unbounded-latin-800-normal.woff2)}
+@font-face{font-family:I;font-weight:600;src:url(../afv/fonts/inter-tight-latin-600-normal.woff2)}@font-face{font-family:I;font-weight:800;src:url(../afv/fonts/inter-tight-latin-800-normal.woff2)}
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;background:#0d0d0c;position:relative;font-family:I}
+#g,#c,#h{position:absolute;inset:0}svg{position:absolute;inset:0}
+.p{position:absolute;width:1080px;height:1182px;transform-origin:45% 100%;filter:drop-shadow(8px 0 0 #fff) drop-shadow(-8px 0 0 #fff) drop-shadow(0 8px 0 #fff) drop-shadow(0 -8px 0 #fff) drop-shadow(12px 16px 0 rgba(0,0,0,.55))}
+.p img{position:absolute;inset:0;width:100%;height:100%}#e .j{transform-origin:41.8% 21.3%}#l .j{transform-origin:47.5% 19.1%}
+.t{position:absolute;left:76px;white-space:nowrap;transform-origin:0 70%}.u{font:800 60px U}.a{font:400 186px/1 A}
+.tag{font:800 38px I;letter-spacing:.06em;background:#0d0d0c;color:#C6EA12;padding:12px 26px;border-radius:12px}
+.card{position:absolute;background:#fff;border:9px solid #0d0d0c;border-radius:54px;box-shadow:16px 18px 0 rgba(0,0,0,.5);overflow:hidden;color:#0d0d0c}
+.m{position:absolute;font:800 39px/1.2 I;border-radius:28px;padding:18px 26px;background:#E9E7E1;transform-origin:0 100%}.m small{display:block;font:600 24px I;opacity:.6;margin-top:4px}
+.pill{position:absolute;font:800 54px I;background:#fff;border:8px solid #0d0d0c;border-radius:70px;padding:16px 36px;white-space:nowrap;box-shadow:9px 11px 0 rgba(0,0,0,.5);color:#0d0d0c}
+.row{display:flex;justify-content:space-between;font:800 36px I;padding:15px 0;border-bottom:4px solid #E9E7E1}</style>
+<div id=g></div><div id=c><div class=p id=z><img src=rex/d_brazos.png></div><div class=p id=e><img src=rex/d_explica_fondo.png><img class=j src=rex/d_explica_mandibula.png><img src=rex/d_explica_superior.png></div><div class=p id=l><img src=rex/d_llamame_fondo.png><img class=j src=rex/d_llamame_mandibula.png><img src=rex/d_llamame_superior.png></div></div><div id=h></div>
+<script>
+const $=i=>document.getElementById(i),cl=x=>Math.min(1,Math.max(0,x)),pr=(t,a,d)=>cl((t-a)/d),back=x=>x<=0?0:x>=1?1:1+2.6*Math.pow(x-1,3)+1.6*Math.pow(x-1,2),io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const P='#ED0A84',L='#C6EA12',K='#0d0d0c',C='#F3F0E9',T=[0,4.6,8.6,13.1,17];
+let sd=7;const R=()=>(sd=(sd*16807)%2147483647)/2147483647;
+const SP=[0,1,2,3].map(()=>{let d='';for(let i=0;i<9;i++){const x=R()*1080,y=1000+R()*850,r=30+R()*62,n=19,pt=[];for(let k=0;k<n;k++){const a=k/n*6.283,q=r*(k%2?.8+R()*.12:.95+R()*R()*.9);pt.push([x+Math.cos(a)*q,y+Math.sin(a)*q])}
+ const md=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2],m0=md(pt[n-1],pt[0]);d+=`M${m0}`;pt.forEach((q,k)=>d+=`Q${q} ${md(q,pt[(k+1)%n])}`);d+='Z';for(let k=0;k<7;k++){const a=R()*6.283,q=r*(1.7+R()*1.2),z=4+R()*11,u=x+Math.cos(a)*q,v=y+Math.sin(a)*q;d+=`M${u-z} ${v}a${z} ${z} 0 1 0 ${2*z} 0a${z} ${z} 0 1 0 ${-2*z} 0Z`}}return d});
+const rayos=(t,c1,c2)=>{let d='';for(let i=0;i<16;i++){const a=i/16*6.283+t*.16,b=a+.196;d+=`M540 1150L${540+1900*Math.cos(a)} ${1150+1900*Math.sin(a)}L${540+1900*Math.cos(b)} ${1150+1900*Math.sin(b)}Z`}return `<rect width="1080" height="1920" fill="${c1}"/><path d="${d}" fill="${c2}"/>`};
+const trama=(c)=>`<defs><pattern id="q" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="13" cy="13" r="6" fill="${c}"/></pattern><linearGradient id="w" x2="0" y2="1"><stop offset=".55" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="n"><rect width="1080" height="1920" fill="url(#w)"/></mask></defs><rect width="1080" height="1920" fill="url(#q)" mask="url(#n)"/>`;
+const fondo=(i,t)=>i==0?rayos(t,'#1b1820','#26212c')+`<path d="${SP[0]}" fill="${P}"/><path d="${SP[1]}" fill="${L}" opacity=".9"/>`+trama('#0d0d0c'):i==1?rayos(t,P,'#d00873')+trama('#8f0550'):i==2?rayos(t,L,'#b4d80c')+trama('#86a306'):rayos(t,'#1b1820','#2a1526')+`<path d="${SP[2]}" fill="${P}"/><path d="${SP[3]}" fill="${L}"/>`+trama(K);
+const S=[];[[5.0,8.1],[9.2,12.6],[13.4,16.2]].forEach(([a,b])=>{for(let s=a,i=0;s<b;s+=.2+.05*(i%3),i++)if(i%7!=6)S.push([s,.6+.4*((i*37)%10)/10])});
+const W=[[['tag','TE SUENA CONOCIDO',150,-1],['u','MIENTRAS TRABAJAS,',236,-1,C],['u','TU CLIENTE',310,.15,C],['a','SE VA.',384,2.95,P]],
+ [['tag','EL PROBLEMA',150,4.75],['u','TIENE QUE',236,4.95,'#fff'],['a','PREGUNTARTE',300,5.2,K],['a','TODO.',488,5.7,'#fff']],
+ [['tag','LA SOLUCIÓN',150,8.75],['u','UNA PÁGINA QUE',236,8.95,K],['a','RESPONDE',302,9.25,P],['a','POR TI.',488,9.65,K]],
+ [['u','TU PÁGINA EN 5 DÍAS',150,13.25,C],['u','$99.990 + IVA',226,13.5,L],['a','ESCRÍBEME',330,13.9,C],['a','WEB',522,14.3,P]]];
+const pop=(t,s,h,tr='')=>{const k=back(pr(t,s,.26));return k>0?h.replace('§',`transform:${tr} scale(${k})`):''};
+function ext(i,t){
+ if(i==0){const y=(1-back(pr(t,.2,.35)))*1300;return `<div class=card style="left:44px;top:${670+y}px;width:530px;height:800px;transform:rotate(-3deg)"><div style="background:${K};color:#fff;font:800 36px I;padding:26px 32px">Cliente nuevo</div>`+pop(t,1.0,`<div class=m style="left:26px;top:120px;§">Hola, ¿cuánto sale?<small>14:02</small></div>`)+pop(t,1.6,`<div class=m style="left:26px;top:265px;§">¿Atienden hoy?<small>14:05</small></div>`)+pop(t,2.2,`<div class=m style="left:26px;top:410px;§">¿Hola?<small>14:31</small></div>`)+pop(t,2.9,`<div class=m style="left:26px;top:555px;background:${P};color:#fff;width:450px;§">Ya encontré en otro lado, gracias<small>14:48</small></div>`)+`</div>`}
+ if(i==1)return [[`¿Precio?`,560,790,6.0,5],[`¿Dónde están?`,520,935,6.4,-4],[`¿Atienden hoy?`,500,1080,6.8,4]].map(([x,l,y,s,r])=>pop(t,s,`<div class=pill style="left:${l}px;top:${y+Math.sin(t*4+s)*9}px;§">${x}</div>`,`rotate(${r}deg)`)).join('');
+ if(i==2){const y=(1-back(pr(t,9.9,.4)))*1300,r=(s,a,b)=>{const k=pr(t,s,.2);return `<div class=row style="opacity:${k}"><span>${a}</span><span style="color:${P}">${b}</span></div>`};return `<div class=card style="left:500px;top:${730+y}px;width:500px;height:770px;transform:rotate(3deg)"><div style="background:${K};color:${L};font:800 34px I;padding:24px 30px;display:flex;justify-content:space-between"><span>Tu negocio</span><span style="font-weight:600;opacity:.6">ejemplo</span></div><div style="padding:10px 30px">${r(10.12,'Corte','$12.000')}${r(10.34,'Barba','$8.000')}${r(10.56,'Corte + barba','$18.000')}${r(10.85,'Abierto hoy','10 a 20 h')}${r(11.1,'Cómo llegar','Ver mapa')}</div>`+pop(t,11.45,`<div style="position:absolute;left:30px;right:30px;bottom:34px;background:${L};border:7px solid ${K};border-radius:26px;text-align:center;font:800 34px I;padding:24px 0;§">Escribir por WhatsApp</div>`)+`</div>`}
+ return pop(t,14.75,`<div class=pill style="left:76px;top:742px;background:${L};font-size:50px;transform-origin:0 50%;§">WhatsApp +56 9 3561 3004</div>`,`rotate(-2deg)`)}
+const G=[.25,2.95,4.65,5.7,8.65,9.25,13.15,14.3],POS=[['z',395,790,.98],['e',-118,790,1.0],['e',-158,800,1.0],['l',20,860,.88]];
+function draw(t){
+ const i=t<T[1]?0:t<T[2]?1:t<T[3]?2:3,t0=T[i];
+ let a=0;for(const [s,k] of S){const u=(t-s)/.2;if(u>0&&u<1)a=Math.max(a,k*Math.sin(Math.PI*Math.pow(u,.75)))}if(t>16.2)a=.9*pr(t,16.2,.2);
+ let q=0;for(const g of G){const u=t-g;if(u>=0&&u<.32)q=Math.max(q,1-u/.32)}const sx=q*Math.sin(t*97)*15,sy=q*Math.cos(t*83)*13;
+ const tr=i<3?pr(t,T[i+1]-.16,.16):0,ni=Math.min(3,i+1);
+ $('g').innerHTML=`<svg viewBox="0 0 1080 1920">${fondo(i,t)}</svg>`;
+ ['z','e','l'].forEach(id=>$(id).style.opacity=0);
+ const [id,x,y,sc]=POS[i],k=back(pr(t,i?t0:-1,.36)),an=Math.floor(t*12)/12; // paso a 12 cuadros: se siente dibujado
+ const b=Math.abs(Math.sin(an*(i==3?6.4:4.2)));
+ $(id).style.cssText=`opacity:1;left:${x}px;top:${y}px;transform:translateY(${(1-k)*1300}px) rotate(${Math.sin(an*(i==3?6.4:2.6))*(i==0?.8:2)-a*1.5}deg) scale(${sc*(1-b*.012)},${sc*(1+b*.022)})`;
+ const j=$(id).querySelector('.j');if(j)j.style.transform=`rotate(${(1-a)*(id=='e'?15:12)}deg)`;
+ $('c').style.transform=$('h').style.transform=`translate(${sx}px,${sy}px)`;
+ $('h').innerHTML=W[i].map(([c,x,y,s,col])=>{const k=back(pr(t,s,.2));return k>0?`<div class="t ${c}" style="top:${y}px;${col?'color:'+col+';':''}transform:scale(${c=='a'?1.6-.6*k:.6+.4*k})${c=='a'?' rotate('+(1-k)*-5+'deg)':''};opacity:${cl(k*1.7)}">${x}</div>`:''}).join('')+ext(i,t)+(tr>0?`<svg viewBox="0 0 1080 1920"><circle cx="540" cy="1200" r="${io(tr)*1500}" fill="${[P,L,K][i]}"/></svg>`:'');
+}
+</script>
