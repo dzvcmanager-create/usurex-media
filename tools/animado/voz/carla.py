@@ -6,13 +6,13 @@ def pip_(d):
     return so.OfflineTts(so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(vits=so.OfflineTtsVitsModelConfig(model=p+d+'.onnx',tokens=p+'tokens.txt',data_dir=p+'espeak-ng-data',noise_scale=.667,noise_scale_w=.8),num_threads=2)))
 K=kok('es-419');MX,AR,AL=pip_('es_MX-claude-high'),pip_('es_AR-daniela-high'),pip_('es_MX-ald-medium')
 # (quién, texto, pausa antes)  R rex, N narradora, C Carla, M cliente
-G=[('R','¡Oye, tú! ¿Tienes un negocio? ¡Mira tus precios!',.15),
+G=[('R','¡Si tienes un negocio, mira esto! Son diez pesos menos, y parece mucho más barato.',.15),
 ('N','La Carla vende tortas. Para vender más, le bajó diez pesos a su torta.',.45),('C','¡Y nadie lo notó!',.2),
 ('R','¿Y sabes por qué?',.45),('N','Porque leemos de izquierda a derecha, y el primer número es el que más importa.',.2),
-('N','Antes partía con dos. Ahora también parte con dos. Casi no se nota.',.3),('R','¡Por las puras, po!',.2),
-('N','Con otra torta, lo hizo mejor. De veinte mil, a diecinueve mil novecientos noventa.',.55),('M','¡Oye, esta se ve más barata!',.2),
+('N','Los dos precios parten con dos. Casi no se nota.',.3),('R','¡Por las puras, po!',.2),
+('N','Con otra torta, cambió el primer número. De veinte mil, a diecinueve mil novecientos noventa.',.55),('M','¡Oye, esta se ve más barata!',.2),
 ('N','Son los mismos diez pesos. Pero el dos se convirtió en un uno.',.25),
-('N','Hazlo hoy en tu negocio. Busca los precios que terminan justo: diez mil, veinte mil, treinta mil.',.55),('N','Ahí, diez pesos menos sí cambian el primer número.',.25),
+('N','Hazlo hoy en tu negocio. Busca estos precios: mil, diez mil, treinta mil.',.55),('N','Ahí, diez pesos menos sí cambian el primer número.',.25),
 ('R','¿Qué precio cambiarías tú? ¡Escríbelo en los comentarios!',.5),('N','Y mándale este video a alguien que tenga un negocio.',.25)]
 TR='silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse'
 CL='highpass=f=80,equalizer=f=3200:t=q:w=1:g=2,acompressor=threshold=-20dB:ratio=3:attack=8:release=120,loudnorm=I=-16:TP=-2'
