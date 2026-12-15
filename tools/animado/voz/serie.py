@@ -7,6 +7,7 @@ def pip_(d):
 K=kok('es-419');MX,AR,AL=pip_('es_MX-claude-high'),pip_('es_AR-daniela-high'),pip_('es_MX-ald-medium')
 # (quién, texto, pausa antes)  R rex, N narradora, C Carla, M cliente
 GUIONES={
+'cierre':[],
 'likes':[('C','Son cuarenta mil pesos.',.1),('R','¿Y aceptan laics? ¡Tengo quinientos!',.15),('C','No, señor. Aquí se paga con plata.',.2),
 ('H','Al Nico le pasa lo mismo. Publica todos los días, le dejan corazones, y nadie le compra.',.45),('M','¿Qué estoy haciendo mal?',.2),
 ('H','Sus publicaciones entretienen. Pero nunca dicen qué vende, cuánto cuesta, ni cómo comprarle.',.4),
