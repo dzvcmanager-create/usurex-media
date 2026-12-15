@@ -120,7 +120,7 @@ else:
 # ---------- mezcla: voces al frente, música baja cuando hablan ----------
 voz, s0 = sf.read('pedido_voces.wav', dtype='float32'); voz = np.pad(voz, (0, max(0, N - len(voz))))[:N]
 env = np.abs(voz); k = int(sr * .02); env = np.convolve(env, np.ones(k) / k, 'same')
-duck = np.where(env > .01, (.22 if REAL else .3), 1.0); a_ = np.exp(-1 / (sr * .08))
+duck = np.where(env > .01, (.3 if REAL else .3), 1.0); a_ = np.exp(-1 / (sr * .08))
 duck = sosfilt(butter(1, 4, 'low', fs=sr, output='sos'), duck)
 mus *= (duck * (1.0 if REAL else .55))[:, None]
 if not REAL: mus = np.tanh(mus * 1.2) / 1.2
