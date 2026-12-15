@@ -1,0 +1,34 @@
+<meta charset=utf-8><style>
+@font-face{font-family:A;src:url(../afv/fonts/anton-latin-400-normal.woff2)}@font-face{font-family:U;src:url(../afv/fonts/unbounded-latin-800-normal.woff2)}
+@font-face{font-family:I;font-weight:600;src:url(../afv/fonts/inter-tight-latin-600-normal.woff2)}@font-face{font-family:I;font-weight:800;src:url(../afv/fonts/inter-tight-latin-800-normal.woff2)}
+*{margin:0}body{width:1080px;height:1920px;overflow:hidden}svg{display:block}text{font-family:U;font-weight:800}</style>
+<div style="position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;opacity:0"><img src=billy/base.png><img src=billy/a.png><img src=billy/e.png><img src=billy/o.png><img src=billy/blink.png><img src=rex/explica_fondo.png><img src=rex/explica_mandibula.png><img src=rex/explica_superior.png></div>
+<svg id=s width=1080 height=1920 viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src=billy_datos.js></script>
+<script src=lib.js></script>
+<script>
+// Billy animado: boca por energía de su voz, parpadeo, respiración. REX se asoma al final.
+const FIN=f(2)+1.1;
+const bocaB=t=>{for(const [a,e] of EB){const i=(t-a)*30;if(i>=0&&i<e.length-1){const n=i|0;return e[n]+(e[n+1]-e[n])*(i-n)}}return 0};
+const PARP=[1.62,4.45,7.0,9.3,10.6];
+function billy(t,x,y,k){
+  const e=bocaB(t),pz=PARP.some(p=>t>p&&t<p+.13);
+  const img=pz&&e<.15?'blink':e<.15?'base':e<.45?'o':(Math.floor(t*7)%2?'a':'e');
+  const nod=Math.sin(t*1.7)*1.2+e*1.6,y2=y+Math.sin(t*2.2)*5-e*6;
+  return g(`translate(${x} ${y2}) rotate(${nod} 500 900) scale(${k})`,`<image href="billy/${img}.png" width="1000" height="1000"/>`);
+}
+const fondo=t=>R(0,0,1080,1920,0,'#0d0d0c')+`<circle cx="${540+Math.sin(t*.8)*40}" cy="1350" r="${620+Math.sin(t*2)*14}" fill="${P}" opacity=".28"/><circle cx="540" cy="1350" r="430" fill="${P}" opacity=".35"/>`
+  +[...Array(14)].map((_,i)=>`<circle cx="${(i*331)%1080}" cy="${(i*197+t*40*(1+i%3))%1920}" r="${3+i%3*2}" fill="${[L,'#fff',P][i%3]}" opacity=".35"/>`).join('');
+function s1(t){
+  const b=v(2),sl=io(pr(t,b-.45,.6)),z=t>v(1)-.05&&t<v(1)+.35?1+.06*Math.sin(pr(t,v(1)-.05,.4)*Math.PI):1;
+  let h=fondo(t)+chip(t,0,'NEGOCIOS · BANDAS · ARTISTAS',L,K);
+  if(t<3.38)h+=X(t,.12,400,150,'#fff','¿TIENES UN NEGOCIO,')+X(t,1.45,580,170,L,'UNA BANDA')+X(t,2.2,750,150,P,'O ERES ARTISTA?');
+  else if(t<v(1)-.08)h+=X(t,3.38,430,190,'#fff','Y NADIE TE')+X(t,3.85,650,200,L,'ENCUENTRA?');
+  else if(t<b-.1)h+=X(t,v(1)-.08,420,150,'#fff','ESTE VIDEO')+X(t,v(1)+.5,650,230,L,'ES PARA TI');
+  else h+=X(t,b-.1,400,130,'#fff','TENER INSTAGRAM')+X(t,b+.9,560,150,P,'NO ES TENER')+X(t,b+1.6,740,200,L,'CLIENTES');
+  h+=g(`translate(${540-540*z} ${1920-1920*z}) scale(${z})`,billy(t,-40-sl*190,800,1.12));
+  h+=REX(t,'explica',870+(1-sp(t,b-.3,.8))*650,1530,.82,-6);
+  return h+sube(t,.4,firma(1880));
+}
+correr([0,FIN],[s1],['#0d0d0c']);
+</script>

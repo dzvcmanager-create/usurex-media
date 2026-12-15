@@ -96,6 +96,9 @@ elif ID=='desc':
     for k,n in((-.1,76),(1.9,79),(3.7,84)):put(v[7]+k,kal(n),.17)
     put(v[8]+.2,kal(62),.14);put(v[8]+2,caja(),.3);arp(v[8]+2.2,[79,84,88],.12)
     put(v[9]+.4,kal(76),.15);put(v[9]+1.8,kal(83),.15);arp(v[10]+.95,[72,79,84,88,91,96],.13);put(v[11],gota(420),.18)
+elif ID=='billy':
+    base(0,v[1]-.2,[Am,F],[0,None,2,1,None,2,4,None],1,True,110);base(v[1]-.2,D-.3,[Cc,Gg,Am,F],alegre[0],1.1,True,110)
+    golpe(0,.6);put(0,camp(196,3),.1);arp(v[1]-.05,[72,76,79,84],.15);golpe(v[2]-.1,.5);put(v[2]+1.4,kal(84),.15);arp(v[2]+2.3,[79,84,88],.12)
 elif ID=='cierre':base(0,D-.3,[Cc],[0,1,2,3,4,5,4,3],1.1)
 else:
     base(0,v[1]-.2,[Am],[0,1,2,1,0,1,2,4],1.1,True,132)
@@ -109,7 +112,7 @@ else:
     for k,n in((2.55,74),(3.65,79),(4.75,83)):put(v[6]+k,kal(n),.18);put(v[6]+k+.05,gota(460,.2),.12)
     arp(v[7]+.4,[79,84,88,91,96],.13);put(v[7]+3,aviso(),.16);put(v[7]+4.7,kal(88),.15)
     put(v[8]+.6,caja(),.3);put(v[9]+.6,kal(84),.15);arp(v[10]+.5,[72,79,84,88,91,96],.13);put(v[10]+1.1,gota(420),.18)
-if ID not in('likes','desc'):           # cierre: el lápiz vuela y golpea la cámara
+if ID not in('likes','desc','billy'):           # cierre: el lápiz vuela y golpea la cámara
     k=len(v)-1;golpe(v[k]-.1,.5);put(v[k]+.7,aire(.6,500,3200),.5);put(v[k]+1.28,boom(.9),.8);arp(v[k]+1.34,[72,79,84],.12)
 put(D-1.1,kal(84),.1,0,'mus')
 # sala
