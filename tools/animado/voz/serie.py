@@ -27,7 +27,9 @@ GUIONES={
 ('H','Segundo, qué puede regalar según su presupuesto. Hasta diez mil, hasta veinte mil, hasta treinta mil.',.3),
 ('N','Y por último, un vale de regalo para el que llegó tarde. Se manda por WhatsApp, y no necesita despacho.',.3),
 ('R','¡El atrasado también paga, po!',.3),('H','Súbelo a tus historias, y déjalo fijo en tu perfil.',.3),('N','Ahora sígueme, y mándaselo a alguien que todavía esté vendiendo.',.25)]}
-ID=sys.argv[1];G=GUIONES[ID]
+# cierre fijo de la marca: siempre lo dice REX al final
+CIERRE=('R','¡Y por favor, deja de cagarla!',.3)
+ID=sys.argv[1];G=GUIONES[ID]+([] if ID in('likes','desc') else [CIERRE])
 TR='silenceremove=start_periods=1:start_threshold=-62dB,areverse,silenceremove=start_periods=1:start_threshold=-62dB,areverse'
 CL='highpass=f=80,equalizer=f=3200:t=q:w=1:g=2,acompressor=threshold=-20dB:ratio=3:attack=8:release=120,loudnorm=I=-16:TP=-2'
 F={'H':(MX,1.03,0,f'[0]aresample=48000,{TR},rubberband=pitch=.67,highpass=f=65,equalizer=f=3200:t=q:w=1:g=3,acompressor=threshold=-20dB:ratio=3:attack=8:release=120,loudnorm=I=-16:TP=-2[o]'),'N':(MX,1.03,0,f'[0]aresample=48000,{TR},{CL}[o]'),'C':(MX,1.0,0,f'[0]aresample=48000,rubberband=pitch=1.1,{CL}[o]'),'M':(AL,.95,0,f'[0]aresample=48000,{TR},rubberband=pitch=.94:formant=preserved,{CL}[o]'),

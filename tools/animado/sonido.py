@@ -108,6 +108,8 @@ else:
     for k,n in((2.55,74),(3.65,79),(4.75,83)):put(v[6]+k,kal(n),.18);put(v[6]+k+.05,gota(460,.2),.12)
     arp(v[7]+.4,[79,84,88,91,96],.13);put(v[7]+3,aviso(),.16);put(v[7]+4.7,kal(88),.15)
     put(v[8]+.6,caja(),.3);put(v[9]+.6,kal(84),.15);arp(v[10]+.5,[72,79,84,88,91,96],.13);put(v[10]+1.1,gota(420),.18)
+if ID not in('likes','desc'):           # cierre: el lápiz vuela y golpea la cámara
+    k=len(v)-1;golpe(v[k]-.1,.5);put(v[k]+.7,aire(.6,500,3200),.5);put(v[k]+1.28,boom(.9),.8);arp(v[k]+1.34,[72,79,84],.12)
 put(D-1.1,kal(84),.1,0,'mus')
 # sala
 t=T(1.7);ir=np.stack([fil(r.normal(size=len(t))*np.exp(-t*4.2),5200) for _ in(0,1)],1);ir/=np.sqrt((ir**2).sum(0))

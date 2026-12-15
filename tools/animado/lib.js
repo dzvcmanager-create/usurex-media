@@ -53,6 +53,9 @@ const cora=(x,y,k,c=P,o=1)=>g(`translate(${x} ${y}) scale(${k})`,`<path d="M0 44
 const seguir=(t,c,y)=>{const sg=t>c+.35;return pop(t,c-.35,500,y,g(`scale(${1-.1*Math.sin(cl((t-c-.35)/.25)*Math.PI)})`,R(-416,-66,832,132,66,sg?K:'#fff')+cen(0,20,54,sg?L:P,sg?'SIGUIENDO ✓':'+ SEGUIR','I').replace('font-family:I"','font-family:I;font-weight:800"')))};
 const coment=(t,a,y,tx)=>{const n=Math.round(cl((t-a-.7)/1)*tx.length);return pop(t,a,84,y,`<rect y="-70" width="832" height="140" rx="70" fill="#fff"/><circle cx="74" r="44" fill="${L}"/><circle cx="74" cy="-10" r="15" fill="${K}"/><path d="M46 28 q28 -34 56 0z" fill="${K}"/>`+T(142,16,44,K,n?tx.slice(0,n):'Comenta aquí','I',`font-weight="800" opacity="${n?1:.45}"`))};
 const firma=y=>T(84,y,34,'#ffd9ee','@billy.usurex · marketing pa’ no cagarla','I','font-weight="800"');
+// cierre fijo: REX lanza un lápiz a la cámara
+const cierre=(t,a)=>{const u=pr(t,a+.75,.55),z=u*u;return R(0,0,1080,1920,0,'#0d0d0c')+`<circle cx="540" cy="1230" r="${640+Math.sin(t*5)*20}" fill="${P}" opacity=".3"/><circle cx="540" cy="1230" r="440" fill="${P}" opacity=".4"/>`+Un(t,a-.15,330,72,'#fff','Y POR FAVOR,')+X(t,a+.5,560,230,L,'DEJA DE')+X(t,a+.7,800,260,P,'CAGARLA.')+sube(t,a+.2,T(84,892,40,'#fff','Marketing pa’ no cagarla · @billy.usurex','I','font-weight="800"'))+REX(t,'llamame',560,1600+(1-sp(t,a-.15,.6))*900,1.02)
+ +(u>0&&u<1?g(`translate(${300+z*260} ${1380-Math.sin(u*Math.PI)*260+z*500}) rotate(${u*620}) scale(${.5+z*5})`,R(-120,-20,200,40,6,'#ffb020')+R(-150,-20,34,40,8,'#ff8fcb')+`<path d="M80 -20 L130 0 L80 20z" fill="#f3d3a6"/><path d="M114 -7 L130 0 L114 7z" fill="${K}"/>`):'')};
 let E,SC,CO;
 const correr=(e,s,c)=>{E=e;SC=s;CO=c};
 function draw(t){let i=E.findIndex((e,k)=>t<E[k+1]);if(i<0)i=SC.length-1;let h=SC[i](t);const n=E[i+1];
