@@ -29,13 +29,14 @@ GUIONES={
 ('H','Segundo, qué puede regalar según su presupuesto. Hasta diez mil, hasta veinte mil, hasta treinta mil.',.3),
 ('N','Y por último, un vale de regalo para el que llegó tarde. Se manda por WhatsApp, y no necesita despacho.',.3),
 ('R','¡El atrasado también paga, po!',.3),('H','Súbelo a tus historias, y déjalo fijo en tu perfil.',.3),('N','Ahora sígueme, y mándaselo a alguien que todavía esté vendiendo.',.25)]}
+# voz REX v2 (dic-2026): una sola voz diablo, aprobada por Billy. Escribir 'Bili' en vez de 'Billy' para que se pronuncie bien.
 # cierre fijo de la marca: siempre lo dice REX al final
 CIERRE=('R','¡Y por favor, deja de cagarla!',.3)
 ID=sys.argv[1];G=GUIONES[ID]+([] if ID in('likes','desc','billy') else [CIERRE])
 TR='silenceremove=start_periods=1:start_threshold=-62dB,areverse,silenceremove=start_periods=1:start_threshold=-62dB,areverse'
 CL='highpass=f=80,equalizer=f=3200:t=q:w=1:g=2,acompressor=threshold=-20dB:ratio=3:attack=8:release=120,loudnorm=I=-16:TP=-2'
 F={'H':(MX,1.03,0,f'[0]aresample=48000,{TR},rubberband=pitch=.67,highpass=f=65,equalizer=f=3200:t=q:w=1:g=3,acompressor=threshold=-20dB:ratio=3:attack=8:release=120,loudnorm=I=-16:TP=-2[o]'),'N':(MX,1.03,0,f'[0]aresample=48000,{TR},{CL}[o]'),'C':(MX,1.0,0,f'[0]aresample=48000,rubberband=pitch=1.1,{CL}[o]'),'M':(AL,.95,0,f'[0]aresample=48000,{TR},rubberband=pitch=.94:formant=preserved,{CL}[o]'),
-'R':(K,.97,53,f'[0]aresample=48000,{TR},asplit=2[a][b];[a]rubberband=pitch=.82,tremolo=f=30:d=.12[a1];[b]rubberband=pitch=.54,lowpass=f=600,volume=.22[b1];[a1][b1]amix=2:normalize=0,volume=5dB,asoftclip=type=tanh,equalizer=f=170:t=q:w=1:g=2,equalizer=f=2800:t=q:w=1:g=6,loudnorm=I=-15:TP=-2[o]')}
+'R':(K,.95,29,f'[0]aresample=48000,{TR},rubberband=pitch=.85:formant=shifted,volume=4dB,asoftclip=type=tanh,equalizer=f=160:t=q:w=1:g=4,equalizer=f=2600:t=q:w=1:g=5,aecho=0.8:0.5:40|80:0.25|0.12,loudnorm=I=-15:TP=-2[o]')}
 F['B']=F['H'];t=0;L=[];EN=[];EB=[]
 for i,(q,x,p) in enumerate(G):
     m,v,sid,fc=F[q];a=m.generate(x,sid=sid,speed=v);sf.write('raw.wav',np.array(a.samples),a.sample_rate);f=f'{ID}{i:02d}.wav'
