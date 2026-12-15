@@ -17,26 +17,14 @@ function billy(t,x,y,k){
   return g(`translate(${x} ${y2}) rotate(${nod} 500 900) scale(${k})`,`<image href="billy/${img}.png" width="1000" height="1000"/>`);
 }
 
-// Billy de cuerpo: su ilustración original completa (cabeza, cuello, hombros y polera ya unidos)
-// + brazos y parte baja de la polera dibujados con código. Sin recortes en el cuello.
-const PIEL='#f7b388',PSOM='#d98a5e',TIN='#1c1416',TEE='#1d1b1e',TEE2='#2d2b30';
-// pose = [hombro, codo] por brazo: [izquierda de pantalla, derecha de pantalla], en grados. Solo manos abiertas.
-const POSES={quieto:[[8,6],[8,6]],habla:[[8,6],[12,108]],abre:[[4,-158],[4,-158]],encoge:[[22,-150],[22,-150]],
- apunta:[[8,6],[150,-15]],ti:[[8,6],[10,96]],cuenta:[[14,104],[8,6]]};
-const mezP=(a,b,k)=>a.map((br,i)=>[br[0]+(b[i][0]-br[0])*k,br[1]+(b[i][1]-br[1])*k]);
-function poseEn(t,sec){let p=POSES[sec[0][1]];for(let i=1;i<sec.length;i++){const [ti,n]=sec[i];if(t>ti)p=mezP(p,POSES[n],io(pr(t,ti,.32)))}return p}
-const mano=`<g><ellipse cx="-44" cy="-8" rx="22" ry="36" transform="rotate(-30 -44 -8)" fill="${PIEL}" stroke="${TIN}" stroke-width="7"/><circle r="60" fill="${PIEL}" stroke="${TIN}" stroke-width="7"/><path d="M-20 36 v18 M8 38 v18 M32 30 v16" stroke="${PSOM}" stroke-width="6" stroke-linecap="round"/></g>`;
-function brazo(s,a1,a2,mov){
- return g(`rotate(${s*a1})`,`<path d="M0 0 L0 236" stroke="${TIN}" stroke-width="128" stroke-linecap="round"/><path d="M0 0 L0 236" stroke="${PIEL}" stroke-width="114" stroke-linecap="round"/><path d="M0 -10 L0 118" stroke="${TIN}" stroke-width="156" stroke-linecap="round"/><path d="M0 -10 L0 118" stroke="${TEE}" stroke-width="142" stroke-linecap="round"/>`
-  +g(`translate(0 236) rotate(${-s*(a2+mov)})`,`<path d="M0 0 L0 212" stroke="${TIN}" stroke-width="116" stroke-linecap="round"/><path d="M0 0 L0 212" stroke="${PIEL}" stroke-width="102" stroke-linecap="round"/><path d="M-14 60 q10 40 4 90" stroke="${PSOM}" stroke-width="7" fill="none" opacity=".6"/>`+g(`translate(0 236) rotate(${s*-8})`,mano)))}
-function billyC(t,x,y,k,sec){
+// Billy presentador: su ilustración original (sin cuerpo dibujado), con cámara que hace zoom de golpe
+// en las frases clave, balanceo con la voz, respiración y parpadeo.
+function camEn(t,c){let z=c[0][1];for(let i=1;i<c.length;i++){const [ti,v]=c[i];if(t>ti){const k=sp(t,ti,.55);z=z+(v-z)*k}}return z}
+function billyP(t,x,yb,k,cam){
  const e=bocaB(t),pz=((t+.4)%3.3)<.13,img=pz&&e<.15?'blink':e<.15?'base':e<.45?'o':(Math.floor(t*7)%2?'a':'e');
- const p=poseEn(t,sec),mv=i=>Math.sin(t*6.2+i*2)*9*e+Math.sin(t*1.3+i)*3,res=Math.sin(t*2.2)*5;
- const busto=g(`rotate(${Math.sin(t*1.7)*1.2+e*1.2} 0 -150) translate(0 ${-e*4})`,`<image href="billy/busto_${img}.png" x="-500" y="-1000" width="1000" height="1000"/>`);
- const baja=`<path d="M-500 -180 L500 -180 L470 900 L-470 900 Z" fill="${TEE}"/><path d="M-500 -40 L-470 900 M500 -40 L470 900" stroke="${TIN}" stroke-width="8"/><path d="M-200 160 q40 40 30 160 M220 200 q-30 50 -20 160" stroke="${TEE2}" stroke-width="12" fill="none" stroke-linecap="round"/>`;
- const hombro=s=>`<circle cx="${-s*478}" cy="-112" r="126" fill="${TEE}" stroke="${TIN}" stroke-width="8"/><path d="M${-s*430} -60 q${-s*30} -60 ${-s*10} -120" stroke="${TEE2}" stroke-width="12" fill="none" stroke-linecap="round"/>`;
- const arm=s=>g(`translate(${-s*478} -70) scale(1.3)`,brazo(s,p[s>0?0:1][0],p[s>0?0:1][1],mv(s>0?0:1)));
- return g(`translate(${x} ${y+res}) scale(${k})`,baja+busto+hombro(1)+hombro(-1)+arm(1)+arm(-1));
+ const z=camEn(t,cam),br=1+Math.sin(t*2.2)*.006,rot=Math.sin(t*1.7)*1.6+Math.sin(t*6.1)*e*1.4,sw=Math.sin(t*.9)*8,by=-e*10;
+ const fy=-580*k;
+ return g(`translate(${x+sw} ${yb+by}) translate(0 ${fy}) scale(${z*br}) translate(0 ${-fy}) rotate(${rot} 0 ${-200*k}) scale(${k})`,`<image href="billy/busto_${img}.png" x="-500" y="-1000" width="1000" height="1000"/>`);
 }
 const glow=(t,cy,c=P)=>R(0,0,1080,1920,0,OS)+`<circle cx="${540+Math.sin(t*.8)*40}" cy="${cy}" r="${620+Math.sin(t*2)*14}" fill="${c}" opacity=".26"/><circle cx="540" cy="${cy}" r="430" fill="${c}" opacity=".32"/>`
   +[...Array(14)].map((_,i)=>`<circle cx="${(i*331)%1080}" cy="${(i*197+t*40*(1+i%3))%1920}" r="${3+i%3*2}" fill="${[L,'#fff',P][i%3]}" opacity=".35"/>`).join('');
@@ -62,16 +50,17 @@ function s2(t){const a=v(1);let h=glow(t,1350)+chip(t,E[1]+.05,'NEGOCIOS · BAND
   if(t<a+2.95)h+=X(t,a+.2,400,150,'#fff','¿TIENES UN NEGOCIO,')+X(t,a+1.45,580,170,L,'UNA BANDA')+X(t,a+2.0,750,150,P,'O ERES ARTISTA?');
   else if(t<a+4.5)h+=X(t,a+2.95,430,190,'#fff','Y NADIE TE')+X(t,a+3.5,650,200,L,'ENCUENTRA?');
   else h+=X(t,a+4.5,420,150,'#fff','ESTE VIDEO')+X(t,a+4.95,650,230,L,'ES PARA TI');
-  return h+billyC(t,540,1640,.72,[[0,'quieto'],[a+.15,'habla'],[a+1.4,'abre'],[a+2.95,'encoge'],[a+4.5,'ti']])}
+  return h+billyP(t,540,2050,1.12,[[0,1],[a+1.45,1.1],[a+2.95,1],[a+4.5,1.16]])}
 // 3 EL DOLOR
 function s3(t){const a=v(2),c=a+2.5;let h=bg(t,'#5b2a78','#68338a')+chip(t,E[2]+.05,'LO QUE MÁS ME ESCRIBEN',L,K)
   +Un(t,a+.15,330,58,C,'MUCHA GENTE ME DICE:')+X(t,a+1.45,520,170,'#fff','“TENGO INSTAGRAM,')+X(t,c,700,150,L,'PERO NO ME LLEGA NADIE”');
+  h+=billyP(t,320,2010,.8,[[0,1],[c,1.08]]);
   h+=g(`translate(730 1240) rotate(${4+Math.sin(t*2)*2})`,R(-190,-330,380,660,50,K)+R(-168,-306,336,612,34,'#fff')+R(-168,-306,336,110,34,P)+cen(0,-236,40,'#fff','@tunegocio','I',300).replace('font-family:I"','font-family:I;font-weight:800"')
     +[0,1,2,3].map(i=>R(-150+(i%2)*154,-170+(i>>1)*154,146,146,12,['#ffb020','#1fa79a','#e8573f','#8d5cf0'][i])).join('')
     +g('translate(0 225)',R(-150,-50,300,100,22,t>c?'#ffe0e6':'#f1ede6')+T(-124,16,40,K,'Mensajes','I','font-weight="800"')+T(80,22,64,t>c?'#e2304a':K,'0','A')));
   if(t<c+.2)h+=[0,1,2,3,4].map(i=>{const u=(t*.6+i*.2)%1;return cora(640+i*50+Math.sin(u*6+i)*26,1000-u*380,.55+i%3*.14,P,Math.sin(u*Math.PI))}).join('');
   h+=pop(t,c+.2,880,1420,no(0,0,1.1));
-  return h+billyC(t,290,1720,.54,[[0,'quieto'],[a+.15,'habla'],[a+1.45,'cuenta'],[c,'encoge']])}
+  return h}
 // 4 REMATE DE REX
 function s4(t){const a=v(3);return bg(t,P,'#f5279a')+X(t,E[3]-.05,420,190,'#fff','TENER INSTAGRAM')+X(t,a+.85,620,190,K,'NO ES TENER')+X(t,a+1.4,860,250,L,'CLIENTES.')
   +REX(t,'explica',560,1600+(1-sp(t,E[3],.7))*900,.92,-3)}
@@ -94,7 +83,7 @@ function s6(t){const a=v(5),it=(i,d,tx)=>pop(t,d,84,430+i*160,R(0,0,872,150,44,'
 // 7 LLAMADO A LA ACCIÓN
 function s7(t){const a=v(6);return bg(t,P,'#f5279a')+X(t,E[6]-.05,380,170,'#fff','COMENTA TU RUBRO')+coment(t,a+.5,520,'Panadería en Viña')
   +Un(t,a+1.74,770,60,'#fff','Y REX TE DICE TU')+X(t,a+2.3,960,190,L,'PRIMER ERROR')+seguir(t,a+3.4,1090)+firma(1205)
-  +billyC(t,300,1920,.55,[[0,'quieto'],[a+.15,'apunta'],[a+1.74,'abre'],[a+3.3,'habla']])+REX(t,'llamame',820,1700+(1-sp(t,a+1.6,.8))*900,.72,-6)}
+  +billyP(t,300,2010,.7,[[0,1],[a+1.74,1.08]])+REX(t,'llamame',820,1700+(1-sp(t,a+1.6,.8))*900,.72,-6)}
 const s8=t=>cierre(t,v(7));
 correr([0,v(1)-.25,v(2)-.15,v(3)-.12,v(4)-.15,v(5)-.12,v(6)-.12,v(7)-.3,FIN],[s1,s2,s3,s4,s5,s6,s7,s8],[OS,'#5b2a78',P,C,OS,P,OS]);
 </script>

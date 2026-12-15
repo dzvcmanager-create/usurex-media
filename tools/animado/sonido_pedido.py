@@ -105,12 +105,25 @@ a = v(6)
 for k in range(17): put(fx, a + 1.2 + k * .055 + rng.uniform(0, .02), tecla(), .45, -.1)
 put(fx, a + 3.4 + .4, popf(700), .5); put(fx, a + 3.4 + .42, ding(1568), .3)
 put(fx, v(7) + .75, whoosh(.55), .6)
+# ---------- música real (opcional): si existe musica_fondo.mp3 reemplaza la base sintetizada ----------
+import os, sys
+MF = sys.argv[1] if len(sys.argv) > 1 else None
+if MF and os.path.exists(MF):
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', MF, '-ar', '48000', '-ac', '2', '_mf.wav'], check=True)
+    m, _ = sf.read('_mf.wav', dtype='float32'); off = int(sr * float(sys.argv[2] if len(sys.argv) > 2 else 0))
+    m = m[off:off + N]; m = np.pad(m, ((0, max(0, N - len(m))), (0, 0)))
+    m = m / (np.sqrt((m ** 2).mean()) + 1e-9) * .09            # nivel base de la pista
+    fi = int(sr * .25); m[:fi] *= np.linspace(0, 1, fi)[:, None]
+    mus = m; REAL = True
+else:
+    REAL = False
 # ---------- mezcla: voces al frente, música baja cuando hablan ----------
 voz, s0 = sf.read('pedido_voces.wav', dtype='float32'); voz = np.pad(voz, (0, max(0, N - len(voz))))[:N]
 env = np.abs(voz); k = int(sr * .02); env = np.convolve(env, np.ones(k) / k, 'same')
-duck = np.where(env > .01, .3, 1.0); a_ = np.exp(-1 / (sr * .08))
+duck = np.where(env > .01, (.22 if REAL else .3), 1.0); a_ = np.exp(-1 / (sr * .08))
 duck = sosfilt(butter(1, 4, 'low', fs=sr, output='sos'), duck)
-mus *= (duck * .55)[:, None]; mus = np.tanh(mus * 1.2) / 1.2
+mus *= (duck * (1.0 if REAL else .55))[:, None]
+if not REAL: mus = np.tanh(mus * 1.2) / 1.2
 mezcla = mus + fx * .55 + np.stack([voz, voz], 1) * 1.0
 fade = np.ones(N); nf = int(sr * .6); fade[-nf:] = np.linspace(1, 0, nf); mezcla *= fade[:, None]
 sf.write('pedido_mezcla_pre.wav', mezcla / max(1, np.abs(mezcla).max()) * .9, sr, subtype='PCM_24')
