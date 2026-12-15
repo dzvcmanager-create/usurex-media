@@ -12,13 +12,8 @@
    },
    {
     "t": "No hay carta enlazada",
-    "d": "La sección de menú solo muestra fotos. En verano, el que compara precios elige al local que muestra su carta.",
+    "d": "Con 802 reseñas la gente ya te conoce; al que viene por primera vez le falta ver qué hay y cuánto cuesta.",
     "fix": "Carta digital con precios + QR en las mesas."
-   },
-   {
-    "t": "El horario confunde",
-    "d": "El mismo día aparece dos veces: el domingo dice «12–6 PM» y «12–2 AM». El que quiere ir de noche no sabe si está abierto.",
-    "fix": "Un solo horario claro por día en la ficha de Google."
    }
   ],
   "oferta": {
@@ -59,19 +54,14 @@
   "gancho": "En verano la Av. Borgoño se llena de gente eligiendo dónde comer en el celular. [[Esto es lo que ven de ti:]]",
   "fugas": [
    {
-    "t": "El botón «Sitio web» no lleva a tu local",
-    "d": "En tu ficha, ese botón abre una búsqueda de Google, no una página de El Faro. El que toca ahí se pierde.",
-    "fix": "Enlazar tu propia carta desde la ficha."
-   },
-   {
-    "t": "No se ve la carta ni los precios",
+    "t": "No vimos una página ni una carta enlazada",
     "d": "El que está a una cuadra compara en el celular. Si no ve qué empanadas hay y cuánto cuestan, sigue de largo.",
-    "fix": "Carta digital con precios y QR."
+    "fix": "Carta digital con precios, enlazada desde la ficha."
    },
    {
-    "t": "Sin Instagram enlazado",
-    "d": "No aparecen fotos recientes de tus empanadas para antojar al que te está mirando.",
-    "fix": "10 fotos de tus productos en la ficha."
+    "t": "No hay un Instagram enlazado",
+    "d": "El que quiere ver más antes de ir no tiene dónde seguir mirando: la ficha es tu única vitrina.",
+    "fix": "10 fotos nuevas de tus empanadas en la ficha."
    }
   ],
   "oferta": {
@@ -119,13 +109,13 @@
   "fugas": [
    {
     "t": "El botón «Sitio web» lleva a Facebook",
-    "d": "El turista ve un muro de publicaciones, no la carta ni los precios. Y muchos ni siquiera usan Facebook.",
+    "d": "El turista llega a una página de Facebook, no a una carta con precios donde decidir.",
     "fix": "Carta digital con precios enlazada desde la ficha."
    },
    {
-    "t": "Tus fotos quedan a dos pasos",
-    "d": "El enlace principal va a Facebook y no a tu Instagram (@entrecerrosvalparaiso), que es donde están las fotos que antojan.",
-    "fix": "10 fotos actualizadas directo en la ficha de Google."
+    "t": "No hay carta enlazada",
+    "d": "En la ficha no vimos un enlace a la carta. El que está eligiendo café en el cerro no sabe qué hay ni cuánto cuesta.",
+    "fix": "Carta con precios + 10 fotos nuevas en la ficha."
    }
   ],
   "oferta": {

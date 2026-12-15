@@ -1,0 +1,130 @@
+[
+ {
+  "slug": "bambu-rolls",
+  "nombre": "Bambú Rolls",
+  "meta": "Viña del Mar · 4,9 ★ en Google · 304 reseñas",
+  "gancho": "304 reseñas con 4,9: el que te prueba queda feliz. [[Falta que te elija el que no te conoce.]]",
+  "fugas": [
+   {
+    "t": "No vimos una carta enlazada",
+    "d": "El que busca sushi en el celular quiere ver rolls y precios al tiro. En tu ficha no encontramos ese enlace.",
+    "fix": "Carta digital con precios y botón de WhatsApp."
+   },
+   {
+    "t": "No vimos una página propia",
+    "d": "Tienes Instagram, pero ahí los precios, el horario y el pedido quedan repartidos entre publicaciones.",
+    "fix": "Una carta propia con todo en un toque."
+   }
+  ],
+  "oferta": {
+   "titulo": "Pack local comida",
+   "detalle": "Ficha de Google completa, 10 fotos de tus productos y carta digital (hasta 25 productos) con QR.",
+   "precio": "$89.990 + IVA"
+  },
+  "fuente": "Fuente: ficha pública en Spinach Guide (datos de Google Maps)"
+ },
+ {
+  "slug": "gramos-bajo-cero",
+  "nombre": "Gramos Bajo Cero",
+  "meta": "Viña del Mar · 4,7 ★ en Google · 51 reseñas",
+  "gancho": "Empieza la temporada. El que pasa por 6 Norte con el celular [[se encuentra con esto:]]",
+  "fugas": [
+   {
+    "t": "Tu enlace web es de un servicio que cerró",
+    "d": "En la guía figura un sitio «negocio.site», las páginas gratis que Google dejó de ofrecer en marzo de 2024.",
+    "fix": "Un enlace propio que sí muestre lo que vendes."
+   },
+   {
+    "t": "No vimos una carta enlazada",
+    "d": "El que está eligiendo quiere ver qué hay y cuánto cuesta antes de caminar.",
+    "fix": "Carta digital con precios y botón de WhatsApp."
+   },
+   {
+    "t": "Tu nota merece más reseñas",
+    "tipo": "oportunidad",
+    "d": "51 reseñas con 4,7. Más reseñas le dan confianza al turista que compara.",
+    "fix": "QR de reseñas en el mesón."
+   }
+  ],
+  "oferta": {
+   "titulo": "Pack local comida",
+   "detalle": "Ficha de Google completa, 10 fotos de tus productos y carta digital (hasta 25 productos) con QR.",
+   "precio": "$89.990 + IVA"
+  },
+  "fuente": "Fuentes: ficha pública en Spinach Guide (datos de Google Maps); cierre de negocio.site: Marketing4eCommerce"
+ },
+ {
+  "slug": "indie-coffee",
+  "nombre": "Indie Coffee Brew Bar",
+  "meta": "Quilpué · 4,7 ★ en Google · 46 reseñas",
+  "gancho": "4,7 de nota: el café está resuelto. [[El camino para llegar a él, no tanto.]]",
+  "fugas": [
+   {
+    "t": "El enlace «Sitio web» lleva a Instagram",
+    "d": "El que busca café en Quilpué no ve carta ni precios: tiene que buscar entre publicaciones.",
+    "fix": "Carta digital con precios enlazada desde la ficha."
+   },
+   {
+    "t": "Tu nota merece más reseñas",
+    "tipo": "oportunidad",
+    "d": "46 reseñas con 4,7. Más reseñas le dan confianza al que te compara con otro café.",
+    "fix": "QR de reseñas en el mesón."
+   }
+  ],
+  "oferta": {
+   "titulo": "Pack local comida",
+   "detalle": "Ficha de Google completa, 10 fotos de tus productos y carta digital (hasta 25 productos) con QR.",
+   "precio": "$89.990 + IVA"
+  },
+  "fuente": "Fuente: ficha pública en Spinach Guide (datos de Google Maps)"
+ },
+ {
+  "slug": "salmo-bread",
+  "nombre": "Salmo Bread",
+  "meta": "Quilpué · 5,0 ★ en Google · 121 reseñas",
+  "gancho": "121 reseñas y nota 5,0. Eso no se compra. [[Pero el cliente nuevo todavía no ve tu carta.]]",
+  "fugas": [
+   {
+    "t": "El enlace «Sitio web» lleva a Instagram",
+    "d": "Para saber qué hay y cuánto cuesta, el cliente tiene que revisar publicaciones.",
+    "fix": "Carta digital con precios enlazada desde la ficha."
+   },
+   {
+    "t": "No vimos un teléfono en la ficha",
+    "d": "El que quiere encargar no tiene cómo llamarte o escribirte directo desde ahí.",
+    "fix": "Teléfono y botón de WhatsApp con mensaje listo."
+   }
+  ],
+  "oferta": {
+   "titulo": "Pack local comida",
+   "detalle": "Ficha de Google completa, 10 fotos de tus productos y carta digital (hasta 25 productos) con QR.",
+   "precio": "$89.990 + IVA"
+  },
+  "fuente": "Fuente: ficha pública en Spinach Guide (datos de Google Maps)"
+ },
+ {
+  "slug": "sushiba",
+  "nombre": "Sushiba Vegan Sushi",
+  "meta": "Quilpué · 5,0 ★ en Google · 19 reseñas",
+  "gancho": "Nota 5,0 y una propuesta distinta en Quilpué. [[Falta que se vea qué ofreces.]]",
+  "fugas": [
+   {
+    "t": "No vimos página ni Instagram enlazados",
+    "d": "El que te encuentra ve dirección y teléfono, pero no qué rolls tienes ni cuánto cuestan.",
+    "fix": "Carta digital con precios enlazada desde la ficha."
+   },
+   {
+    "t": "Tu nota merece más reseñas",
+    "tipo": "oportunidad",
+    "d": "19 reseñas con 5,0. Más reseñas le dan confianza al que aún no te conoce.",
+    "fix": "QR de reseñas en cada pedido."
+   }
+  ],
+  "oferta": {
+   "titulo": "Pack local comida",
+   "detalle": "Ficha de Google completa, 10 fotos de tus productos y carta digital (hasta 25 productos) con QR.",
+   "precio": "$89.990 + IVA"
+  },
+  "fuente": "Fuente: ficha pública en Spinach Guide (datos de Google Maps)"
+ }
+]

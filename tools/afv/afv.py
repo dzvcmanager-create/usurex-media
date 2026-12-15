@@ -46,7 +46,7 @@ body{width:1080px;background:#0d0d0c;color:#F3F0E9;font-family:IT;overflow:hidde
 .fugas{margin-top:30px;display:flex;flex-direction:column;gap:24px}
 .f{display:flex;gap:26px;padding-top:22px;border-top:1px solid rgba(243,240,233,.14)}
 .n{font:400 92px/0.86 Anton;color:#ED0A84;min-width:96px}
-.f.op .n{color:#C6EA12}
+.f.opo .n{color:#C6EA12}
 .ft{font:800 35px/1.15 IT;color:#F3F0E9}
 .fd{font:400 30px/1.32 IT;color:#e2ded5;margin-top:8px}
 .fx{font:700 29px/1.3 IT;color:#C6EA12;margin-top:10px}
@@ -66,7 +66,7 @@ def page(b):
     fug = []
     for i, f in enumerate(b["fugas"], 1):
         op = f.get("tipo") == "oportunidad"
-        fug.append(f"""<div class="f{' op' if op else ''}"><div class="n">{i:02d}</div><div>
+        fug.append(f"""<div class="f{' opo' if op else ''}"><div class="n">{i:02d}</div><div>
 <div class="ft">{e(f['t'])}</div><div class="fd">{e(f['d'])}</div><div class="fx">{e(f['fix'])}</div></div></div>""")
     hook = e(b["gancho"]).replace("[[", "<b>").replace("]]", "</b>")
     return f"""<html><head><meta charset="utf-8"><style>{CSS}</style></head><body>
