@@ -1,0 +1,58 @@
+<meta charset=utf-8><style>
+@font-face{font-family:A;src:url(../afv/fonts/anton-latin-400-normal.woff2)}@font-face{font-family:U;src:url(../afv/fonts/unbounded-latin-800-normal.woff2)}
+@font-face{font-family:I;font-weight:600;src:url(../afv/fonts/inter-tight-latin-600-normal.woff2)}@font-face{font-family:I;font-weight:800;src:url(../afv/fonts/inter-tight-latin-800-normal.woff2)}
+*{margin:0}body{width:1080px;height:1920px;overflow:hidden}svg{display:block}text{font-family:U;font-weight:800}</style>
+<svg id=s width=1080 height=1920 viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+const P='#ED0A84',L='#C6EA12',K='#17131c',C='#F6F2EA',G='#b9b2a6';
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),pr=(t,a,d)=>cl((t-a)/d),io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,out=x=>1-Math.pow(1-x,4);
+const sp=(t,a,d=.7)=>{const u=(t-a)/d;return u<=0?0:u>=1?1:1-Math.exp(-6.5*u)*Math.cos(8.5*u)*(1-u)}; // resorte suave
+const g=(tr,h,o=1)=>`<g transform="${tr}" opacity="${o}">${h}</g>`;
+const T=(x,y,s,c,v,f='U',o='')=>`<text x="${x}" y="${y}" font-size="${s}" fill="${c}" style="font-family:${f}${f=='A'?';font-weight:400':''}" ${o}>${v}</text>`;
+const sube=(t,a,h,dy=46)=>{const k=out(pr(t,a,.5));return k?g(`translate(0 ${(1-k)*dy})`,h,k):''};
+const pop=(t,a,x,y,h,d=.7)=>{const k=sp(t,a,d);return t>a?g(`translate(${x} ${y}) scale(${Math.max(0,k)})`,h,cl((t-a)*9)):''};
+const chip=(t,a,v,bg,c)=>sube(t,a,`<rect x="84" y="150" width="${v.length*24+60}" height="66" rx="33" fill="${bg}"/>`+T(114,195,36,c,v,'I','font-weight="800" letter-spacing="1"'));
+const mc=document.createElement('canvas').getContext('2d'),W=(v,z)=>(mc.font=`400 ${z}px A`,mc.measureText(v).width);
+// etiqueta colgante de precio
+const tag=(x,y,r,bg,c,v,s=118,w=560,hl=0)=>g(`translate(${x} ${y}) rotate(${r} 0 -150)`,`<path d="M0 -330V-118" stroke="${K}" stroke-width="7" stroke-linecap="round"/><path d="M${-w/2+46} -85 h${w-92} a46 46 0 0 1 46 46 v118 a46 46 0 0 1 -46 46 h${-(w-92)} a46 46 0 0 1 -46 -46 v-118 a46 46 0 0 1 46 -46z" fill="#00000022" transform="translate(12 16)"/><path d="M${-w/2+46} -85 h${w-92} a46 46 0 0 1 46 46 v118 a46 46 0 0 1 -46 46 h${-(w-92)} a46 46 0 0 1 -46 -46 v-118 a46 46 0 0 1 46 -46z" fill="${bg}"/><circle cy="-52" r="15" fill="${K}"/><path d="M-13 -60 Q0 -130 0 -150 Q0 -130 13 -60" fill="none" stroke="${K}" stroke-width="7"/>`+T(0,76,s,c,v,'A','text-anchor="middle" font-weight="400"')+(hl?`<rect x="${-W(v,s)/2+W('$',s)-12}" y="${76-s*.87-16}" width="${W(v[1],s)+24}" height="${s*.87+32}" rx="20" fill="none" stroke="${P}" stroke-width="9" opacity="${hl}"/>`:''));
+// clienta: formas limpias, mirada y gesto animados
+function clienta(t,x,y,k,m,mx,my,ro=P,som='#b70766'){
+ const bl=((t+.6)%2.9)<.13?.08:1,r=Math.sin(t*1.6)*1.6,b=Math.sin(t*2.1)*4,feliz=m=='feliz',duda=m=='duda';
+ const ojo=(cx)=>`<g transform="translate(${cx} -8) scale(1 ${bl})"><ellipse rx="21" ry="25" fill="#fff"/><circle cx="${mx*9}" cy="${my*9}" r="13.5" fill="${K}"/><circle cx="${mx*9+5}" cy="${my*9-5}" r="4.5" fill="#fff"/></g><path d="M${cx-23} ${-30} q23 -16 46 0" stroke="${K}" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+ return g(`translate(${x} ${y}) scale(${k})`,`
+ <path d="M-250 560 C-250 330 -190 268 -70 246 L70 246 C190 268 250 330 250 560Z" fill="${ro}"/><path d="M-70 246 Q0 330 70 246 L52 226 H-52Z" fill="#fff"/><path d="M-160 560 C-160 470 -150 430 -138 400 M160 560 C160 470 150 430 138 400" stroke="${som}" stroke-width="8" fill="none" stroke-linecap="round"/>
+ <g transform="translate(0 ${b}) rotate(${r+(duda?4:0)} 0 160)"><path d="M-150 -20 C-176 -190 -70 -230 0 -226 C86 -230 176 -180 152 -10 C150 70 176 130 190 186 C120 214 92 190 84 150 L-84 150 C-92 190 -120 214 -190 186 C-176 130 -152 70 -150 -20Z" fill="#2d1c22"/>
+ <path d="M-40 120 h80 v112 q-40 46 -80 0z" fill="#c98259"/><path d="M-112 -40 C-112 -150 112 -150 112 -40 C112 70 62 150 0 150 C-62 150 -112 70 -112 -40Z" fill="#e6a57c"/><ellipse cx="-70" cy="46" rx="22" ry="14" fill="#f08a7c" opacity=".55"/><ellipse cx="70" cy="46" rx="22" ry="14" fill="#f08a7c" opacity=".55"/>
+ ${ojo(-48)}${ojo(48)}<path d="M-28 ${duda?-58:-54} l-44 ${duda?-12:4} M28 ${duda?-66:-54} l44 ${duda?6:4}" stroke="#2d1c22" stroke-width="11" stroke-linecap="round"/><path d="M-4 22 q12 14 -6 22" stroke="#b86f4a" stroke-width="7" fill="none" stroke-linecap="round"/>
+ ${feliz?`<path d="M-42 74 q42 58 84 0z" fill="${K}"/><path d="M-32 78 q32 16 64 0 l-5 8 q-27 12 -54 0z" fill="#fff"/>`:duda?`<path d="M-26 92 q18 -16 50 -4" stroke="${K}" stroke-width="9" fill="none" stroke-linecap="round"/>`:`<path d="M-30 82 q30 24 60 0" stroke="${K}" stroke-width="9" fill="none" stroke-linecap="round"/>`}
+ <path d="M-128 -20 C-150 -160 -40 -206 20 -196 C110 -196 146 -110 128 -20 C112 -70 92 -104 44 -126 C-10 -92 -90 -84 -128 -20Z" fill="#3a252c"/></g>`)}
+const ok=(x,y,k=1)=>g(`translate(${x} ${y}) scale(${k})`,`<circle r="50" fill="#1fa35b"/><path d="M-22 2 l15 17 l29 -34" stroke="#fff" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`),no=(x,y,k=1)=>g(`translate(${x} ${y}) scale(${k})`,`<circle r="50" fill="#e2304a"/><path d="M-18 -18 L18 18 M18 -18 L-18 18" stroke="#fff" stroke-width="13" stroke-linecap="round"/>`);
+const bolas=(t,c)=>[0,1,2,3,4].map(i=>`<circle cx="${[930,120,1010,60,560][i]+Math.sin(t*.7+i)*26}" cy="${[360,900,1250,1600,1800][i]+Math.cos(t*.6+i*2)*30}" r="${[150,90,210,170,120][i]}" fill="${c}"/>`).join('');
+const E=[0,7,13.8,19.9,34.3,42.5];
+// REX (logo oficial) aparece solo mientras habla
+const RX=[[4.85,6.75],[14.0,16.1],[34.5,37.9]],hab=t=>Math.max(0,...RX.map(([a,b])=>io(pr(t,a,.3))*(1-io(pr(t,b,.3)))));
+const rex=(t,v,y=1410)=>{const k=hab(t);if(!k)return'';const s=k*(1+Math.abs(Math.sin(t*11))*.045);return g(`translate(225 ${y}) scale(${s}) rotate(${Math.sin(t*5)*3})`,'<image href="rex/original.png" x="-190" y="-190" width="380" height="380"/>')+(v?g(`translate(225 ${y-215}) scale(${k})`,`<rect x="-165" y="-84" width="${W2(v)+70}" height="88" rx="30" fill="${K}"/><path d="M-30 0 h50 l-34 34z" fill="${K}"/>`+T(-130,-26,42,L,v,'I','font-weight="800"')):'')};
+const W2=v=>(mc.font='800 42px I',mc.measureText(v).width);
+function A(t){return `<rect width="1080" height="1920" fill="${C}"/>${bolas(t,'#efe8da')}`+chip(t,-1,'PSICOLOGÍA DEL PRECIO',K,L)
+ +T(84,312,66,K,'¿POR QUÉ $19.990')+T(84,394,66,K,'PARECE MUCHO')+sube(t,1.9,T(84,616,176,P,'MÁS BARATO?','A','font-weight="400"'))
+ +tag(300,980,Math.sin(t*2)*3.2,'#fff',K,'$20.000',112,450)+(t>.7?tag(790,980+(1-sp(t,.7,.8))*-900,Math.sin(t*2+1)*3.2,L,K,'$19.990',112,450):'')
+ +clienta(t,540+200*hab(t),1400,1.12,t<2?'normal':'feliz',hab(t)>.5?-1:t<.8?-.8:.9,hab(t)>.5?.1:-.8)+rex(t,'¡Si son $10 nomás, po!')}
+function B(t){const u=t-E[1],n=(v,a,c1)=>{const q=io(pr(u,a,1.25));return `<text font-size="170" style="font-family:A;font-weight:400">`+[...v].map((ch,i)=>`<tspan fill="${i<2&&u>a+1.5?c1:C}" opacity="${(.25+.75*pr(q*7,i-.4,1))*(i>1?1-.75*pr(u,a+1.5,.3):1)}">${ch}</tspan>`).join('')+'</text>'};
+ const mx=Math.sin(cl((u-.9)/1.25)*Math.PI-Math.PI/2);
+ let h=`<rect width="1080" height="1920" fill="#5b2a78"/>${bolas(t,'#68338a')}`+chip(u,.05,'LO QUE HACE TU CEREBRO',L,K)+sube(u,.15,T(84,312,66,C,'LEE DE IZQUIERDA')+T(84,390,66,C,'A DERECHA'))+sube(u,2.5,T(84,540,122,L,'Y SE QUEDA CON','A','font-weight="400"')+T(84,692,122,'#ff8fcb','EL PRIMER NÚMERO','A','font-weight="400"'));
+ const y1=940,y2=1146;h+=sube(u,.5,g(`translate(96 ${y1})`,n('$19.990',.9,L)))+sube(u,.7,g(`translate(96 ${y2})`,n('$20.000',.9,'#ff6fbd')));
+ const q=io(pr(u,.9,1.25));if(u>.8&&u<2.35)h+=`<rect x="${96+q*480}" y="770" width="12" height="400" rx="6" fill="${L}" opacity="${.9*(1-pr(u,2.15,.2))}"/>`;
+ h+=pop(u,5.0,830,867,`<circle r="94" fill="${L}"/>`+T(0,52,132,K,'1','A','text-anchor="middle" font-weight="400"'))+pop(u,5.7,830,1073,`<circle r="94" fill="${P}"/>`+T(0,52,132,'#fff','2','A','text-anchor="middle" font-weight="400"'));
+ h+=clienta(t,540,1530,.98,u>5?'feliz':'normal',u<2.4?mx:.2,-.9);return h}
+function D(t){const u=t-E[2];return `<rect width="1080" height="1920" fill="${C}"/>${bolas(t,'#efe8da')}`+chip(u,.05,'PERO OJO',P,'#fff')+sube(u,.5,T(84,312,66,K,'SI EL PRIMERO')+T(84,390,66,K,'NO CAMBIA,'))+sube(u,4.1,T(84,580,176,P,'SE NOTA POCO.','A','font-weight="400"'))
+ +tag(300,980,Math.sin(t*2)*3,'#fff',K,'$24.600',112,450,out(pr(u,2.9,.4)))+(u>.4?tag(790,980+(1-sp(u,.4,.8))*-900,Math.sin(t*2+1)*3,'#fff',K,'$24.590',112,450,out(pr(u,2.9,.4))):'')
+ +clienta(t,540+200*hab(t),1400,1.12,u<2.2?'normal':'duda',hab(t)>.5?-1:Math.sin(u*2.6)*.9,hab(t)>.5?.1:-.8)+rex(t,'¡Acá está la trampa!')}
+function F(t){const u=t-E[3],fila=(a,b,y,x1,x2,bien)=>{const k=out(pr(u,a,.5));return g(`translate(${(1-k)*700} 0)`,`<rect x="84" y="${y}" width="872" height="250" rx="44" fill="#fff"/>`+T(128,y+76,36,'#7a7364',bien?'Cambia el primer número':'No cambia el primer número','I','font-weight="800"')+T(128,y+200,88,G,x1,'A','font-weight="400"')+`<path d="M446 ${y+160} h62 m-24 -24 l24 24 l-24 24" stroke="${K}" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`+T(540,y+200,88,bien?P:K,x2,'A','font-weight="400"')+pop(u,b,892,y+125,bien?ok(0,0,.85):no(0,0,.85)),k)};
+ return `<rect width="1080" height="1920" fill="${L}"/>${bolas(t,'#bbe00c')}`+chip(u,.05,'APLÍCALO HOY',K,L)+sube(u,.15,T(84,312,66,K,'REVISA TU LISTA')+T(84,390,66,K,'DE PRECIOS'))+fila(1.4,4.2,470,'$30.000','$29.990',true)+fila(5.5,9.2,750,'$35.500','$35.490',false)+fila(10.6,13.1,1030,'$10.000','$9.990',true)+clienta(t,540,1560,.92,u>8.6&&u<10.6?'duda':u>4.2?'feliz':'normal',Math.sin(u)*.5,-.9)}
+function Z(t){const u=t-E[4],s=1+Math.max(0,Math.sin((u-3.9)*5))*.05;return `<rect width="1080" height="1920" fill="${P}"/>${bolas(t,'#f5279a')}`+sube(u,.05,T(84,250,62,'#fff','¿VAS A BAJAR $10?')+T(84,332,62,'#fff','QUE CAMBIE'))+sube(u,1.8,T(84,528,186,K,'EL PRIMER','A','font-weight="400"')+T(84,752,186,L,'NÚMERO.','A','font-weight="400"'))
+ +pop(u,3.95,540,1000,g(`scale(${s})`,`<rect x="-440" y="-120" width="880" height="240" rx="50" fill="#fff"/><path d="M-376 -62 h84 v124 l-42 -34 l-42 34z" fill="${K}"/>`+T(-246,-10,47,K,'Guárdalo para tu','I','font-weight="800"')+T(-246,52,47,K,'próxima lista de precios','I','font-weight="800"')))
+ +sube(u,4.7,T(540,1218,46,'#fff','@billy.usurex · marketing explicado fácil','I','text-anchor="middle" font-weight="800"'))+rex(t,'',1390)+clienta(t,540+210*hab(t),1530,.92,'feliz',hab(t)>.5?-1:0,hab(t)>.5?0:-.5,L,'#93ad00')+`<rect y="1822" width="1080" height="98" fill="${K}"/>`+T(540,1880,27,'#cfc8d6','Fuente: Thomas y Morwitz, Journal of Consumer Research, 2005','I','text-anchor="middle" font-weight="600"')}
+function draw(t){const f=[A,B,D,F,Z],i=E.findIndex((e,k)=>t<E[k+1]);let h=f[i<0?4:i](t);const n=E[i+1];
+ if(i>=0&&i<4&&t>n-.38){const k=io(pr(t,n-.38,.38));h+=`<rect x="0" y="${1920-k*1980}" width="1080" height="2100" rx="60" fill="${['#5b2a78',C,L,P][i]}"/>`}
+ document.getElementById('s').innerHTML=h}
+</script>
