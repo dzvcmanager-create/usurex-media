@@ -18,6 +18,7 @@ function billy(t,x,y,k,mira=0){
   const img=pz&&e<.15?'blink':e<.15?'base':e<.45?'o':(Math.floor(t*7)%2?'a':'e');
   return g(`translate(${x} ${y+Math.sin(t*2.2)*5-e*6}) rotate(${Math.sin(t*1.7)*1.2+e*1.6+mira*4} 500 900) scale(${k})`,`<image href="billy/${img}.png" width="1000" height="1000"/>`);
 }
+const BOT=k=>1920-1000*k+60;   // el busto sale por abajo del cuadro: nunca se ve su borde cortado
 const fondo=(t,c=P)=>R(0,0,1080,1920,0,'#0d0d0c')+`<circle cx="${540+Math.sin(t*.8)*40}" cy="1350" r="${620+Math.sin(t*2)*14}" fill="${c}" opacity=".26"/><circle cx="540" cy="1350" r="430" fill="${c}" opacity=".32"/>`
   +[...Array(14)].map((_,i)=>`<circle cx="${(i*331)%1080}" cy="${(i*197+t*40*(1+i%3))%1920}" r="${3+i%3*2}" fill="${[L,'#fff',P][i%3]}" opacity=".3"/>`).join('');
 const logo=t=>{mc.font='800 46px U';const w=mc.measureText('USU').width;return T(84,205,46,'#fff','USU')+T(84+w,205,46,L,'REX')};
@@ -39,7 +40,7 @@ function buscador(t,a,b){
 function e1(t){
   const z=1.1-.1*out(pr(t,0,.7)),a=ss('g1',0);
   let h=fondo(t)+logo(t)+X(t,-1,370,150,'#fff','TE RECOMENDARON.')+X(t,ss('g1',1),520,122,L,'TE BUSCARON EN GOOGLE.')+X(t,ss('g1',2),680,150,P,'Y NO LLEGARON.');
-  h+=billy(t,-170,980,.86);
+  h+=billy(t,-200,BOT(.95),.95);
   h+=cel(575,790+ent(t,0,.9)*900,.72,'c1',buscador(t,a,ss('g1',2)),-4+sacude(t,ss('g1',2)));
   return g(`translate(${540-540*z} ${960-960*z}) scale(${z})`,h);
 }
@@ -48,7 +49,8 @@ function e2(t){
   const a=ss('g2',0),b=ss('g2',1);
   let h=fondo(t)+logo(t);
   if(t<b-.05)h+=Un(t,a-.1,330,58,'#fff','TE BUSCARON Y NO VIERON:')+fila(t,a+.35,480,'¿QUÉ HACES?')+fila(t,a+.95,610,'¿CUÁNTO CUESTA?')+fila(t,a+1.6,740,'¿CÓMO TE ESCRIBO?');
-  else h+=g(`translate(${sacude(t,b+.2,.4,14)} 0)`,X(t,b-.05,470,190,'#fff','LE COMPRARON')+X(t,b+.25,700,230,P,'A OTRO.'));
+  else h+=g(`translate(${sacude(t,b+.2,.4,14)} 0)`,X(t,b-.05,430,190,'#fff','LE COMPRARON')+X(t,b+.25,650,230,P,'A OTRO.'))
+     +pop(t,b+.45,470,810,R(-10,-70,540,140,44,WAG)+T(26,-18,34,'#fff','A la barbería de al lado:','I','font-weight="800"')+T(26,36,42,'#fff','«¿Tienen hora hoy?» ✓✓','I','font-weight="800"'));
   return h+billy(t,-40,960,1.12);
 }
 // 3 · AGITAR: REX encara al dueño
@@ -66,37 +68,40 @@ function sitios(t,a){
 function e4(t){
   const a=ss('g4',0),b=ss('g4',1);
   let h=fondo(t,L)+logo(t)+chip(t,a-.1,'SITIO EXPRESS',L,K).replace('y="150"','y="250"').replace('y="195"','y="295"');
-  h+=X(t,a+.15,500,180,'#fff','TU PÁGINA')+X(t,b,690,180,L,'LISTA EN 5 DÍAS');
-  h+=billy(t,-170,980,.86);
+  h+=X(t,a+.15,500,180,'#fff','TU PÁGINA')+X(t,b,690,180,L,'LISTA EN 5 DÍAS')+sube(t,b+.5,T(84,770,38,'#fff','Sitios reales que ya hicimos ↓','I','font-weight="800"'));
+  h+=billy(t,-200,BOT(.95),.95);
   h+=cel(575,790+ent(t,a,.9)*900,.72,'c4',sitios(t,b),3);
-  return h+pop(t,b+.35,575,800,`<circle r="95" fill="${P}"/>`+cen(0,12,100,'#fff','5','A')+cen(0,58,30,'#fff','DÍAS','I').replace('font-family:I"','font-family:I;font-weight:800"'));
+  return h+pop(t,b+.35,965,760,`<circle r="95" fill="${P}"/>`+cen(0,12,100,'#fff','5','A')+cen(0,58,30,'#fff','DÍAS','I').replace('font-family:I"','font-family:I;font-weight:800"'));
 }
 // 5 · PIERDES (3) / GANAS (5), con tiempo para leer
 function e5(t){
   const a=vv('g5a'),b=vv('g5b'),on=io(pr(t,b-.1,.35));
   const lado=(x,c,bg,tit,sub,its,a0,bien,luz)=>g('',R(x,0,540,1920,0,bg)+g(`translate(${x} 0)`,
-     T(60,345,110,c,tit,'A')+T(62,405,32,'#fff',sub,'U')+its.map((l,i)=>sube(t,a0[i],(bien?ok:no)(88,478+i*150,.68)+T(146,494+i*150,56,'#fff',l[0],'A')+T(146,554+i*150,56,c,l[1],'A'))).join('')),luz);
+     T(60,345,110,c,tit,'A')+T(62,405,32,c==K?K:'#fff',sub,'U')+its.map((l,i)=>sube(t,a0[i],(bien?ok:no)(88,478+i*150,.68)+T(146,494+i*150,56,bien&&luz>.5&&c==K?K:'#fff',l[0],'A')+T(146,554+i*150,56,c,l[1],'A'))).join('')),luz);
   let h=R(0,0,1080,1920,0,'#0d0d0c');
   h+=lado(0,P,VINO,'PIERDES','SIN PÁGINA',[['EL CLIENTE','RECOMENDADO'],['VENTAS QUE','NO VES'],['TIEMPO EN','LO MISMO']],[ss('g5a',1),ss('g5a',2),ss('g5a',3)],0,1-.55*on);
-  h+=lado(540,L,'#1b2410','GANAS','CON PÁGINA',[['TE ENCUENTRAN','EN GOOGLE'],['VEN QUÉ HACES','Y DESDE CUÁNTO'],['TE ESCRIBEN','DECIDIDOS'],['TE VEN COMO','NEGOCIO SERIO'],['RESPONDES','MENOS']],[0,1,2,3,4].map(j=>ss('g5b',j)),1,t<b-.1?.22:1);
+  const pr5=io(pr(t,b-.1,.4));
+  h+=lado(540,pr5>.5?K:L,pr5>.5?L:'#1b2410','GANAS','CON PÁGINA',[['TE ENCUENTRAN','EN GOOGLE'],['VEN QUÉ HACES','Y DESDE CUÁNTO'],['TE ESCRIBEN','DECIDIDOS'],['TE VEN COMO','NEGOCIO SERIO'],['RESPONDES','MENOS']],[0,1,2,3,4].map(j=>ss('g5b',j)),1,t<b-.1?.22:1);
   h+=R(538,0,4,1920,0,'#fff','opacity=".5"')+logo(t);
-  return h+billy(t,270,1180+ent(t,a-.1,.7)*500,.6);
+  return h+billy(t,180,BOT(.72)+ent(t,a-.1,.7)*500,.72);
 }
 // 6 · OFERTA con valor apilado (todo lo que incluye por un solo precio)
 function e6(t){
-  const a=ss('g6',0),b=ss('g6',1),z=1+.05*Math.sin(cl((t-a-.3)/.4)*Math.PI);
-  let h=fondo(t)+logo(t)+Un(t,a-.1,290,60,'#fff','SITIO EXPRESS INCLUYE:');
-  const its=['Página a medida con neuromarketing','Textos que venden','8 fotos de tus productos','SEO y diseño UX/UI','Estudio de tu competencia','Dominio .cl y correo el 1er año','Análisis de fugas GRATIS','Lista en 5 días'];
-  h+=its.map((l,i)=>sube(t,a+.7+i*.3,ok(122,362+i*70,.54)+T(168,378+i*70,42,i==6?L:'#fff',l,'I','font-weight="800"'))).join('');
-  h+=sube(t,a-.05,g(`translate(84 1120) scale(${z})`,T(0,0,230,L,'$99.990','A'))+T(84,1215,88,'#fff','+ IVA','A'));
-  h+=sube(t,b+1.0,T(84,1300,40,'#ffd9ee','Desde el 2º año: dominio y correo','I','font-weight="800"')+T(84,1352,40,'#ffd9ee','$24.990 + IVA al año','I','font-weight="800"'));
-  return h+billy(t,520,1220+ent(t,a-.1,.7)*500,.58);
+  const a=ss('g6',0),b=ss('g6',1),z=1+.06*Math.sin(cl((t-a-.25)/.4)*Math.PI);
+  let h=fondo(t)+logo(t)+Un(t,a-.15,285,56,'#fff','TODO ESTO, LISTO EN 5 DÍAS:');
+  // cada cosa incluida dicha como lo que GANA el dueño (no como tarea)
+  const its=[['Una página que vende por ti'],['Textos que hacen que te escriban'],['8 fotos que dan ganas de comprar'],['Que te encuentren en Google'],['Cómo ganarle a tu competencia'],['Tu dominio .cl y correo (1er año)']];
+  h+=its.map((l,i)=>sube(t,a+.35+i*.32,ok(122,366+i*74,.56)+T(170,382+i*74,46,'#fff',l[0],'I','font-weight="800"'))).join('');
+  h+=sube(t,b-.1,R(84,800,880,86,43,L)+T(124,856,40,K,'+ GRATIS: dónde se te van los clientes','I','font-weight="800"'));
+  h+=sube(t,a-.05,g(`translate(84 1150) scale(${z})`,T(0,0,220,L,'$99.990','A'))+T(84,1240,86,'#fff','+ IVA','A'));
+  h+=sube(t,b+.9,T(84,1315,38,'#ffd9ee','Desde el 2º año: dominio y correo','I','font-weight="800"')+T(84,1365,38,'#ffd9ee','$24.990 + IVA al año','I','font-weight="800"'));
+  return h+billy(t,430,BOT(.7)+ent(t,a-.1,.7)*500,.7);
 }
 // 7 · ESCASEZ real
 function e7(t){
   const a=vv('g7');let h=fondo(t)+logo(t)+X(t,a-.05,470,230,'#fff','SOLO 5 CUPOS')+X(t,a+.3,680,200,P,'AL MES');
   h+=[0,1,2,3,4].map(i=>pop(t,a+.25+i*.12,150+i*170,860,R(-70,-70,140,140,30,'none',`stroke="${L}" stroke-width="10"`)+cen(0,30,80,L,String(i+1),'A'))).join('');
-  return h+billy(t,-170,980,.86);
+  return h+billy(t,-200,BOT(.95),.95);
 }
 // 8 · CTA a WhatsApp
 function e8(t){
@@ -105,7 +110,7 @@ function e8(t){
   h+=pop(t,a+.5,540,1010,g(`scale(${pul})`,R(-430,-90,860,180,90,WAG)+cen(0,22,58,'#fff','WhatsApp +56 9 3561 3004','I').replace('font-family:I"','font-family:I;font-weight:800"')));
   if(tap>0&&tap<1)h+=`<circle cx="760" cy="1010" r="${30+tap*160}" fill="none" stroke="#fff" stroke-width="${10*(1-tap)}" opacity="${1-tap}"/>`;
   h+=sube(t,a+.9,T(84,1210,40,'#fff','Antes te mostramos gratis','I','font-weight="800"')+T(84,1262,40,L,'dónde se te van los clientes.','I','font-weight="800"'));
-  return h+billy(t,520,1300,.58);
+  return h+billy(t,430,BOT(.7),.7);
 }
 // escena 9: firma de REX, con la Y y el DEJA DE CAGARLA marcados
 const cierre2=(t,a,b)=>{const u=pr(t,b+1.0,.55),z=u*u,gol=t>b+.45&&t<b+.75?1+.08*Math.sin(pr(t,b+.45,.3)*Math.PI):1;return R(0,0,1080,1920,0,'#0d0d0c')+`<circle cx="540" cy="1230" r="${640+Math.sin(t*5)*20}" fill="${P}" opacity=".3"/><circle cx="540" cy="1230" r="440" fill="${P}" opacity=".4"/>`+Un(t,a-.1,330,72,'#fff','Y POR FAVOR,')+X(t,b-.05,560,230,L,'DEJA DE')+g(`translate(${540-540*gol} ${700-700*gol}) scale(${gol})`,X(t,b+.4,800,260,P,'CAGARLA.'))+sube(t,b+.6,T(84,892,40,'#fff','USUREX · Escríbenos WEB al +56 9 3561 3004','I','font-weight="800"'))+REX(t,'llamame',560,1600+(1-sp(t,a-.15,.6))*900,1.02)
