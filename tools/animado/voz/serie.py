@@ -36,7 +36,7 @@ ID=sys.argv[1];G=GUIONES[ID]+([] if ID in('likes','desc','billy') else [CIERRE])
 TR='silenceremove=start_periods=1:start_threshold=-62dB,areverse,silenceremove=start_periods=1:start_threshold=-62dB,areverse'
 CL='highpass=f=80,equalizer=f=3200:t=q:w=1:g=2,acompressor=threshold=-20dB:ratio=3:attack=8:release=120,loudnorm=I=-16:TP=-2'
 F={'H':(MX,1.03,0,f'[0]aresample=48000,{TR},rubberband=pitch=.67,highpass=f=65,equalizer=f=3200:t=q:w=1:g=3,acompressor=threshold=-20dB:ratio=3:attack=8:release=120,loudnorm=I=-16:TP=-2[o]'),'N':(MX,1.03,0,f'[0]aresample=48000,{TR},{CL}[o]'),'C':(MX,1.0,0,f'[0]aresample=48000,rubberband=pitch=1.1,{CL}[o]'),'M':(AL,.95,0,f'[0]aresample=48000,{TR},rubberband=pitch=.94:formant=preserved,{CL}[o]'),
-'R':(K,.95,29,f'[0]aresample=48000,{TR},rubberband=pitch=.85:formant=shifted,volume=4dB,asoftclip=type=tanh,equalizer=f=160:t=q:w=1:g=4,equalizer=f=2600:t=q:w=1:g=5,aecho=0.8:0.5:40|80:0.25|0.12,loudnorm=I=-15:TP=-2[o]')}
+'R':(K,.95,29,f'[0]aresample=48000,{TR},rubberband=pitch=.85:formant=shifted,volume=4dB,asoftclip=type=tanh,highpass=f=80,equalizer=f=160:t=q:w=1:g=1.5,equalizer=f=2600:t=q:w=1:g=5,aecho=0.8:0.5:40|80:0.25|0.12,loudnorm=I=-15:TP=-2[o]')}
 F['B']=F['H'];t=0;L=[];EN=[];EB=[]
 for i,(q,x,p) in enumerate(G):
     m,v,sid,fc=F[q];a=m.generate(x,sid=sid,speed=v);sf.write('raw.wav',np.array(a.samples),a.sample_rate);f=f'{ID}{i:02d}.wav'

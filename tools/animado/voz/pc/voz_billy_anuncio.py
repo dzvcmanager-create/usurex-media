@@ -2,7 +2,7 @@
 """Voz de Billy (acento chileno) para el Anuncio Ganador Sitio Express. Va en la carpeta "REX IA Live" del PC.
 1) Microsoft es-CL-LorenzoNeural lee cada frase ya pasada por PRONUNCIA (como se dice, no como se escribe).
 2) El convertidor de Chatterbox cambia el timbre por el de Billy (voz/billy_ref.wav).
-Cada frase sale en 2 escrituras (a y b) para elegir la que se entienda mejor. Salida: salida_billy/anuncio/"""
+Cada frase sale en 2 escrituras (a y b) para elegir la que se entienda mejor. Salida: salida_billy/anuncio/. Despues Claude les aplica la EQ de voz/pc/eq_billy.txt (menos graves, mas presencia)."""
 import asyncio, re, time
 from pathlib import Path
 import numpy as np, soundfile as sf, torch, torchaudio, librosa, perth, edge_tts

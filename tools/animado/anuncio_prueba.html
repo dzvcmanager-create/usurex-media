@@ -30,5 +30,9 @@ function s1(t){
   if(t>B2+.3)h+=coment(t,B2+.3,860,'Tengo una barbería');
   return h+sube(t,.4,firma(1880));
 }
-correr([0,CI-.25,FIN],[s1,t=>cierre(t,CI)],['#0d0d0c','#0d0d0c']);
+// cierre marcado: 'DEJA DE CAGARLA' entra cuando REX lo dice (DJ = inicio de 'deja') y el lápiz sale al terminar
+const DJ=CI+1.37;
+const cierre2=(t,a,b)=>{const u=pr(t,b+1.0,.55),z=u*u,gol=t>b+.45&&t<b+.75?1+.08*Math.sin(pr(t,b+.45,.3)*Math.PI):1;return R(0,0,1080,1920,0,'#0d0d0c')+`<circle cx="540" cy="1230" r="${640+Math.sin(t*5)*20}" fill="${P}" opacity=".3"/><circle cx="540" cy="1230" r="440" fill="${P}" opacity=".4"/>`+Un(t,a-.1,330,72,'#fff','Y POR FAVOR,')+X(t,b-.05,560,230,L,'DEJA DE')+g(`translate(${540-540*gol} ${700-700*gol}) scale(${gol})`,X(t,b+.4,800,260,P,'CAGARLA.'))+sube(t,b+.6,T(84,892,40,'#fff','Marketing pa’ no cagarla · @billy.usurex','I','font-weight="800"'))+REX(t,'llamame',560,1600+(1-sp(t,a-.15,.6))*900,1.02)
+ +(u>0&&u<1?g(`translate(${300+z*260} ${1380-Math.sin(u*Math.PI)*260+z*500}) rotate(${u*620}) scale(${.5+z*5})`,R(-120,-20,200,40,6,'#ffb020')+R(-150,-20,34,40,8,'#ff8fcb')+`<path d="M80 -20 L130 0 L80 20z" fill="#f3d3a6"/><path d="M114 -7 L130 0 L114 7z" fill="${K}"/>`):'')};
+correr([0,CI-.25,FIN],[s1,t=>cierre2(t,CI,DJ)],['#0d0d0c','#0d0d0c']);
 </script>

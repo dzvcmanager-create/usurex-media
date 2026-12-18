@@ -1,0 +1,1 @@
+highpass=f=100,highpass=f=100,equalizer=f=170:t=q:w=0.9:g=-9,equalizer=f=320:t=q:w=1:g=-2,equalizer=f=1400:t=q:w=1:g=5,equalizer=f=3300:t=q:w=1:g=4,equalizer=f=6500:t=q:w=1:g=1.5,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120,loudnorm=I=-16:TP=-1.5
