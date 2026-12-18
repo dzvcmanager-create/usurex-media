@@ -17,10 +17,11 @@ PRONUNCIA = {
 FRASES = [
     ("prueba_instagram", "Mucha gente me escribe: tengo Instagram, pero no me llega nadie."),
     ("g1", "Te recomendaron. Te buscaron en Google. Y no llegaron."),
-    ("g2", "No vieron qué haces, cuánto cuesta ni cómo escribirte. Le compraron a otro."),
+    ("g2", "No vieron qué haces, cuánto cuesta, ni cómo escribirte. Le compraron a otro."),
     ("g3", "Pasa, y no lo ves."),
     ("g4", "Sitio Express: tu página lista en 5 días."),
-    ("g5", "Sin página pierdes al cliente que te recomendaron. Con ella te encuentran, ven qué haces y te escriben decididos."),
+    ("g5a", "Sin página, pierdes al cliente que te recomendaron."),
+    ("g5b", "Con ella, te encuentran. Ven qué haces. Y te escriben decididos."),
     ("g6", "$99.990 más IVA, con el análisis de fugas gratis."),
     ("g7", "Solo 5 cupos al mes."),
     ("g8", "Escríbenos WEB por WhatsApp."),

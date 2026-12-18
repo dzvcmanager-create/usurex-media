@@ -1,0 +1,118 @@
+<meta charset=utf-8><style>
+@font-face{font-family:A;src:url(../afv/fonts/anton-latin-400-normal.woff2)}@font-face{font-family:U;src:url(../afv/fonts/unbounded-latin-800-normal.woff2)}
+@font-face{font-family:I;font-weight:600;src:url(../afv/fonts/inter-tight-latin-600-normal.woff2)}@font-face{font-family:I;font-weight:800;src:url(../afv/fonts/inter-tight-latin-800-normal.woff2)}
+*{margin:0}body{width:1080px;height:1920px;overflow:hidden}svg{display:block}text{font-family:U;font-weight:800}</style>
+<div style="position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;opacity:0"><img src=billy/base.png><img src=billy/a.png><img src=billy/e.png><img src=billy/o.png><img src=billy/blink.png><img src=rex/explica_fondo.png><img src=rex/explica_mandibula.png><img src=rex/explica_superior.png><img src=rex/llamame_fondo.png><img src=rex/llamame_mandibula.png><img src=rex/llamame_superior.png><img src=rex/brazos.png><img src=../../web/a/itr_mob.jpg><img src=../../web/a/omni_mob.jpg><img src=../../web/a/kawa_mob.jpg></div>
+<svg id=s width=1080 height=1920 viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src=anuncio_datos.js></script>
+<script src=lib.js></script>
+<script>
+// ANUNCIO GANADOR · Sitio Express (Meta, 9:16). Tiempos desde anuncio_datos.js: V[i]=[inicio,fin,quién,id], S[i]=inicio de cada frase.
+// Reglas: movimiento desde el cuadro 1, texto grande que se entiende sin sonido, 1 idea por escena, dolor → problema → solución → pierdes/ganas → oferta → escasez → CTA → firma.
+// Zona segura: textos entre y=250 y y=1500, sin pasar x=960 (íconos de Reels/TikTok a la derecha y abajo).
+const s=(i,j=0)=>S[i][j],FIN=f(10)+.8,WAG='#1fbf63',VINO='#3a0d1d';
+const bocaB=t=>{for(const [a,e] of EB){const i=(t-a)*30;if(i>=0&&i<e.length-1){const n=i|0;return e[n]+(e[n+1]-e[n])*(i-n)}}return 0};
+function billy(t,x,y,k,mira=0){
+  const e=bocaB(t),pz=[1.4,5.2,9.6,13.9,18.4].some(p=>t>p&&t<p+.13);
+  const img=pz&&e<.15?'blink':e<.15?'base':e<.45?'o':(Math.floor(t*7)%2?'a':'e');
+  return g(`translate(${x} ${y+Math.sin(t*2.2)*5-e*6}) rotate(${Math.sin(t*1.7)*1.2+e*1.6+mira*4} 500 900) scale(${k})`,`<image href="billy/${img}.png" width="1000" height="1000"/>`);
+}
+const fondo=(t,c=P)=>R(0,0,1080,1920,0,'#0d0d0c')+`<circle cx="${540+Math.sin(t*.8)*40}" cy="1350" r="${620+Math.sin(t*2)*14}" fill="${c}" opacity=".26"/><circle cx="540" cy="1350" r="430" fill="${c}" opacity=".32"/>`
+  +[...Array(14)].map((_,i)=>`<circle cx="${(i*331)%1080}" cy="${(i*197+t*40*(1+i%3))%1920}" r="${3+i%3*2}" fill="${[L,'#fff',P][i%3]}" opacity=".3"/>`).join('');
+const logo=t=>{mc.font='800 46px U';const w=mc.measureText('USU').width;return T(84,205,46,'#fff','USU')+T(84+w,205,46,L,'REX')};
+const sacude=(t,a,d=.35,m=10)=>t>a&&t<a+d?Math.sin((t-a)*70)*m*(1-(t-a)/d):0;
+const fila=(t,a,y,tx,c='#fff',bien=0)=>sube(t,a,(bien?ok:no)(140,y-38,.9)+T(215,y,92,c,tx,'A'));
+// celular: pantalla 600x1250
+const cel=(x,y,k,id,inner,rot=0)=>g(`translate(${x} ${y}) rotate(${rot} 300 625) scale(${k})`,`<rect x="-22" y="-22" width="644" height="1294" rx="92" fill="#000" opacity=".35" transform="translate(18 26)"/><rect x="-22" y="-22" width="644" height="1294" rx="92" fill="#1b1a1f"/><rect x="-10" y="-10" width="620" height="1270" rx="82" fill="#33303a"/><clipPath id="${id}"><rect width="600" height="1250" rx="72"/></clipPath><g clip-path="url(#${id})">${inner}</g><rect x="232" y="20" width="136" height="36" rx="18" fill="#000"/>`);
+// escena 1: lo buscan en el celular y le aparece la competencia
+function buscador(t,a,b){
+  const q='barbería cerca de mí',n=Math.round(cl((t-a-.15)/.8)*q.length),r=sp(t,a+1.05,.6),fin=pr(t,b,.3);
+  const card=(y,tit,l2,l3,bien,k)=>g(`translate(0 ${(1-k)*60})`,R(30,y,540,250,34,'#fff',`stroke="${bien?P:'#e6e1ea'}" stroke-width="${bien?6:3}"`)+T(62,y+72,40,K,tit,'I','font-weight="800"')+T(62,y+124,30,bien?'#e0a100':'#9a95a0',l2,'I','font-weight="800"')+
+    (bien?R(62,y+156,190,62,31,K)+T(92,y+197,28,'#fff','Sitio web','I','font-weight="800"')+R(268,y+156,200,62,31,WAG)+T(300,y+197,28,'#fff','WhatsApp','I','font-weight="800"'):T(62,y+190,30,'#b4afba',l3,'I','font-weight="800"')),k);
+  let h=R(0,0,600,1250,0,'#f4f2f6')+R(0,0,600,170,0,'#fff')+R(30,92,540,66,33,'#eeeaf2')+`<circle cx="70" cy="125" r="14" fill="none" stroke="#7a7482" stroke-width="5"/><path d="M80 135 l12 12" stroke="#7a7482" stroke-width="5" stroke-linecap="round"/>`
+   +T(104,137,30,K,q.slice(0,n)+(Math.floor(t*3)%2&&n<q.length?'|':''),'I','font-weight="600"');
+  if(t>a+1.05){h+=card(210,'Barbería de al lado','★★★★★ 4,8 · Abierto ahora','',1,cl(r));h+=card(490,'Tu barbería','Sin sitio web','Sin precios · Sin horario',0,cl(sp(t,a+1.3,.6)));}
+  if(fin>0)h+=g(`translate(300 615) rotate(-12) scale(${.6+.4*out(fin)})`,R(-230,-60,460,120,20,'none',`stroke="#e2304a" stroke-width="12"`)+cen(0,34,84,'#e2304a','NO LLEGARON','A'),fin);
+  return h;
+}
+function e1(t){
+  const z=1.1-.1*out(pr(t,0,.7));
+  let h=fondo(t)+logo(t);
+  h+=X(t,s(0,0),380,150,'#fff','TE RECOMENDARON.')+X(t,s(0,1),540,128,L,'TE BUSCARON EN GOOGLE.')+X(t,s(0,2),700,150,P,'Y NO LLEGARON.');
+  h+=cel(240,780+(1-sp(t,0,.9))*900,1,'c1',buscador(t,s(0,0),s(0,2)),-4+sacude(t,s(0,2)));
+  return g(`translate(${540-540*z} ${960-960*z}) scale(${z})`,h);
+}
+// escena 2: no vieron nada → le compraron a otro
+function e2(t){
+  const a=s(1,0),b=s(1,1);
+  let h=fondo(t)+logo(t);
+  if(t<b-.05)h+=Un(t,a-.1,330,58,'#fff','TE BUSCARON Y NO VIERON:')+fila(t,a+.35,480,'¿QUÉ HACES?')+fila(t,a+.95,610,'¿CUÁNTO CUESTA?')+fila(t,a+1.6,740,'¿CÓMO TE ESCRIBO?');
+  else h+=g(`translate(${sacude(t,b+.2,.4,14)} 0)`,X(t,b-.05,470,190,'#fff','LE COMPRARON')+X(t,b+.25,700,230,P,'A OTRO.'));
+  h+=billy(t,-40,960,1.12);
+  return h;
+}
+// escena 3: REX agita; Billy remata
+function e3(t){
+  const a=v(2),b=v(3);
+  let h=fondo(t)+logo(t);
+  if(t<b-.1)h+=X(t,a,420,210,L,'¿Y TÚ?')+X(t,a+.75,620,128,'#fff','NI TE DISTE CUENTA.');
+  else h+=X(t,b,420,200,'#fff','PASA.')+X(t,b+.5,640,200,P,'Y NO LO VES.');
+  h+=billy(t,-40-io(pr(t,a-.3,.5))*230,960,1.12,io(pr(t,a-.3,.5)));
+  h+=REX(t,'explica',860+(1-sp(t,a-.35,.8))*700,1500,.9,-6);
+  return h;
+}
+// escena 4: la solución, con sitios reales entregados
+function sitios(t,a){
+  const im=['itr_mob','omni_mob','kawa_mob'],i=Math.min(2,Math.floor(cl((t-a)/.95)*3)),sc=600/[459,560,560][i],h0=[1034,1212,1212][i]*sc;
+  return R(0,0,600,1250,0,'#fff')+`<image href="../../web/a/${im[i]}.jpg" x="0" y="${-cl((t-a-i*.95)/.95)*Math.max(0,h0-1250)*.5}" width="600" height="${h0}"/>`;
+}
+function e4(t){
+  const a=s(4,0),b=s(4,1);
+  let h=fondo(t,L)+logo(t)+chip(t,a-.1,'SITIO EXPRESS',L,K).replace('y="150"','y="250"').replace('y="195"','y="295"');
+  h+=X(t,a+.15,520,190,'#fff','TU PÁGINA')+X(t,b,720,200,L,'LISTA EN 5 DÍAS');
+  h+=cel(250,800+(1-sp(t,a,.9))*900,.95,'c4',sitios(t,b),3);
+  h+=pop(t,b+.35,860,1060,`<circle r="105" fill="${P}"/>`+cen(0,10,110,'#fff','5','A')+cen(0,62,32,'#fff','DÍAS','I').replace('font-family:I"','font-family:I;font-weight:800"'));
+  return h;
+}
+// escena 5: pierdes / ganas en pantalla dividida
+function e5(t){
+  const a=v(5),b=v(6),on=io(pr(t,b-.1,.35));
+  const lado=(x,c,bg,tit,sub,its,a0,bien,luz)=>g('',R(x,0,540,1920,0,bg)+g(`translate(${x} 0)`,
+     T(60,340,110,c,tit,'A')+T(62,400,32,'#fff',sub,'U')+its.map((l,i)=>sube(t,a0[i],(bien?ok:no)(90,470+i*230,.75)+T(150,488+i*230,62,'#fff',l[0],'A')+T(150,556+i*230,62,c,l[1],'A'))).join('')),luz);
+  let h=R(0,0,1080,1920,0,'#0d0d0c');
+  h+=lado(0,P,VINO,'PIERDES','SIN PÁGINA',[['EL CLIENTE','RECOMENDADO'],['VENTAS QUE','NO VES'],['RESPONDER','LO MISMO']],[a+.1,a+.9,a+1.7],0,1-.6*on);
+  h+=lado(540,L,'#1b2410','GANAS','CON PÁGINA',[['TE','ENCUENTRAN'],['VEN QUÉ HACES','Y DESDE CUÁNTO'],['TE ESCRIBEN','DECIDIDOS']],[s(6,0),s(6,1),s(6,2)],1,t<b-.1?.25:1);
+  h+=R(538,0,4,1920,0,'#fff','opacity=".5"')+logo(t);
+  return h;
+}
+// escena 6: oferta y riesgo bajo
+function e6(t){
+  const a=s(7,0),b=s(7,1),z=1+.05*Math.sin(cl((t-a-.3)/.4)*Math.PI);
+  let h=fondo(t)+logo(t)+Un(t,a-.1,290,60,'#fff','SITIO EXPRESS');
+  h+=sube(t,a,g(`translate(84 600) scale(${z})`,T(0,0,280,L,'$99.990','A'))+T(84,715,110,'#fff','+ IVA','A'));
+  h+=[['Análisis de fugas GRATIS',b],['Dominio .cl el 1er año incluido',b+.45],['Lista en 5 días',b+.9]].map(([l,c],i)=>sube(t,c,ok(130,830+i*120,.7)+T(190,846+i*120,50,'#fff',l,'I','font-weight="800"'))).join('');
+  h+=sube(t,b+1.3,T(84,1220,38,'#ffd9ee','Desde el 2º año: dominio y correo','I','font-weight="800"')+T(84,1272,38,'#ffd9ee','$24.990 + IVA al año','I','font-weight="800"'));
+  h+=REX(t,'brazos',985+(1-sp(t,a+.4,.8))*400,1640,.72,-10);
+  return h;
+}
+// escena 7: escasez real (5 cupos al mes)
+function e7(t){
+  const a=v(8);let h=fondo(t)+logo(t)+X(t,a-.05,470,230,'#fff','SOLO 5 CUPOS')+X(t,a+.3,680,200,P,'AL MES');
+  h+=[0,1,2,3,4].map(i=>pop(t,a+.25+i*.12,150+i*170,860,R(-70,-70,140,140,30,'none',`stroke="${L}" stroke-width="10"`)+cen(0,30,80,L,String(i+1),'A'))).join('');
+  return h;
+}
+// escena 8: CTA a WhatsApp
+function e8(t){
+  const a=v(9),pul=1+.04*Math.sin(t*9),tap=pr(t,a+.9,.5);
+  let h=fondo(t,WAG)+logo(t)+X(t,a-.05,500,200,'#fff','ESCRÍBENOS')+X(t,a+.25,780,300,L,'«WEB»');
+  h+=pop(t,a+.5,540,1010,g(`scale(${pul})`,R(-430,-90,860,180,90,WAG)+cen(0,22,58,'#fff','WhatsApp +56 9 3561 3004','I').replace('font-family:I"','font-family:I;font-weight:800"')));
+  if(tap>0&&tap<1)h+=`<circle cx="760" cy="1010" r="${30+tap*160}" fill="none" stroke="#fff" stroke-width="${10*(1-tap)}" opacity="${1-tap}"/>`;
+  h+=sube(t,a+.9,T(84,1210,44,'#fff','Antes te mostramos gratis','I','font-weight="800"')+T(84,1268,44,L,'dónde se te van los clientes.','I','font-weight="800"'));
+  return h;
+}
+// escena 9: firma de REX, con la Y y el DEJA DE CAGARLA marcados
+const cierre2=(t,a,b)=>{const u=pr(t,b+1.0,.55),z=u*u,gol=t>b+.45&&t<b+.75?1+.08*Math.sin(pr(t,b+.45,.3)*Math.PI):1;return R(0,0,1080,1920,0,'#0d0d0c')+`<circle cx="540" cy="1230" r="${640+Math.sin(t*5)*20}" fill="${P}" opacity=".3"/><circle cx="540" cy="1230" r="440" fill="${P}" opacity=".4"/>`+Un(t,a-.1,330,72,'#fff','Y POR FAVOR,')+X(t,b-.05,560,230,L,'DEJA DE')+g(`translate(${540-540*gol} ${700-700*gol}) scale(${gol})`,X(t,b+.4,800,260,P,'CAGARLA.'))+sube(t,b+.6,T(84,892,40,'#fff','USUREX · Escríbenos WEB al +56 9 3561 3004','I','font-weight="800"'))+REX(t,'llamame',560,1600+(1-sp(t,a-.15,.6))*900,1.02)
+ +(u>0&&u<1?g(`translate(${300+z*260} ${1380-Math.sin(u*Math.PI)*260+z*500}) rotate(${u*620}) scale(${.5+z*5})`,R(-120,-20,200,40,6,'#ffb020')+R(-150,-20,34,40,8,'#ff8fcb')+`<path d="M80 -20 L130 0 L80 20z" fill="#f3d3a6"/><path d="M114 -7 L130 0 L114 7z" fill="${K}"/>`):'')};
+correr([0,v(1)-.12,v(2)-.12,v(4)-.15,v(5)-.15,v(7)-.15,v(8)-.12,v(9)-.12,v(10)-.25,FIN],
+  [e1,e2,e3,e4,e5,e6,e7,e8,t=>cierre2(t,s(10,0),s(10,1))],['#0d0d0c',P,'#0d0d0c','#1b2410','#0d0d0c',P,WAG,'#0d0d0c']);
+</script>
