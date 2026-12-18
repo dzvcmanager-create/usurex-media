@@ -1,0 +1,34 @@
+<meta charset=utf-8><style>
+@font-face{font-family:A;src:url(../afv/fonts/anton-latin-400-normal.woff2)}@font-face{font-family:U;src:url(../afv/fonts/unbounded-latin-800-normal.woff2)}
+@font-face{font-family:I;font-weight:600;src:url(../afv/fonts/inter-tight-latin-600-normal.woff2)}@font-face{font-family:I;font-weight:800;src:url(../afv/fonts/inter-tight-latin-800-normal.woff2)}
+*{margin:0}body{width:1080px;height:1920px;overflow:hidden}svg{display:block}text{font-family:U;font-weight:800}</style>
+<div style="position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;opacity:0"><img src=billy/base.png><img src=billy/a.png><img src=billy/e.png><img src=billy/o.png><img src=billy/blink.png><img src=rex/explica_fondo.png><img src=rex/explica_mandibula.png><img src=rex/explica_superior.png><img src=rex/llamame_fondo.png><img src=rex/llamame_mandibula.png><img src=rex/llamame_superior.png></div>
+<svg id=s width=1080 height=1920 viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src=anuncio_prueba_datos.js></script>
+<script src=lib.js></script>
+<script>
+// PRUEBA de voces e interacción (18-12): Billy (voz clonada chilena) presenta, REX aparece cuando lo nombra y cierra.
+const FIN=f(2)+.9, B2=v(1), RX=B2+1.78, CI=v(2);
+const bocaB=t=>{for(const [a,e] of EB){const i=(t-a)*30;if(i>=0&&i<e.length-1){const n=i|0;return e[n]+(e[n+1]-e[n])*(i-n)}}return 0};
+const PARP=[1.4,3.9,6.1,8.6];
+function billy(t,x,y,k,mira){
+  const e=bocaB(t),pz=PARP.some(p=>t>p&&t<p+.13);
+  const img=pz&&e<.15?'blink':e<.15?'base':e<.45?'o':(Math.floor(t*7)%2?'a':'e');
+  const nod=Math.sin(t*1.7)*1.2+e*1.6+mira*4,y2=y+Math.sin(t*2.2)*5-e*6;
+  return g(`translate(${x} ${y2}) rotate(${nod} 500 900) scale(${k})`,`<image href="billy/${img}.png" width="1000" height="1000"/>`);
+}
+const fondo=t=>R(0,0,1080,1920,0,'#0d0d0c')+`<circle cx="${540+Math.sin(t*.8)*40}" cy="1350" r="${620+Math.sin(t*2)*14}" fill="${P}" opacity=".28"/><circle cx="540" cy="1350" r="430" fill="${P}" opacity=".35"/>`
+  +[...Array(14)].map((_,i)=>`<circle cx="${(i*331)%1080}" cy="${(i*197+t*40*(1+i%3))%1920}" r="${3+i%3*2}" fill="${[L,'#fff',P][i%3]}" opacity=".35"/>`).join('');
+function s1(t){
+  const sl=io(pr(t,RX-.35,.6)),mira=sl;   // Billy se corre y mira a REX cuando lo nombra
+  const z=t<.6?1.08-.08*out(pr(t,0,.6)):1;  // empuje de cámara en el primer segundo
+  let h=fondo(t)+chip(t,0,'PRUEBA DE VOCES · USUREX',L,K);
+  if(t<B2-.1)h+=X(t,.25,400,120,'#fff','MUCHA GENTE ME ESCRIBE:')+X(t,1.5,570,150,L,'«TENGO INSTAGRAM,')+X(t,2.5,740,150,P,'PERO NO ME LLEGA NADIE»');
+  else h+=X(t,B2,400,130,'#fff','COMENTA TU RUBRO')+X(t,RX,570,150,L,'Y REX TE DICE')+X(t,RX+.9,740,160,P,'TU PRIMER ERROR');
+  h+=g(`translate(${540-540*z} ${1920-1920*z}) scale(${z})`,billy(t,-40-sl*200,960,1.12,mira));
+  h+=REX(t,'explica',880+(1-sp(t,RX-.25,.8))*650,1520,.82,-6);
+  if(t>B2+.3)h+=coment(t,B2+.3,860,'Tengo una barbería');
+  return h+sube(t,.4,firma(1880));
+}
+correr([0,CI-.25,FIN],[s1,t=>cierre(t,CI)],['#0d0d0c','#0d0d0c']);
+</script>
