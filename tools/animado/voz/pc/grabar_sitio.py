@@ -90,6 +90,7 @@ async def grabar(nombre):
 FOTOS = {
     # nombre: [(texto al que se baja o None para arriba, cuánto aire arriba en px css), ...]
     "ethovinea": [(None, 0), ("Cachorro feliz", 140), ("$25.000", 260)],
+    "rockyblues": [(None, 0), ("Sitio Seguro SSL", 120), ("Enviar mi dise", 420)],
 }
 async def fotos(nombre):
     url, _, boton_txt = SITIOS[nombre]
