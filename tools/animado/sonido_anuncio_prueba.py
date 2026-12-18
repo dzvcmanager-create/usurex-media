@@ -1,7 +1,7 @@
 """Mezcla de la prueba de voces (18-12): voces + efectos, sin música. Uso: sonido_anuncio_prueba.py salida.wav"""
 import numpy as np,sys,json,re,soundfile as sf
 from scipy.signal import butter,sosfilt
-sr=48000;D=12.92;N=int(sr*D);r=np.random.default_rng(7);T=lambda d:np.arange(int(sr*d))/sr
+sr=48000;D=13.14;N=int(sr*D);r=np.random.default_rng(7);T=lambda d:np.arange(int(sr*d))/sr
 V=json.loads(re.search(r'const V=(.*?),EN=',open('anuncio_prueba_datos.js').read()).group(1))
 out=np.zeros((N,2))
 def fil(x,lo,hi=None,o=2):return sosfilt(butter(o,[lo,hi] if hi else lo,'band' if hi else 'low',fs=sr,output='sos'),x)
@@ -15,7 +15,7 @@ def aire(d,a,b):
     return o*np.sin(np.pi*np.linspace(0,1,n))**1.5
 def gota(q=420,d=.35):t=T(d);return np.sin(2*np.pi*(q*t+q*.9*t*t*3))*np.exp(-t*13)*np.minimum(1,t/.006)
 def golpe():t=T(.5);return (np.sin(2*np.pi*(70*t+4*(1-np.exp(-t*25))))*np.exp(-t*9)+fil(r.normal(size=len(t)),1500,6000)*np.exp(-t*30)*.5)*np.minimum(1,t/.002)
-files=['voz/billy_voz_f2.wav','voz/billy_voz_f4.wav','voz/cierre00.wav']
+files=['voz/billy_voz_f2.wav','voz/billy_voz_f4.wav','voz/cierre_y_clara.wav']
 for (a,b,q),f in zip(V,files):
     y,_=sf.read(f);y=y if y.ndim==1 else y.mean(1);put(a,y/np.abs(y).max()*.7,1.0)
 B2=V[1][0];RX=B2+1.78;CI=V[2][0]
