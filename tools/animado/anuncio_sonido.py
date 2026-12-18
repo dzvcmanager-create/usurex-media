@@ -31,15 +31,19 @@ if 'g2' in I:
     for j in range(3):put(fx,s('g2',0)+.35+j*.62,toque(520-j*40),.12,-.2)
     put(fx,s('g2',1),golpe(.7),.35)
 if 'rx' in I:put(fx,v('rx')-.4,barrido(.6,300,3500),.18,.4)
-for k in ('g4','g5a','g6','g8','ci'):
+for k in ('g4','g5a','g6','g7','g8','ci'):
     if k in I:put(fx,v(k)-.42,barrido(),.14)
 if 'rm' in I:
-    for j in range(4):put(fx,v('rm')+j*1.3-.05,barrido(.45,500,6000),.16,(-1)**j*.3)
+    for j in range(1,6):put(fx,v('rm')+j*1.0-.05,barrido(.4,500,6000),.15,(-1)**j*.3)
 if 'g5a' in I:
     for j in (1,2,3):put(fx,s('g5a',j),toque(330,.3),.12,-.4)
 if 'g5b' in I:
     for j in range(5):put(fx,s('g5b',j),toque(660+j*60),.12,.4)
-if 'g6' in I:put(fx,s('g6',0),golpe(.8),.3)
+if 'g6' in I:
+    put(fx,s('g6',1)-.3,golpe(.8),.3)
+    for j in range(12):put(fx,s('g6',0)+.1+j*.26,toque(700+j*25,.18),.07,.3)
+if 'g6b' in I:put(fx,v('g6b')-.1,golpe(.6),.3)
+if 'g7' in I:put(fx,s('g7',1)+.3,golpe(.7),.32)
 if 'ci' in I:put(fx,s('ci',1)+.45,golpe(.7),.35);put(fx,s('ci',1)+1.5,golpe(.5),.3)
 mix=voz+fx
 sf.write(sys.argv[1],mix/max(1,np.abs(mix).max()/.95),sr,subtype='PCM_16');print('ok',round(D,2))
