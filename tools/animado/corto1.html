@@ -1,0 +1,117 @@
+<meta charset=utf-8><style>
+@font-face{font-family:A;src:url(../afv/fonts/anton-latin-400-normal.woff2)}@font-face{font-family:U;src:url(../afv/fonts/unbounded-latin-800-normal.woff2)}
+@font-face{font-family:I;font-weight:600;src:url(../afv/fonts/inter-tight-latin-600-normal.woff2)}@font-face{font-family:I;font-weight:800;src:url(../afv/fonts/inter-tight-latin-800-normal.woff2)}
+*{margin:0}body{width:1080px;height:1920px;overflow:hidden}svg{display:block}text{font-family:U;font-weight:800}</style>
+<div style="position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;opacity:0"><img src=billy/base.png><img src=billy/a.png><img src=billy/e.png><img src=billy/o.png><img src=billy/blink.png><img src=rex/explica_fondo.png><img src=rex/explica_mandibula.png><img src=rex/explica_superior.png><img src=rex/llamame_fondo.png><img src=rex/llamame_mandibula.png><img src=rex/llamame_superior.png><img src=rex/brazos.png><img src=../../web/a/eth/foto1.jpg><img src=../../web/a/eth/foto2.jpg><img src=../../web/a/eth/foto3.jpg></div>
+<svg id=s width=1080 height=1920 viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src=corto1_datos.js></script>
+<script src=lib.js></script>
+<script>
+const I=k=>V.findIndex(x=>x[3]==k),vv=k=>V[I(k)][0],ff=k=>V[I(k)][1],ss=(k,j=0)=>S[I(k)][j],FIN=ff('ci')+.8,WAG='#1fbf63',VINO='#3a0d1d';
+const bocaB=t=>{for(const [a,e] of EB){const i=(t-a)*30;if(i>=0&&i<e.length-1){const n=i|0;return e[n]+(e[n+1]-e[n])*(i-n)}}return 0};
+// Billy (avatar) habla en todas sus frases: boca según su voz, parpadeo, respiración
+function billy(t,x,y,k,mira=0){
+  const e=bocaB(t),pz=[1.4,5.2,9.6,13.9,18.4,22.7,27.1,31.3].some(p=>t>p&&t<p+.13);
+  const img=pz&&e<.15?'blink':e<.15?'base':e<.45?'o':(Math.floor(t*7)%2?'a':'e');
+  return g(`translate(${x} ${y+Math.sin(t*2.2)*5-e*6}) rotate(${Math.sin(t*1.7)*1.2+e*1.6+mira*4} 500 900) scale(${k})`,`<image href="billy/${img}.png" width="1000" height="1000"/>`);
+}
+const BOT=k=>1920-1000*k+60;   // el busto sale por abajo del cuadro: nunca se ve su borde cortado
+const fondo=(t,c=P)=>R(0,0,1080,1920,0,'#0d0d0c')+`<circle cx="${540+Math.sin(t*.8)*40}" cy="1350" r="${620+Math.sin(t*2)*14}" fill="${c}" opacity=".26"/><circle cx="540" cy="1350" r="430" fill="${c}" opacity=".32"/>`
+  +[...Array(14)].map((_,i)=>`<circle cx="${(i*331)%1080}" cy="${(i*197+t*40*(1+i%3))%1920}" r="${3+i%3*2}" fill="${[L,'#fff',P][i%3]}" opacity=".3"/>`).join('');
+const logo=t=>{mc.font='800 46px U';const w=mc.measureText('USU').width;return T(84,205,46,'#fff','USU')+T(84+w,205,46,L,'REX')};
+const sacude=(t,a,d=.35,m=10)=>t>a&&t<a+d?Math.sin((t-a)*70)*m*(1-(t-a)/d):0;
+const fila=(t,a,y,tx,c='#fff',bien=0)=>sube(t,a,(bien?ok:no)(140,y-38,.9)+T(215,y,92,c,tx,'A'));
+const ent=(t,a,d=.9)=>(1-sp(t,a,d));   // entrada desde abajo con resorte
+const cel=(x,y,k,id,inner,rot=0)=>g(`translate(${x} ${y}) rotate(${rot} 300 625) scale(${k})`,`<rect x="-22" y="-22" width="644" height="1294" rx="92" fill="#000" opacity=".35" transform="translate(18 26)"/><rect x="-22" y="-22" width="644" height="1294" rx="92" fill="#1b1a1f"/><rect x="-10" y="-10" width="620" height="1270" rx="82" fill="#33303a"/><clipPath id="${id}"><rect width="600" height="1250" rx="72"/></clipPath><g clip-path="url(#${id})">${inner}</g><rect x="232" y="20" width="136" height="36" rx="18" fill="#000"/>`);
+
+// ===== CREATIVO CORTO 1 · «¿Precio? y desaparecen» (Sitio Express, ~20 s) =====
+// Dolor: le preguntan precio y desaparecen → pierde ventas. Gana: la página muestra precio y fotos y le escriben decididos → más ventas.
+const ROJO='#ff2d55';
+function comentario(x,y,u,tx,col,k,fu){   // comentario genérico (sin marca de ninguna red); fu: cuánto «desapareció»
+  return g(`translate(${-fu*40} ${(1-k)*30})`,`<circle cx="${x+36}" cy="${y+38}" r="36" fill="${col}"/>`+T(x+96,y+28,30,'#7a7782',u,'I','font-weight="700"')+T(x+96,y+78,46,K,tx,'I','font-weight="800"'),k*(1-.82*fu));
+}
+function comentarios(t,a){
+  let h=R(450,560,600,960,44,'#ffffff')+T(492,640,40,K,'Comentarios','I','font-weight="800"')+T(492,684,28,'#8a8790','4 nuevos','I','font-weight="600"')+R(450,712,600,3,0,'#ecebef');
+  const q=[['cami.rojas','¿precio?','#f7b2d0'],['pancho_92','info porfa','#a9d8ff'],['la.vale','¿valor?','#ffd59e'],['jose.m','¿cuánto sale?','#b9f0c6']],r=a+1.15,ida=a+1.5;
+  q.forEach(([u,m,c],i)=>{const s=a-.5+i*.27;if(t>s)h+=comentario(486,740+i*122,u,m,c,out(cl((t-s)/.18)),io(pr(t,ida+i*.07,.35)))});
+  if(t>r)h+=sube(t,r,R(470,1236,560,150,30,'#fff0f7')+`<circle cx="${552}" cy="${1300}" r="34" fill="${P}"/>`+T(604,1290,30,P,'Tu negocio','I','font-weight="800"')+T(604,1346,46,K,'Precio por interno','I','font-weight="800"'));
+  const fin=pr(t,a+1.8,.35);
+  if(fin>0)h+=g(`translate(750 1010) rotate(-9) scale(${.55+.45*out(fin)})`,R(-250,-66,500,132,24,'#ffffff','opacity=".93"')+R(-250,-66,500,132,24,'none',`stroke="${ROJO}" stroke-width="12"`)+cen(0,32,84,ROJO,'SE FUERON','A'),Math.min(1,fin*2));
+  return h;
+}
+function k1(t){
+  const a=vv('c1'),z=1.07-.07*out(pr(t,0,.7));
+  let h=fondo(t)+logo(t)+X(t,-1,330,140,'#fff','¿TE PREGUNTAN PRECIO')+X(t,-1,520,200,P,'Y DESAPARECEN?');
+  h+=billy(t,-210,BOT(.95),.95)+comentarios(t,a);
+  return g(`translate(${540-540*z} ${960-960*z}) scale(${z})`,h);
+}
+function contador(t,x,y,tit,col,marcas,signo){
+  const n=marcas.filter(m=>t>m).length,ul=marcas.filter(m=>t>m).pop()||0,s=t-ul<.3?1+.18*(1-(t-ul)/.3):1;
+  return sube(t,marcas[0]-.3,R(x,y,470,300,36,'#000000','opacity=".35"')+R(x,y,470,300,36,'none',`stroke="${col}" stroke-width="8"`)+T(x+36,y+70,34,'#fff',tit,'U')
+     +g(`translate(${x+36} ${y+262}) scale(${s})`,T(0,0,190,col,(n?signo:'')+String(n),'A')));
+}
+function k2(t){
+  const a=ss('c2',0),b=ss('c2',1);
+  let h=fondo(t)+logo(t)+X(t,a-.05,380,180,'#fff','LA VENTA SE VA')+X(t,b-.1,560,170,P,'CON EL QUE SÍ')+X(t,b+.25,720,150,P,'MUESTRA PRECIO');
+  h+=g(`translate(${sacude(t,b+1.1,.35,12)} 0)`,contador(t,560,880,'VENTAS PERDIDAS',ROJO,[a+.5,b+.2,b+1.1],'-'));
+  return h+billy(t,-200,BOT(.95),.95);
+}
+// 3 · SOLUCIÓN: la página real de Ethovínea a pantalla completa (tamaño celular real), con toque y mensaje que llega
+function pagina(t,a,b,c){
+  const SC=1080/860,f=t<b?1:t<b+.5?2:3,u=t<b?0:t<b+.5?out(cl((t-b)/.3)):out(cl((t-b-.5)/.3)),prev=f==3?2:1;
+  const im=k=>`<image href="../../web/a/eth/foto${k}.jpg" x="0" y="0" width="1080" height="${1864*SC}"/>`;
+  let h=R(0,0,1080,1920,0,'#fff');
+  const sc1=-320*io(cl((t-a-.2)/.7));   // se desliza la portada como un scroll real (deja ver el titular)
+  if(f==1)h+=g(`translate(0 ${sc1}) translate(540 0) scale(${1+.03*cl((t-a+.2)/1.2)}) translate(-540 0)`,im(1));
+  else h+=g(`translate(0 ${(prev==1?-320:0)-u*1920})`,im(prev))+g(`translate(0 ${(1-u)*1920})`,im(f));
+  if(f==3&&t>b+.7){const p=io(pr(t,b+.7,.3)),pl=1+.025*Math.sin((t-b)*9);
+    h+=g(`translate(508 697) scale(${pl}) translate(-508 -697)`,R(96,620,824,154,26,'none',`stroke="${L}" stroke-width="10"`)+R(628,746,292,60,30,L)+T(652,788,34,K,'PRECIO CLARO','U'),p);}
+  const tp=pr(t,c+.25,.5);   // toque en «Reservar mi sesión», como se ve en una grabación de pantalla
+  if(t>c+.05&&t<c+.9){const pre=t<c+.45?1:0;
+    if(pre)h+=R(136,1025,809,141,70,'#000000','opacity=".18"');
+    h+=`<circle cx="540" cy="1095" r="${50-10*io(pr(t,c+.05,.2))}" fill="#3a3a3a" opacity="${.45*(1-pr(t,c+.6,.3))}"/><circle cx="540" cy="1095" r="${40+tp*150}" fill="none" stroke="#3a3a3a" stroke-width="${7*(1-tp)}" opacity="${.6*(1-tp)}"/>`;}
+  return h;
+}
+function aviso(t,a){   // notificación que baja: un cliente escribe decidido
+  const k=out(cl((t-a)/.35)),ping=t-a<.5?1+.06*Math.sin((t-a)*25)*(1-(t-a)/.5):1;
+  return g(`translate(540 ${255+(k-1)*300}) scale(${ping}) translate(-540 -255)`,R(40,150,1000,214,42,'#000000','opacity=".18" transform="translate(0 10)"')+R(40,150,1000,214,42,'#ffffff')+`<circle cx="122" cy="232" r="42" fill="${WAG}"/>`+T(103,247,40,'#fff','✓','I','font-weight="800"')
+     +T(190,210,32,'#8a8790','Camila · WhatsApp · ahora','I','font-weight="700"')+T(190,262,40,K,'¡Hola! Quiero reservar la sesión','I','font-weight="800"')+T(190,314,40,K,'Cachorro Feliz. ¿Tienen hora el sábado?','I','font-weight="800"'),k);
+}
+function leyenda(t,y,tx,col,a){mc.font='78px A';const w=mc.measureText(tx).width;return sube(t,a,R(50,y,w+68,116,58,'#0d0d0c','opacity=".9"')+T(84,y+90,78,col,tx,'A'));}
+function k3(t){
+  const a=ss('c3',0),b=ss('c3',1),c=ss('c3',2),nt=c+.7;
+  let h=pagina(t,a,b,c)+(t>nt?aviso(t,nt):'');
+  const caps=[[a-.12,'CON TU PÁGINA:',L],[b-.06,'VEN PRECIO Y FOTOS','#fff'],[c-.06,'Y TE ESCRIBEN DECIDIDOS',L]],cur=caps.filter(x=>t>x[0]).pop();
+  if(cur)h+=leyenda(t,150+(t>nt?out(cl((t-nt)/.35))*262:0),cur[1],cur[2],cur[0]);
+  return h+billy(t,590,BOT(.6),.6);
+}
+function k4(t){
+  const a=ss('c4',0),b=ss('c4',1);
+  let h=fondo(t,L)+logo(t)+X(t,a-.05,380,150,'#fff','MÁS CLIENTES')+X(t,a+.3,540,150,'#fff','DECIDIDOS.')+g(`translate(${sacude(t,b,.3,8)} 0)`,X(t,b-.05,760,240,L,'MÁS VENTAS.'));
+  h+=contador(t,560,880,'VENTAS',L,[a+.25,a+.85,b+.15],'+');
+  return h+billy(t,-200,BOT(.95),.95);
+}
+function k5(t){
+  const a=vv('c5'),z=1+.05*Math.sin(cl((t-a)/.4)*Math.PI);
+  let h=fondo(t)+logo(t)+Un(t,a-.3,300,52,'#fff','SITIO EXPRESS · TODO INCLUIDO');
+  h+=sube(t,a-.25,g(`translate(84 560) scale(${z})`,T(0,0,230,L,'$99.990','A'))+T(84,660,90,'#fff','+ IVA','A'));
+  mc.font='56px U';const ws=mc.measureText('MENOS DE $330 AL DÍA').width+72;h+=pop(t,a,84+ws/2,790,R(-ws/2,-50,ws,100,50,L)+cen(0,22,56,K,'MENOS DE $330 AL DÍA','U'));
+  h+=sube(t,a+.1,T(96,890,32,'#bdbac4','1er año, con IVA incluido','I','font-weight="700"'));
+  h+=pop(t,a+.35,300,1010,R(-216,-60,432,120,60,P)+cen(0,26,70,'#fff','SOLO 5 CUPOS','A'));
+  h+=sube(t,a+.7,T(84,1150,38,'#ffd9ee','Desde el 6º cliente: $199.990 + IVA','I','font-weight="800"'));
+  return h+billy(t,450,BOT(.68),.68);
+}
+function k6(t){
+  const a=vv('g8'),pul=1+.04*Math.sin(t*9),tap=pr(t,a+.9,.5);
+  let h=fondo(t,WAG)+logo(t)+X(t,a-.05,500,200,'#fff','ESCRÍBEME')+X(t,a+.25,780,300,L,'«WEB»');
+  h+=pop(t,a+.5,540,1010,g(`scale(${pul})`,R(-430,-90,860,180,90,WAG)+cen(0,22,58,'#fff','WhatsApp +56 9 3561 3004','I').replace('font-family:I"','font-family:I;font-weight:800"')));
+  if(tap>0&&tap<1)h+=`<circle cx="760" cy="1010" r="${30+tap*160}" fill="none" stroke="#fff" stroke-width="${10*(1-tap)}" opacity="${1-tap}"/>`;
+  h+=sube(t,a+.9,T(84,1210,40,'#fff','Cuéntame qué vendes y te muestro gratis','I','font-weight="800"')+T(84,1262,40,L,'dónde se te van las ventas.','I','font-weight="800"'));
+  return h+billy(t,430,BOT(.7),.7);
+}
+// escena 9: firma de REX, con la Y y el DEJA DE CAGARLA marcados
+const cierre2=(t,a,b)=>{const u=pr(t,b+1.0,.55),z=u*u,gol=t>b+.45&&t<b+.75?1+.08*Math.sin(pr(t,b+.45,.3)*Math.PI):1;return R(0,0,1080,1920,0,'#0d0d0c')+`<circle cx="540" cy="1230" r="${640+Math.sin(t*5)*20}" fill="${P}" opacity=".3"/><circle cx="540" cy="1230" r="440" fill="${P}" opacity=".4"/>`+Un(t,a-.1,330,72,'#fff','Y POR FAVOR,')+X(t,b-.05,560,230,L,'DEJA DE')+g(`translate(${540-540*gol} ${700-700*gol}) scale(${gol})`,X(t,b+.4,800,260,P,'CAGARLA.'))+sube(t,b+.6,T(84,892,40,'#fff','USUREX · Escríbeme WEB al +56 9 3561 3004','I','font-weight="800"'))+REX(t,'llamame',560,1600+(1-sp(t,a-.15,.6))*900,1.02)
+ +(u>0&&u<1?g(`translate(${300+z*260} ${1380-Math.sin(u*Math.PI)*260+z*500}) rotate(${u*620}) scale(${.5+z*5})`,R(-120,-20,200,40,6,'#ffb020')+R(-150,-20,34,40,8,'#ff8fcb')+`<path d="M80 -20 L130 0 L80 20z" fill="#f3d3a6"/><path d="M114 -7 L130 0 L114 7z" fill="${K}"/>`):'')};
+correr([0,vv('c2')-.1,vv('c3')-.12,vv('c4')-.15,vv('c5')-.12,vv('g8')-.12,vv('ci')-.25,FIN],
+  [k1,k2,k3,k4,k5,k6,t=>cierre2(t,ss('ci',0),ss('ci',1))],['#0d0d0c',P,'#0d0d0c','#1b2410',P,WAG,'#0d0d0c']);
+</script>
