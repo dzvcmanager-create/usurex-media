@@ -2,11 +2,11 @@
 Lee las voces de voz/; si falta una de Billy usa una duración estimada (video mudo para revisar imagen).
 Escribe anuncio_datos.js con V (inicio, fin, quién), S (inicio de cada frase dentro de cada voz), EN/EB (boca REX/Billy)."""
 import soundfile as sf, numpy as np, json, sys, os
-LARGO=[('g1','B',3.0,[0,.32,.72],.1),('g2','B',4.3,[0,.62],.18),('rx','R',0,[0],.15),('g4','B',2.6,[0,.45],.2),
- ('g5a','B',2.8,[0,.25,.5,.75],.18),('g5b','B',4.5,[0,.22,.44,.66,.84],.12),('g6','B',3.6,[0,.55],.6),('g7','B',1.5,[0],.45),('g8','B',1.8,[0],.15),('ci','R',0,[0,.43],.25)]
+LARGO=[('g1','B',3.0,[0,.32,.72],.1),('g2','B',4.3,[0,.62],.18),('rx','R',0,[0],.15),('g4','B',2.6,[0,.45],.2),('rm','R',0,[0],.2),
+ ('g5a','B',2.8,[0,.25,.5,.75],3.0),('g5b','B',4.5,[0,.22,.44,.66,.84],.12),('g6','B',3.6,[0,.55],.6),('g7','B',1.5,[0],.45),('g8','B',1.8,[0],.15),('ci','R',0,[0,.43],.25)]
 CORTO=[('g1','B',3.0,[0,.32,.72],.1),('g4','B',2.6,[0,.45],.2),('g6','B',3.6,[0,.55],.2),('g5b','B',4.5,[0,.22,.44,.66,.84],.15),('g8','B',1.8,[0],.2),('ci','R',0,[0,.43],.3)]
 # la pausa de g6 y g7 (1,1 y 1,0 s) deja tiempo para leer pierdes/ganas y la oferta antes de seguir
-ARCH={'rx':'voz/anuncio_rex_agita.wav','ci':'voz/anuncio_rex_cierre.wav'}
+ARCH={'rx':'voz/anuncio_rex_agita.wav','rm':'voz/anuncio_rex_mira.wav','ci':'voz/anuncio_rex_cierre.wav'}
 def frases(y,n,prop):
     """inicio de n frases: los n-1 silencios más largos dentro de la voz; si no hay, proporcional"""
     if n==1:return [0.0]

@@ -14,7 +14,7 @@ def put(B,t,x,g=1,pan=0):
     B[i:i+n,0]+=x[:n]*g*np.sqrt((1-pan)/2)*1.414;B[i:i+n,1]+=x[:n]*g*np.sqrt((1+pan)/2)*1.414
 def nivel(f,lufs=-16):
     subprocess.run(['ffmpeg','-y','-loglevel','error','-i',f,'-af',f'loudnorm=I={lufs}:TP=-2:LRA=7','-ar','48000','-ac','1','/tmp/_v.wav'],check=True);return sf.read('/tmp/_v.wav')[0]
-ARCH={'rx':'voz/anuncio_rex_agita.wav','ci':'voz/anuncio_rex_cierre.wav'}
+ARCH={'rx':'voz/anuncio_rex_agita.wav','rm':'voz/anuncio_rex_mira.wav','ci':'voz/anuncio_rex_cierre.wav'}
 for a,b,q,k in V:put(voz,a,nivel(ARCH.get(k,f'voz/anuncio_billy_{k}.wav'),-15 if q=='R' else -16))
 def golpe(d=.9):t=T(d);return sala(np.sin(2*np.pi*(48*t+3*(1-np.exp(-t*20))))*np.exp(-t*7)*np.minimum(1,t/.003)+fil(r.normal(size=len(t)),2000,8000)*np.exp(-t*40)*.25,.35)
 def barrido(d=.55,a=400,b=5000):
@@ -33,6 +33,8 @@ if 'g2' in I:
 if 'rx' in I:put(fx,v('rx')-.4,barrido(.6,300,3500),.18,.4)
 for k in ('g4','g5a','g6','g8','ci'):
     if k in I:put(fx,v(k)-.42,barrido(),.14)
+if 'rm' in I:
+    for j in range(4):put(fx,v('rm')+j*1.3-.05,barrido(.45,500,6000),.16,(-1)**j*.3)
 if 'g5a' in I:
     for j in (1,2,3):put(fx,s('g5a',j),toque(330,.3),.12,-.4)
 if 'g5b' in I:
