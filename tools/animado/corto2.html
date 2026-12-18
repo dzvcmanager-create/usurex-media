@@ -1,0 +1,123 @@
+<meta charset=utf-8><style>
+@font-face{font-family:A;src:url(../afv/fonts/anton-latin-400-normal.woff2)}@font-face{font-family:U;src:url(../afv/fonts/unbounded-latin-800-normal.woff2)}
+@font-face{font-family:I;font-weight:600;src:url(../afv/fonts/inter-tight-latin-600-normal.woff2)}@font-face{font-family:I;font-weight:800;src:url(../afv/fonts/inter-tight-latin-800-normal.woff2)}
+*{margin:0}body{width:1080px;height:1920px;overflow:hidden}svg{display:block}text{font-family:U;font-weight:800}</style>
+<div style="position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;opacity:0"><img src=billy/base.png><img src=billy/a.png><img src=billy/e.png><img src=billy/o.png><img src=billy/blink.png><img src=rex/explica_fondo.png><img src=rex/explica_mandibula.png><img src=rex/explica_superior.png><img src=rex/llamame_fondo.png><img src=rex/llamame_mandibula.png><img src=rex/llamame_superior.png><img src=rex/brazos.png><img src=../../web/a/rb/foto1.jpg><img src=../../web/a/rb/foto2.jpg><img src=../../web/a/rb/foto3.jpg></div>
+<svg id=s width=1080 height=1920 viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src=corto2_datos.js></script>
+<script src=lib.js></script>
+<script>
+const I=k=>V.findIndex(x=>x[3]==k),vv=k=>V[I(k)][0],ff=k=>V[I(k)][1],ss=(k,j=0)=>S[I(k)][j],FIN=ff('ci')+.8,WAG='#1fbf63',VINO='#3a0d1d';
+const bocaB=t=>{for(const [a,e] of EB){const i=(t-a)*30;if(i>=0&&i<e.length-1){const n=i|0;return e[n]+(e[n+1]-e[n])*(i-n)}}return 0};
+// Billy (avatar) habla en todas sus frases: boca según su voz, parpadeo, respiración
+function billy(t,x,y,k,mira=0){
+  const e=bocaB(t),pz=[1.4,5.2,9.6,13.9,18.4,22.7,27.1,31.3].some(p=>t>p&&t<p+.13);
+  const img=pz&&e<.15?'blink':e<.15?'base':e<.45?'o':(Math.floor(t*7)%2?'a':'e');
+  return g(`translate(${x} ${y+Math.sin(t*2.2)*5-e*6}) rotate(${Math.sin(t*1.7)*1.2+e*1.6+mira*4} 500 900) scale(${k})`,`<image href="billy/${img}.png" width="1000" height="1000"/>`);
+}
+const BOT=k=>1920-1000*k+60;   // el busto sale por abajo del cuadro: nunca se ve su borde cortado
+const fondo=(t,c=P)=>R(0,0,1080,1920,0,'#0d0d0c')+`<circle cx="${540+Math.sin(t*.8)*40}" cy="1350" r="${620+Math.sin(t*2)*14}" fill="${c}" opacity=".26"/><circle cx="540" cy="1350" r="430" fill="${c}" opacity=".32"/>`
+  +[...Array(14)].map((_,i)=>`<circle cx="${(i*331)%1080}" cy="${(i*197+t*40*(1+i%3))%1920}" r="${3+i%3*2}" fill="${[L,'#fff',P][i%3]}" opacity=".3"/>`).join('');
+const logo=t=>{mc.font='800 46px U';const w=mc.measureText('USU').width;return T(84,205,46,'#fff','USU')+T(84+w,205,46,L,'REX')};
+const sacude=(t,a,d=.35,m=10)=>t>a&&t<a+d?Math.sin((t-a)*70)*m*(1-(t-a)/d):0;
+const fila=(t,a,y,tx,c='#fff',bien=0)=>sube(t,a,(bien?ok:no)(140,y-38,.9)+T(215,y,92,c,tx,'A'));
+const ent=(t,a,d=.9)=>(1-sp(t,a,d));   // entrada desde abajo con resorte
+const cel=(x,y,k,id,inner,rot=0)=>g(`translate(${x} ${y}) rotate(${rot} 300 625) scale(${k})`,`<rect x="-22" y="-22" width="644" height="1294" rx="92" fill="#000" opacity=".35" transform="translate(18 26)"/><rect x="-22" y="-22" width="644" height="1294" rx="92" fill="#1b1a1f"/><rect x="-10" y="-10" width="620" height="1270" rx="82" fill="#33303a"/><clipPath id="${id}"><rect width="600" height="1250" rx="72"/></clipPath><g clip-path="url(#${id})">${inner}</g><rect x="232" y="20" width="136" height="36" rx="18" fill="#000"/>`);
+
+// ===== CREATIVO CORTO 2 · «¿Y si mañana te hackean la cuenta?» (Sitio Express, ~19 s) =====
+// Dolor: el negocio vive solo de una cuenta; si se la hackean o se la cierran, se cortan clientes, mensajes y ventas.
+// Gana: su página propia sigue vendiendo. No se nombra ni se muestra ninguna red social (reglas de marca de Meta).
+const ROJO='#ff2d55';
+function contador(t,x,y,tit,col,marcas,signo){
+  const n=marcas.filter(m=>t>m).length,ul=marcas.filter(m=>t>m).pop()||0,s=t-ul<.3?1+.18*(1-(t-ul)/.3):1;
+  return sube(t,marcas[0]-.3,R(x,y,470,300,36,'#000000','opacity=".35"')+R(x,y,470,300,36,'none',`stroke="${col}" stroke-width="8"`)+T(x+36,y+70,34,'#fff',tit,'U')
+     +g(`translate(${x+36} ${y+262}) scale(${s})`,T(0,0,190,col,(n?signo:'')+String(n),'A')));
+}
+function leyenda(t,y,tx,col,a){mc.font='78px A';const w=mc.measureText(tx).width;return sube(t,a,R(50,y,w+68,116,58,'#0d0d0c','opacity=".9"')+T(84,y+90,78,col,tx,'A'));}
+function candado(x,y,k=1,c='#fff'){return g(`translate(${x} ${y}) scale(${k})`,`<path d="M-46 -12 v-30 a46 46 0 0 1 92 0 v30" fill="none" stroke="${c}" stroke-width="18" stroke-linecap="round"/>`+R(-72,-16,144,120,24,c)+`<circle cx="0" cy="34" r="15" fill="${ROJO}"/>`+R(-7,38,14,34,7,ROJO));}
+function celCuenta(t,a){   // celular genérico: la cuenta del negocio con sus mensajes → falla → bloqueada
+  const x=540,y=770,w=480,h=900,glt=t>a+.8&&t<a+1.15,blo=pr(t,a+1.1,.22);
+  let s=R(x,y,w,h,56,'#ffffff')+R(x,y,w,150,56,'#f4f2f6')+R(x,y+100,w,50,0,'#f4f2f6')+`<circle cx="${x+72}" cy="${y+76}" r="40" fill="${P}"/>`+T(x+72,y+92,40,'#fff','★','I','text-anchor="middle" font-weight="800"')
+     +T(x+130,y+70,36,K,'Tu negocio','I','font-weight="800"')+T(x+130,y+112,28,'#8a8790','1.240 clientes','I','font-weight="600"');
+  const m=[['Cami','¿Tienen stock?','#f7b2d0'],['Jose','Quiero 2, ¿envían?','#a9d8ff'],['Vale','¿Precio por mayor?','#ffd59e'],['Pancho','Te transfiero hoy','#b9f0c6']];
+  m.forEach(([u,tx,c],i)=>{const st=-.45+i*.22,k=out(cl((t-st)/.18)),yy=y+220+i*160;
+    if(t>st)s+=g(`translate(0 ${(1-k)*24})`,`<circle cx="${x+68}" cy="${yy}" r="42" fill="${c}"/>`+T(x+128,yy-12,28,'#7a7782',u,'I','font-weight="700"')+T(x+128,yy+30,34,K,tx,'I','font-weight="800"')
+       +`<circle cx="${x+w-44}" cy="${yy-14}" r="17" fill="${P}"/>`+T(x+w-44,yy-5,22,'#fff','1','I','text-anchor="middle" font-weight="800"'),k)});
+  if(glt){const j=Math.floor(t*60);s=g(`translate(${(j%3-1)*16} 0)`,s,.9)+R(x,y+((j*137)%(h-60)),w,60,0,ROJO,'opacity=".6"')+R(x,y+((j*251)%(h-30)),w,28,0,'#00e5ff','opacity=".5"');}
+  if(blo>0)s+=g('',R(x,y,w,h,56,ROJO)+candado(x+w/2,y+330,1.25)+cen(x+w/2,y+560,74,'#fff','CUENTA','A')+cen(x+w/2,y+650,74,'#fff','BLOQUEADA','A')+T(x+w/2,y+730,32,'#ffe3ea','No puedes entrar','I','text-anchor="middle" font-weight="700"'),blo);
+  return g(`translate(${sacude(t,a+1.1,.45,16)} 0)`,R(x-16,y-16,w+32,h+32,70,'#1b1a1f')+s);
+}
+function k1(t){
+  const a=vv('d1'),z=1.07-.07*out(pr(t,0,.7));
+  let h=fondo(t)+logo(t)+X(t,-1,375,136,'#fff','¿Y SI MAÑANA')+X(t,-1,522,136,'#fff','TE HACKEAN')+X(t,-1,669,136,P,'LA CUENTA?');
+  h+=billy(t,-210,BOT(.95),.95)+celCuenta(t,a);
+  return g(`translate(${540-540*z} ${960-960*z}) scale(${z})`,h);
+}
+function fila0(t,a,y,lab,n0){   // contador que cae a 0
+  const p=io(pr(t,a,.55)),v=Math.round(n0*(1-p)),z=p>=1;
+  return sube(t,a-.3,R(60,y-126,960,184,32,'#000000','opacity=".4"')+R(60,y-126,960,184,32,'none',`stroke="${z?ROJO:'#ffffff'}" stroke-width="6" ${z?'':'opacity=".25"'}`)+T(100,y,54,'#fff',lab,'U')
+    +g(`translate(${980+sacude(t,a+.55,.3,10)} ${y+22})`,T(0,0,150,z?ROJO:'#fff',v.toLocaleString('es-CL'),'A','text-anchor="end"')));
+}
+function k2(t){
+  const s0=ss('d2',0),s1=ss('d2',1),s3=ss('d2',2);   // «Te quedas sin clientes,» «sin mensajes y sin ventas.» «De un día para otro.»
+  let h=fondo(t,ROJO)+logo(t)+X(t,s0-.1,330,120,'#fff','TE QUEDAS SIN:');
+  h+=fila0(t,s0+.3,570,'CLIENTES',1240)+fila0(t,s1+.1,790,'MENSAJES',86)+fila0(t,s1+.75,1010,'VENTAS',37);
+  h+=g(`translate(${sacude(t,s3+.1,.35,12)} 0)`,X(t,s3-.05,1230,130,P,'DE UN DÍA')+X(t,s3+.1,1370,130,P,'PARA OTRO.'));
+  return h+billy(t,520,BOT(.7),.7);
+}
+// 3 · SOLUCIÓN: la página real de Rocky Blues a pantalla completa (tamaño celular real), con toque y mensaje que llega
+function pagina(t,a,b,c){
+  const SC=1080/860,c0=c-.15,f=t<b?1:t<c0?2:3,u=f==1?0:f==2?out(cl((t-b)/.3)):out(cl((t-c0)/.3)),prev=f==3?2:1;   // productos mientras dice «te siguen encontrando»
+  const im=k=>`<image href="../../web/a/rb/foto${k}.jpg" x="0" y="0" width="1080" height="${1864*SC}"/>`;
+  let h=R(0,0,1080,1920,0,'#fff');
+  if(f==1)h+=g(`translate(540 560) scale(${1+.05*io(cl((t-a+.15)/1.3))}) translate(-540 -560)`,im(1));
+  else h+=g(`translate(0 ${-u*1920})`,im(prev))+g(`translate(0 ${(1-u)*1920})`,im(f));
+  const tp=pr(t,c+.3,.5);   // toque en «Enviar mi diseño por WhatsApp» (botón css 43,404,344,56 → 108,1016,864,141)
+  if(t>c+.1&&t<c+.95){const pre=t<c+.5?1:0;
+    if(pre)h+=R(108,1016,864,141,70,'#000000','opacity=".18"');
+    h+=`<circle cx="540" cy="1086" r="${50-10*io(pr(t,c+.1,.2))}" fill="#3a3a3a" opacity="${.45*(1-pr(t,c+.65,.3))}"/><circle cx="540" cy="1086" r="${40+tp*150}" fill="none" stroke="#3a3a3a" stroke-width="${7*(1-tp)}" opacity="${.6*(1-tp)}"/>`;}
+  return h;
+}
+function aviso(t,a){   // notificación que baja: un cliente escribe para comprar
+  const k=out(cl((t-a)/.35)),ping=t-a<.5?1+.06*Math.sin((t-a)*25)*(1-(t-a)/.5):1;
+  return g(`translate(540 ${255+(k-1)*300}) scale(${ping}) translate(-540 -255)`,R(40,150,1000,214,42,'#000000','opacity=".18" transform="translate(0 10)"')+R(40,150,1000,214,42,'#ffffff')+`<circle cx="122" cy="232" r="42" fill="${WAG}"/>`+T(103,247,40,'#fff','✓','I','font-weight="800"')
+     +T(190,210,32,'#8a8790','Valentina · WhatsApp · ahora','I','font-weight="700"')+T(190,262,40,K,'¡Hola! Quiero cotizar 20 poleras','I','font-weight="800"')+T(190,314,40,K,'con el logo de mi pyme. ¿Cuánto sale?','I','font-weight="800"'),k);
+}
+function k3(t){
+  const a=ss('d3',0),b=ss('d3',1),c=ss('d3',2),nt=c+.7;
+  let h=pagina(t,a,b,c)+(t>nt?aviso(t,nt):'');
+  const caps=[[a-.12,'CON TU PÁGINA:',L],[b-.06,'TE SIGUEN ENCONTRANDO','#fff'],[c-.06,'Y TE SIGUEN COMPRANDO',L]],cur=caps.filter(x=>t>x[0]).pop();
+  if(cur)h+=leyenda(t,1236,cur[1],cur[2],cur[0]);
+  return h+billy(t,590,BOT(.6),.6);
+}
+function k4(t){
+  const a=ss('d4',0),b=ss('d4',1);
+  let h=fondo(t,L)+logo(t)+X(t,a-.05,370,140,'#fff','TU PÁGINA')+X(t,a+.2,520,140,'#fff','ES TUYA.')+g(`translate(${sacude(t,b,.3,8)} 0)`,X(t,b-.05,730,170,L,'TUS VENTAS')+X(t,b+.1,900,170,L,'SIGUEN.'));
+  h+=contador(t,560,970,'VENTAS',L,[a+.3,b+.1,b+.6],'+');
+  h+=sube(t,b+.45,T(560,1326,36,'#ffffff','Dominio .cl incluido','I','font-weight="800"')+T(560,1372,36,'#ffffff','el 1er año','I','font-weight="800"'));
+  return h+billy(t,-210,BOT(.95),.95);
+}
+function k5(t){
+  const a=vv('c5'),z=1+.05*Math.sin(cl((t-a)/.4)*Math.PI);
+  let h=fondo(t)+logo(t)+Un(t,a-.3,300,52,'#fff','SITIO EXPRESS · TODO INCLUIDO');
+  h+=sube(t,a-.25,g(`translate(84 560) scale(${z})`,T(0,0,230,L,'$99.990','A'))+T(84,660,90,'#fff','+ IVA','A'));
+  mc.font='56px U';const ws=mc.measureText('MENOS DE $330 AL DÍA').width+72;h+=pop(t,a,84+ws/2,790,R(-ws/2,-50,ws,100,50,L)+cen(0,22,56,K,'MENOS DE $330 AL DÍA','U'));
+  h+=sube(t,a+.1,T(96,890,32,'#bdbac4','1er año, con IVA incluido','I','font-weight="700"'));
+  h+=pop(t,a+.35,300,1010,R(-216,-60,432,120,60,P)+cen(0,26,70,'#fff','SOLO 5 CUPOS','A'));
+  h+=sube(t,a+.7,T(84,1150,38,'#ffd9ee','Desde el 6º cliente: $199.990 + IVA','I','font-weight="800"'));
+  return h+billy(t,450,BOT(.68),.68);
+}
+function k6(t){
+  const a=vv('g8'),pul=1+.04*Math.sin(t*9),tap=pr(t,a+.9,.5);
+  let h=fondo(t,WAG)+logo(t)+X(t,a-.05,500,200,'#fff','ESCRÍBEME')+X(t,a+.25,780,300,L,'«WEB»');
+  h+=pop(t,a+.5,540,1010,g(`scale(${pul})`,R(-430,-90,860,180,90,WAG)+cen(0,22,58,'#fff','WhatsApp +56 9 3561 3004','I').replace('font-family:I"','font-family:I;font-weight:800"')));
+  if(tap>0&&tap<1)h+=`<circle cx="760" cy="1010" r="${30+tap*160}" fill="none" stroke="#fff" stroke-width="${10*(1-tap)}" opacity="${1-tap}"/>`;
+  h+=sube(t,a+.9,T(84,1210,40,'#fff','Cuéntame qué vendes y te muestro gratis','I','font-weight="800"')+T(84,1262,40,L,'dónde se te van las ventas.','I','font-weight="800"'));
+  return h+billy(t,430,BOT(.7),.7);
+}
+// escena 9: firma de REX, con la Y y el DEJA DE CAGARLA marcados
+const cierre2=(t,a,b)=>{const u=pr(t,b+1.0,.55),z=u*u,gol=t>b+.45&&t<b+.75?1+.08*Math.sin(pr(t,b+.45,.3)*Math.PI):1;return R(0,0,1080,1920,0,'#0d0d0c')+`<circle cx="540" cy="1230" r="${640+Math.sin(t*5)*20}" fill="${P}" opacity=".3"/><circle cx="540" cy="1230" r="440" fill="${P}" opacity=".4"/>`+Un(t,a-.1,330,72,'#fff','Y POR FAVOR,')+X(t,b-.05,560,230,L,'DEJA DE')+g(`translate(${540-540*gol} ${700-700*gol}) scale(${gol})`,X(t,b+.4,800,260,P,'CAGARLA.'))+sube(t,b+.6,T(84,892,40,'#fff','USUREX · Escríbeme WEB al +56 9 3561 3004','I','font-weight="800"'))+REX(t,'llamame',560,1600+(1-sp(t,a-.15,.6))*900,1.02)
+ +(u>0&&u<1?g(`translate(${300+z*260} ${1380-Math.sin(u*Math.PI)*260+z*500}) rotate(${u*620}) scale(${.5+z*5})`,R(-120,-20,200,40,6,'#ffb020')+R(-150,-20,34,40,8,'#ff8fcb')+`<path d="M80 -20 L130 0 L80 20z" fill="#f3d3a6"/><path d="M114 -7 L130 0 L114 7z" fill="${K}"/>`):'')};
+correr([0,vv('d2')-.1,vv('d3')-.12,vv('d4')-.15,vv('c5')-.12,vv('g8')-.12,vv('ci')-.25,FIN],
+  [k1,k2,k3,k4,k5,k6,t=>cierre2(t,ss('ci',0),ss('ci',1))],['#0d0d0c',ROJO,'#0d0d0c','#1b2410',P,WAG,'#0d0d0c']);
+</script>
