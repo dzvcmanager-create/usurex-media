@@ -1,0 +1,116 @@
+<meta charset=utf-8><style>
+@font-face{font-family:A;src:url(../afv/fonts/anton-latin-400-normal.woff2)}@font-face{font-family:U;src:url(../afv/fonts/unbounded-latin-800-normal.woff2)}
+@font-face{font-family:I;font-weight:600;src:url(../afv/fonts/inter-tight-latin-600-normal.woff2)}@font-face{font-family:I;font-weight:800;src:url(../afv/fonts/inter-tight-latin-800-normal.woff2)}
+*{margin:0}body{width:1080px;height:1920px;overflow:hidden}svg{display:block}text{font-family:U;font-weight:800}</style>
+<div style="position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;opacity:0"><img src=billy/base.png><img src=billy/a.png><img src=billy/e.png><img src=billy/o.png><img src=billy/blink.png><img src=rex/explica_fondo.png><img src=rex/explica_mandibula.png><img src=rex/explica_superior.png><img src=rex/llamame_fondo.png><img src=rex/llamame_mandibula.png><img src=rex/llamame_superior.png></div>
+<svg id=s width=1080 height=1920 viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src=marca_datos.js></script>
+<script src=lib.js></script>
+<script src=marca_torta.js></script>
+<script>
+// ===== VIDEO «DIFERENCIADOR DE MARCA» · Billy + REX + emprendedora perdida (~50 s) =====
+// Dolor: «quiero emprender, no sé qué vender, hay demasiada competencia». Giro: el problema es ser igual a todos. 3 preguntas del diferenciador. CTA: escríbeme MARCA.
+const I=k=>V.findIndex(x=>x[3]==k),vv=k=>V[I(k)][0],ff=k=>V[I(k)][1],ss=(k,j=0)=>S[I(k)][j],FIN=ff('ci')+.8,WAG='#1fbf63',ROJO='#ff2d55';
+const en=(E,t)=>{for(const [a,e] of E){const i=(t-a)*30;if(i>=0&&i<e.length-1){const n=i|0;return e[n]+(e[n+1]-e[n])*(i-n)}}return 0};
+const bocaB=t=>en(EB,t),bocaE=t=>{const e=en(EM,t);return e>.12?.25+.75*e:0};
+function billy(t,x,y,k,mira=0){
+  const e=bocaB(t),pz=[1.4,5.2,9.6,13.9,18.4,22.7,27.1,31.3,36.2,41.5,46.8].some(p=>t>p&&t<p+.13);
+  const img=pz&&e<.15?'blink':e<.15?'base':e<.45?'o':(Math.floor(t*7)%2?'a':'e');
+  return g(`translate(${x} ${y+Math.sin(t*2.2)*5-e*6}) rotate(${Math.sin(t*1.7)*1.2+e*1.6+mira*4} 500 900) scale(${k})`,`<image href="billy/${img}.png" width="1000" height="1000"/>`);
+}
+const BOT=k=>1920-1000*k+60;
+const EMP=GEN[1];   // la emprendedora: pelo lacio, polerón naranjo
+const fondo=(t,c=P)=>R(0,0,1080,1920,0,'#0d0d0c')+`<circle cx="${540+Math.sin(t*.8)*40}" cy="1350" r="${620+Math.sin(t*2)*14}" fill="${c}" opacity=".26"/><circle cx="540" cy="1350" r="430" fill="${c}" opacity=".32"/>`
+  +[...Array(14)].map((_,i)=>`<circle cx="${(i*331)%1080}" cy="${(i*197+t*40*(1+i%3))%1920}" r="${3+i%3*2}" fill="${[L,'#fff',P][i%3]}" opacity=".3"/>`).join('');
+const logo=t=>{mc.font='800 46px U';const w=mc.measureText('USU').width;return T(84,205,46,'#fff','USU')+T(84+w,205,46,L,'REX')};
+const sacude=(t,a,d=.35,m=10)=>t>a&&t<a+d?Math.sin((t-a)*70)*m*(1-(t-a)/d):0;
+function sello(t,a,x,y,rot,tx,s=70,col=ROJO){const k=pr(t,a,.28);if(k<=0)return'';mc.font=`${s}px A`;const w=mc.measureText(tx).width+70;
+  return g(`translate(${x} ${y}) rotate(${rot}) scale(${1.6-.6*out(k)})`,R(-w/2,-s*.83,w,s*1.66,20,'#ffffff','opacity=".94"')+R(-w/2,-s*.83,w,s*1.66,20,'none',`stroke="${col}" stroke-width="11"`)+cen(0,s*.37,s,col,tx,'A'),Math.min(1,k*2.5));}
+// puesto de feria: todos iguales (gris) salvo el de ella cuando se diferencia
+function puesto(x,y,k,lit=0,t=0,tx='VENDO TORTAS'){
+  const c1=lit?P:'#4a4652',c2=lit?L:'#6c6876',lt=lit?'#fff':'#8d8997';
+  return g(`translate(${x} ${y}) scale(${k})`,`<path d="M-170 -150 h340 l30 70 h-400z" fill="${c1}"/>`+[0,1,2,3,4].map(i=>`<path d="M${-200+i*80} -80 q40 40 80 0z" fill="${i%2?c2:c1}"/>`).join('')+R(-160,-80,16,280,4,'#2a2730')+R(144,-80,16,280,4,'#2a2730')+R(-190,80,380,140,14,lit?'#3b1230':'#2f2c36')
+    +cen(0,-100,lit?40:44,lit?K:lt,tx,'A',300)+(lit?`<rect x="-190" y="80" width="380" height="140" rx="14" fill="${L}" opacity="${.15+.1*Math.sin(t*6)}"/>`:''));
+}
+function feria(t,lit=-1,lt=0){
+  let h='';const P2=[[180,760,.62],[540,700,.56],[900,760,.62],[120,1060,.72],[960,1060,.72],[360,960,.5],[720,960,.5]];
+  P2.forEach(([x,y,k],i)=>h+=puesto(x,y,k,i==lit?lt:0,t,i==lit&&lt>.5?'TORTAS PARA PERROS':'VENDO TORTAS'));return h;
+}
+const preg=(t,a,x,y)=>[0,1,2].map(i=>{const u=(t*.8+i/3)%1;return T(x+Math.sin(u*6+i*2)*90,y-u*160,70+u*30,[L,P,'#fff'][i],'?','A',`opacity="${Math.sin(u*Math.PI)*.9}"`)}).join('');
+// 1 · GANCHO: ella perdida en una feria de puestos iguales
+function k1(t){
+  const a=ss('e1',0),b=ss('e1',1);
+  let h=R(0,0,1080,1920,0,'#15131c')+g('translate(0 260)',feria(t))+R(0,1560,1080,360,0,'#1f1c27');
+  h+=persona(t,540,1250,.95,'mal',Math.sin(t*3)*.9,-.2,EMP,bocaE(t))+preg(t,a,540,1000);
+  h+=logo(t)+X(t,a,370,120,'#fff','QUIERO EMPRENDER…')+g(`translate(${sacude(t,b+.2,.35,12)} 0)`,X(t,b,520,130,P,'HAY DEMASIADA'))+X(t,b+.15,650,130,P,'COMPETENCIA');
+  return h;
+}
+// 2 · REX se ríe de ella con cariño
+function k2(t){
+  const a=ss('r1',0),b=ss('r1',1);
+  let h=fondo(t,P)+logo(t)+X(t,a+.2,360,140,'#fff','MÁS PERDIDA')+X(t,a+.6,520,140,P,'QUE…')+(t>b?X(t,b,700,96,L,'TRANQUILA, TE ENSEÑAMOS'):'');
+  h+=persona(t,260,1330,.62,'mal',.8,-.3,EMP)+preg(t,a,260,1130);
+  return h+REX(t,'explica',760,1760+(1-sp(t,a-.15,.7))*700,.92,-3);
+}
+// 3 · Billy: el problema es ser igual
+function k3(t){
+  const s=S[I('b1')],b=s[1]||s[0]+2;
+  let h=R(0,0,1080,1920,0,'#15131c')+g('translate(0 -120)',feria(t))+logo(t)+X(t,s[0],360,104,'#fff','LA COMPETENCIA NO ES')+X(t,s[0]+.6,490,104,'#fff','EL PROBLEMA.');
+  h+=sube(t,b,R(50,590,980,170,30,P)+T(84,712,86,'#fff','EL PROBLEMA ES SER IGUAL','A'));
+  return h+billy(t,-160,BOT(.9),.9);
+}
+// 4 · Pregunta 1: ¿a quién le vendes?
+function tarjeta(t,a,y,txt,bien){if(t<a)return'';const k=sp(t,a,.6),c=bien?L:'#8d8997';
+  return g(`translate(${(1-k)*-800} 0)`,R(60,y,960,230,36,bien?'#24301a':'#26232d')+(bien?ok(150,y+115,1):no(150,y+115,1))+T(240,y+100,62,c,txt[0],'A')+T(240,y+180,62,c,txt[1],'A')+(bien?'':`<path d="M230 ${y+120} h740" stroke="${ROJO}" stroke-width="10" opacity="${pr(t,a+.4,.3)}"/>`))+(bien?g(`translate(870 ${y+110}) scale(${sp(t,a+.3,.6)}) rotate(-10)`,torta(0,0,.38,'#c98a5f','#fff')):'');}
+function k4(t){
+  const s=S[I('b2')],b3=s[1],b3b=s[2]||b3+2.3;
+  let h=fondo(t,L)+logo(t)+R(60,280,140,140,70,L)+cen(130,382,110,K,'1','A')+T(230,350,88,'#fff','¿A QUIÉN','A')+T(230,445,88,L,'LE VENDES?','A');
+  h+=tarjeta(t,b3,570,['TORTAS','PARA TODOS'],0)+tarjeta(t,b3b,850,['TORTAS PARA EL','CUMPLE DE TU PERRO'],1);
+  if(t>ff('b2')-.1)h+=globo(t,vv('r2')-.1,ff('r2')+.6,430,1180,'¡Esa la recuerdan al tiro!',K,L,46,60);
+  return h+billy(t,-210,BOT(.8),.8)+(t>vv('r2')-.3?REX(t,'llamame',880,1700+(1-sp(t,vv('r2')-.3,.6))*600,.55,6):'');
+}
+// 5 · Pregunta 2: ¿qué problema resuelves que otros no?
+function k5(t){
+  const a=vv('b3');
+  let h=fondo(t,'#2f6fe0')+logo(t)+R(60,280,140,140,70,L)+cen(130,382,110,K,'2','A')+T(230,350,88,'#fff','¿QUÉ PROBLEMA','A')+T(230,445,88,L,'RESUELVES TÚ…','A');
+  h+=sube(t,a+1.4,T(84,610,96,'#fff','…QUE OTROS','A')+T(84,720,96,P,'NO RESUELVEN?','A'));
+  h+=pop(t,a+2.0,540,900,R(-440,-80,880,160,80,'#fff')+cen(0,22,48,K,'Ej.: «te la llevo el mismo día»','I',820).replace('font-family:I"','font-family:I;font-weight:800"'));
+  return h+billy(t,-160,BOT(.9),.9);
+}
+// 6 · Pregunta 3 + REX: si te ves igual, compites por precio
+function k6(t){
+  const s=S[I('b4')],r=S[I('r3')],a=s[0];
+  let h=fondo(t,P)+logo(t);
+  if(t<r[0]-.15){
+    h+=R(60,280,140,140,70,L)+cen(130,382,110,K,'3','A')+T(230,350,88,'#fff','¿CÓMO TE VAN','A')+T(230,445,88,L,'A RECORDAR?','A');
+    const ch=[['TU NOMBRE',a+1.6],['TU ESTILO',a+2.4],['TU FORMA DE HABLAR',a+3.0]];
+    ch.forEach(([tx,m],i)=>h+=pop(t,m,84+ (mc.font='56px A',mc.measureText(tx).width/2+50),620+i*150,R(-(mc.font='56px A',mc.measureText(tx).width/2+50),-58,mc.measureText(tx).width+100,116,58,[L,'#fff',P][i])+cen(0,22,56,i==2?'#fff':K,tx,'A')));
+    return h+billy(t,-210,BOT(.85),.85);
+  }
+  h+=X(t,r[0],370,130,'#fff','SI ERES IGUAL')+X(t,r[0]+.4,510,130,'#fff','A TODOS…')+X(t,r[1],690,130,L,'COMPITES POR PRECIO');
+  if(t>r[1]){const k=pr(t,r[1]+.2,1.2);h+=g(`translate(300 ${980+k*80})`,R(-150,-70,300,140,30,'#fff')+cen(0,30,90,ROJO,'$'+String(Math.round(9990-k*6000)).replace(/\B(?=(\d{3})+(?!\d))/g,'.'),'A'))+`<path d="M300 ${1080+k*80} l-40 -50 h80z" fill="${ROJO}" opacity="${k}"/>`;}
+  h+=g(`translate(${sacude(t,r[2]+.1,.35,14)} 0)`,sello(t,r[2],540,1240,-6,'Y AHÍ PIERDES',92));
+  return h+REX(t,'explica',800,1780,.8,-2);
+}
+// 7 · ella entiende: su puesto se ilumina
+function k7(t){
+  const a=ss('e2',0),b=ss('e2',1),lt=pr(t,b,.5);
+  let h=R(0,0,1080,1920,0,'#15131c')+g('translate(0 260)',feria(t,2,lt))+R(0,1560,1080,360,0,'#1f1c27');
+  if(lt>0)h+=`<circle cx="900" cy="1020" r="${300+80*lt}" fill="${L}" opacity="${.12*lt}"/>`;
+  h+=persona(t,400,1250,.95,t>b?'feliz':'normal',.6,-.4,EMP,bocaE(t));
+  h+=logo(t)+X(t,a,370,110,'#fff','NO LA MÁS BARATA…')+g(`translate(540 560) scale(${1+.06*Math.sin(cl((t-b-.2)/.4)*Math.PI)}) translate(-540 -560)`,X(t,b,560,200,L,'¡LA ÚNICA!'));
+  return h;
+}
+// 8 · CTA
+function k8(t){
+  const s=S[I('b5')],c=s[1]||s[0]+3,pul=1+.04*Math.sin(t*9);
+  let h=fondo(t,WAG)+logo(t)+Un(t,s[0],340,52,'#fff','¿QUIERES TU DIFERENCIADOR?')+X(t,s[0]+.9,560,190,'#fff','ESCRÍBEME')+X(t,s[0]+1.3,780,230,L,'“MARCA”');
+  h+=pop(t,s[0]+1.7,540,930,g(`scale(${pul})`,R(-430,-80,860,160,80,WAG)+cen(0,22,56,'#fff','WhatsApp +56 9 3561 3004','I').replace('font-family:I"','font-family:I;font-weight:800"')));
+  h+=seguir(t,c+.2,1110)+sube(t,c+.9,T(84,1290,50,'#fff','COMPÁRTELO CON ESA AMIGA','A')+T(84,1360,50,L,'QUE QUIERE EMPRENDER','A'));
+  return h+billy(t,430,BOT(.62),.62);
+}
+const cierre2=(t,a,b)=>{const u=pr(t,b+1.0,.55),z=u*u,gol=t>b+.45&&t<b+.75?1+.08*Math.sin(pr(t,b+.45,.3)*Math.PI):1;return R(0,0,1080,1920,0,'#0d0d0c')+`<circle cx="540" cy="1230" r="${640+Math.sin(t*5)*20}" fill="${P}" opacity=".3"/><circle cx="540" cy="1230" r="440" fill="${P}" opacity=".4"/>`+Un(t,a-.1,330,72,'#fff','Y POR FAVOR,')+X(t,b-.05,560,230,L,'DEJA DE')+g(`translate(${540-540*gol} ${700-700*gol}) scale(${gol})`,X(t,b+.4,800,260,P,'CAGARLA.'))+sube(t,b+.6,T(84,892,40,'#fff','USUREX · Escríbeme MARCA al +56 9 3561 3004','I','font-weight="800"'))+REX(t,'llamame',560,1600+(1-sp(t,a-.15,.6))*900,1.02)
+ +(u>0&&u<1?g(`translate(${300+z*260} ${1380-Math.sin(u*Math.PI)*260+z*500}) rotate(${u*620}) scale(${.5+z*5})`,R(-120,-20,200,40,6,'#ffb020')+R(-150,-20,34,40,8,'#ff8fcb')+`<path d="M80 -20 L130 0 L80 20z" fill="#f3d3a6"/><path d="M114 -7 L130 0 L114 7z" fill="${K}"/>`):'')};
+correr([0,vv('r1')-.12,vv('b1')-.12,vv('b2')-.12,vv('b3')-.12,vv('b4')-.12,vv('e2')-.12,vv('b5')-.12,vv('ci')-.25,FIN],
+  [k1,k2,k3,k4,k5,k6,k7,k8,t=>cierre2(t,ss('ci',0),ss('ci',1))],[P,'#15131c',L,'#2f6fe0',P,'#15131c',WAG,'#0d0d0c','#0d0d0c']);
+</script>
