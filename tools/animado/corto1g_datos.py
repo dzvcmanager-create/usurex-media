@@ -1,7 +1,7 @@
 """Tiempos del creativo corto 1 «¿Precio? y desaparecen» (Sitio Express). Escribe corto1g_datos.js (V, S, EN, EB)."""
 import soundfile as sf, numpy as np, json
 # (id, quién, archivo, n.º de frases para sincronizar, pausa antes)
-G=[('rx','R','voz/corto1_rex_nosigas.wav',1,.12),('c1','B','voz/corto1_billy_c1.wav',1,.3),('c2','B','voz/corto1_billy_c2.wav',2,.3),('c3','B','voz/corto1_billy_c3.wav',3,.15),
+G=[('rx','R','voz/corto1_rex_uranio.wav',2,.45),('c1','B','voz/corto1_billy_c1.wav',1,.3),('c2','B','voz/corto1_billy_c2.wav',2,.3),('c3','B','voz/corto1_billy_c3.wav',3,.15),
    ('c4','B','voz/corto1_billy_c4.wav',2,.6),('c5','B','voz/corto1_billy_c5.wav',1,.15),('g8','B','voz/anuncio_billy_g8.wav',1,1.15),('ci','R','voz/anuncio_rex_cierre.wav',2,.25)]
 def frases(y,n):
     if n==1:return [0.0]

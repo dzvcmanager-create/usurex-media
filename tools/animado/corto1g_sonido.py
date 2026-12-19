@@ -13,7 +13,7 @@ def put(B,t,x,g=1,pan=0):
     B[i:i+n,0]+=x[:n]*g*np.sqrt((1-pan)/2)*1.414;B[i:i+n,1]+=x[:n]*g*np.sqrt((1+pan)/2)*1.414
 def nivel(f,lufs=-16):
     subprocess.run(['ffmpeg','-y','-loglevel','error','-i',f,'-af',f'loudnorm=I={lufs}:TP=-2:LRA=7','-ar','48000','-ac','1','/tmp/_v.wav'],check=True);return sf.read('/tmp/_v.wav')[0]
-ARCH={'rx':'voz/corto1_rex_nosigas.wav','c1':'voz/corto1_billy_c1.wav','c2':'voz/corto1_billy_c2.wav','c3':'voz/corto1_billy_c3.wav','c4':'voz/corto1_billy_c4.wav','c5':'voz/corto1_billy_c5.wav','g8':'voz/anuncio_billy_g8.wav','ci':'voz/anuncio_rex_cierre.wav'}
+ARCH={'rx':'voz/corto1_rex_uranio.wav','c1':'voz/corto1_billy_c1.wav','c2':'voz/corto1_billy_c2.wav','c3':'voz/corto1_billy_c3.wav','c4':'voz/corto1_billy_c4.wav','c5':'voz/corto1_billy_c5.wav','g8':'voz/anuncio_billy_g8.wav','ci':'voz/anuncio_rex_cierre.wav'}
 for a,b,q,k in V:put(voz,a,nivel(ARCH[k],-15 if q=='R' else -16))
 def golpe(d=.9):t=T(d);return sala(np.sin(2*np.pi*(48*t+3*(1-np.exp(-t*20))))*np.exp(-t*7)*np.minimum(1,t/.003)+fil(r.normal(size=len(t)),2000,8000)*np.exp(-t*40)*.25,.35)
 def barrido(d=.55,a=400,b=5000):
@@ -32,7 +32,13 @@ def vidrio(d=1.2):
         i=int(sr*(r.uniform(0,.5)**1.6));q=r.uniform(2500,7500);tt=np.arange(int(sr*.09))/sr;y=np.sin(2*np.pi*q*tt)*np.exp(-tt*60)*r.uniform(.2,.6);x[i:i+len(y)]+=y[:n-i]
     return sala(x,.3)
 def grave(d=.9):t=T(d);return sala(np.sin(2*np.pi*(38*t+18*(1-np.exp(-t*6))))*np.exp(-t*3.5)*np.minimum(1,t/.004),.3)
-put(fx,.06,golpe(1.1),.75);put(fx,.06,grave(),.45);put(fx,.07,vidrio(),.32);put(fx,v('rx')+(V[I['rx']][1]-v('rx'))-.05,barrido(.5,6000,600),.1)
+def geiger(d=1.0):
+    n=int(sr*d);x=np.zeros(n)
+    for _ in range(int(d*55)):
+        i=int(r.uniform(0,n-200));x[i:i+120]+=fil(r.normal(size=120),1500,9000)*r.uniform(.4,1)
+    return x
+put(fx,.0,toque(1046,.16),.12,-.3);put(fx,.2,toque(1318,.16),.12,.3);put(fx,.35,barrido(.4,500,5000),.14,.4)
+s1x=S[I['rx']][1];put(fx,s1x+.25,golpe(.8),.4);put(fx,s1x+.25,geiger(1.1),.13);put(fx,s1x+.25,grave(.8),.3)
 a=v('c1');put(fx,a-.25,golpe(.5),.2)
 for i in range(4):
     st=a-.5+i*.27

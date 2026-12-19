@@ -113,20 +113,22 @@ function k6(t){
 const cierre2=(t,a,b)=>{const u=pr(t,b+1.0,.55),z=u*u,gol=t>b+.45&&t<b+.75?1+.08*Math.sin(pr(t,b+.45,.3)*Math.PI):1;return R(0,0,1080,1920,0,'#0d0d0c')+`<circle cx="540" cy="1230" r="${640+Math.sin(t*5)*20}" fill="${P}" opacity=".3"/><circle cx="540" cy="1230" r="440" fill="${P}" opacity=".4"/>`+Un(t,a-.1,330,72,'#fff','Y POR FAVOR,')+X(t,b-.05,560,230,L,'DEJA DE')+g(`translate(${540-540*gol} ${700-700*gol}) scale(${gol})`,X(t,b+.4,800,260,P,'CAGARLA.'))+sube(t,b+.6,T(84,892,40,'#fff','USUREX · Escríbeme WEB al +56 9 3561 3004','I','font-weight="800"'))+REX(t,'llamame',560,1600+(1-sp(t,a-.15,.6))*900,1.02)
  +(u>0&&u<1?g(`translate(${300+z*260} ${1380-Math.sin(u*Math.PI)*260+z*500}) rotate(${u*620}) scale(${.5+z*5})`,R(-120,-20,200,40,6,'#ffb020')+R(-150,-20,34,40,8,'#ff8fcb')+`<path d="M80 -20 L130 0 L80 20z" fill="#f3d3a6"/><path d="M114 -7 L130 0 L114 7z" fill="${K}"/>`):'')};
 
-// 0 · GANCHO QUE ROMPE EL PATRÓN: REX choca contra el vidrio del celular y lo triza («¡NO SIGAS BAJANDO!»)
-const GRIETA=(()=>{let s='',r=7;const rnd=()=>(r=(r*16807)%2147483647)/2147483647,cx=540,cy=900;
-  for(let i=0;i<16;i++){let a=i/16*Math.PI*2+rnd()*.3,x=cx,y=cy,p=`M${cx} ${cy}`;const L=500+rnd()*700;
-    for(let d=0;d<L;d+=60+rnd()*60){a+=(rnd()-.5)*.35;x=cx+Math.cos(a)*d;y=cy+Math.sin(a)*d;p+=` L${x.toFixed(0)} ${y.toFixed(0)}`;}
-    s+=`<path d="${p}" fill="none" stroke="#ffffff" stroke-width="${2+rnd()*4}" opacity="${.55+rnd()*.4}"/>`;}
-  for(const rr of [90,190,320]){let p='';for(let i=0;i<16;i++){const a=i/16*Math.PI*2+rnd()*.2,q=rr*(0.85+rnd()*.3);p+=(i?' L':'M')+(cx+Math.cos(a)*q).toFixed(0)+' '+(cy+Math.sin(a)*q).toFixed(0);}s+=`<path d="${p} Z" fill="none" stroke="#ffffff" stroke-width="2.5" opacity=".6"/>`;}
-  return s;})();
+// 0 · GANCHO «REX lee tus chats»: chat genérico con «precio por interno» y REX reacciona con sinceridad brutal
+function trebol(x,y,k){let s=`<circle r="300" fill="#ffd400"/>`;for(let i=0;i<3;i++){const a=(i*120-90)*Math.PI/180,a1=a-Math.PI/6,a2=a+Math.PI/6,R1=250,r1=70;
+  s+=`<path d="M${r1*Math.cos(a1)} ${r1*Math.sin(a1)} L${R1*Math.cos(a1)} ${R1*Math.sin(a1)} A${R1} ${R1} 0 0 1 ${R1*Math.cos(a2)} ${R1*Math.sin(a2)} L${r1*Math.cos(a2)} ${r1*Math.sin(a2)} A${r1} ${r1} 0 0 0 ${r1*Math.cos(a1)} ${r1*Math.sin(a1)} Z" fill="#111"/>`;}
+  return g(`translate(${x} ${y}) scale(${k})`,s+`<circle r="48" fill="#111"/>`);}
 function k0(t){
-  const ti=.06,cr=out(cl((t-ti)/.09)),kk=2.1-1.15*cr,sh=sacude(t,ti,.5,26),fin=pr(t,vv('rx')+ff('rx')-vv('rx')-.05,.3);
-  let h=R(0,0,1080,1920,0,'#0d0d0c')+`<circle cx="540" cy="1000" r="${560+60*cr}" fill="${P}" opacity="${.22*cr}"/>`;
-  h+=g(`translate(${sh} ${sh*.4})`,REX(t,'llamame',540,1210,kk,-6+6*cr));
-  if(t>ti)h+=g(`translate(${sh} ${fin*900})`,GRIETA,1-fin);
-  h+=g(`translate(${sh*1.3} 0)`,X(t,ti-.02,330,200,'#fff','¡NO SIGAS')+X(t,ti+.04,535,200,P,'BAJANDO!'));
-  if(t>ti&&t<ti+.1)h+=R(0,0,1080,1920,0,'#ffffff',`opacity="${1-(t-ti)/.1}"`);
+  const r0=vv('rx'),s1=ss('rx',1),ent=out(cl((t-.05)/.35)),zz=1+.04*cl(t/3);
+  let chat=R(0,0,1080,1920,0,'#ece5dd')+R(0,0,1080,190,0,'#f7f7f7')+`<circle cx="110" cy="105" r="52" fill="${P}"/>`+T(190,95,46,K,'Tu negocio','I','font-weight="800"')+T(190,145,32,'#7a7782','en línea','I','font-weight="600"');
+  const b1=1,b2=out(cl((t-.12)/.15));
+  chat+=g(`translate(0 ${(1-b1)*40})`,R(70,330,470,140,40,'#ffffff')+T(115,425,72,K,'¿precio?','I','font-weight="800"'),b1);
+  if(t>.12)chat+=g(`translate(0 ${(1-b2)*40})`,R(330,520,690,140,40,'#d9fdd3')+T(372,615,64,K,'precio por interno','I','font-weight="800"')+T(890,640,30,'#34b7f1','✓✓','I','font-weight="800"'),b2);
+  let h=g(`translate(540 560) scale(${zz}) translate(-540 -560)`,chat);
+  if(t>s1+.25){const u=pr(t,s1+.25,.3);h+=g(`translate(${sacude(t,s1+.25,.5,14)} 0)`,trebol(800,1000,.55+.1*Math.sin(t*20)*(1-u)),u);}
+  h+=g(`translate(${(1-ent)*330} 0)`,REX(t,'explica',700,1360,.95,-10+6*(1-ent)));
+  h+=g('',R(40,1520,1000,0,0,'none')+'',1);
+  if(t>r0-.05&&t<s1)h+=sube(t,r0-.05,R(50,1160,840,130,24,'#0d0d0c','opacity=".9"')+T(80,1252,92,'#fff','¿PRECIO POR INTERNO?','A'));
+  if(t>s1-.05)h+=g(`translate(${sacude(t,s1+.25,.4,10)} 0)`,sube(t,s1-.05,R(50,1160,980,130,24,'#0d0d0c','opacity=".9"')+T(80,1252,88,L,'¿Y QUÉ VENDÍ, URANIO, PO?','A')));
   return h;
 }
 correr([0,vv('c1')-.12,vv('c2')-.1,vv('c3')-.12,vv('c4')-.15,vv('c5')-.12,vv('g8')-.12,vv('ci')-.25,FIN],
