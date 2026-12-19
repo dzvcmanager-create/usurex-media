@@ -1,0 +1,116 @@
+<meta charset=utf-8><style>
+@font-face{font-family:A;src:url(../afv/fonts/anton-latin-400-normal.woff2)}@font-face{font-family:U;src:url(../afv/fonts/unbounded-latin-800-normal.woff2)}
+@font-face{font-family:I;font-weight:600;src:url(../afv/fonts/inter-tight-latin-600-normal.woff2)}@font-face{font-family:I;font-weight:800;src:url(../afv/fonts/inter-tight-latin-800-normal.woff2)}
+*{margin:0}body{width:1080px;height:1920px;overflow:hidden}svg{display:block}text{font-family:U;font-weight:800}</style>
+<div style="position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;opacity:0"><img src=rex/explica_fondo.png><img src=rex/explica_mandibula.png><img src=rex/explica_superior.png><img src=rex/llamame_fondo.png><img src=rex/llamame_mandibula.png><img src=rex/llamame_superior.png></div>
+<svg id=s width=1080 height=1920 viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<svg width="0" height="0" style="position:absolute"><defs><filter id="luz"><feGaussianBlur stdDeviation="18"/></filter><radialGradient id="cielo" cx=".7" cy=".2" r="1"><stop offset="0" stop-color="#2a1d4a"/><stop offset=".55" stop-color="#120d24"/><stop offset="1" stop-color="#07060f"/></radialGradient></defs></svg>
+<script src=v24_datos.js></script>
+<script src=lib.js></script>
+<script>
+// ===== VIDEO 24-DIC · «El Viejito Pascuero pasó por tu negocio… y siguió de largo» (REX, voz diablo, ~35 s) =====
+// Dolor: en Navidad el cliente buscó y no te encontró (redes sin precio, Google sin dirección ni web). Solución: 3 pasos. CTA: escríbeme WEB, sígueme, compártelo.
+const I=k=>V.findIndex(x=>x[3]==k),vv=k=>V[I(k)][0],ff=k=>V[I(k)][1],ss=(k,j=0)=>S[I(k)][j],FIN=ff('ci')+.8,WAG='#1fbf63',ROJO='#ff2d55';
+const fondo=(t,c=P)=>R(0,0,1080,1920,0,'#0d0d0c')+`<circle cx="${540+Math.sin(t*.8)*40}" cy="1350" r="${620+Math.sin(t*2)*14}" fill="${c}" opacity=".26"/><circle cx="540" cy="1350" r="430" fill="${c}" opacity=".32"/>`
+  +[...Array(14)].map((_,i)=>`<circle cx="${(i*331)%1080}" cy="${(i*197+t*40*(1+i%3))%1920}" r="${3+i%3*2}" fill="${[L,'#fff',P][i%3]}" opacity=".3"/>`).join('');
+const logo=t=>{mc.font='800 46px U';const w=mc.measureText('USU').width;return T(84,205,46,'#fff','USU')+T(84+w,205,46,L,'REX')};
+const sacude=(t,a,d=.35,m=10)=>t>a&&t<a+d?Math.sin((t-a)*70)*m*(1-(t-a)/d):0;
+const nieve=(t,n=60,o=.8)=>[...Array(n)].map((_,i)=>{const x=(i*173+Math.sin(t*.9+i)*30)%1080,y=(i*311+t*(70+i%5*25))%1980-40;return `<circle cx="${x}" cy="${y}" r="${2+i%4*1.6}" fill="#fff" opacity="${o*(.35+.15*(i%4))}"/>`}).join('');
+const cel=(x,y,k,id,inner,rot=0)=>g(`translate(${x} ${y}) rotate(${rot} 300 625) scale(${k})`,`<rect x="-22" y="-22" width="644" height="1294" rx="92" fill="#000" opacity=".35" transform="translate(18 26)"/><rect x="-22" y="-22" width="644" height="1294" rx="92" fill="#1b1a1f"/><rect x="-10" y="-10" width="620" height="1270" rx="82" fill="#33303a"/><clipPath id="${id}"><rect width="600" height="1250" rx="72"/></clipPath><g clip-path="url(#${id})">${inner}</g><rect x="232" y="20" width="136" height="36" rx="18" fill="#000"/>`);
+function sello(t,a,x,y,rot,tx,s=70){const k=pr(t,a,.28);if(k<=0)return'';mc.font=`${s}px A`;const w=mc.measureText(tx).width+70;
+  return g(`translate(${x} ${y}) rotate(${rot}) scale(${1.6-.6*out(k)})`,R(-w/2,-s*.83,w,s*1.66,20,'#ffffff','opacity=".94"')+R(-w/2,-s*.83,w,s*1.66,20,'none',`stroke="${ROJO}" stroke-width="11"`)+cen(0,s*.37,s,ROJO,tx,'A'),Math.min(1,k*2.5));}
+const leyenda=(t,a,y,tx,col,s=78)=>{mc.font=`${s}px A`;const w=mc.measureText(tx).width;return sube(t,a,R(50,y,w+68,s*1.5,s*.75,'#0d0d0c','opacity=".9"')+T(84,y+s*1.15,s,col,tx,'A'))};
+
+// --- 1 · GANCHO: el trineo pasa por tu local (apagado) y se va al de la competencia (lleno)
+function local(x,w,lit,nom,t){
+  const fa=lit?'#3b1230':'#24212b',vi=lit?'#ffd36b':'#15131b',y=990;
+  let h=R(x,y,w,560,10,fa)+R(x-14,y-22,w+28,44,10,lit?P:'#3a3642')+R(x+30,y+60,w-60,86,14,'#0d0d0c')+cen(x+w/2,y+122,46,lit?L:'#5d5866',nom,'A');
+  h+=R(x+40,y+190,w*.52,240,12,vi)+R(x+w*.62,y+190,w*.3,370,12,lit?'#ffb347':'#1b1922');
+  if(lit){h+=`<rect x="${x+40}" y="${y+190}" width="${w*.52}" height="240" rx="12" fill="#ffd36b" filter="url(#luz)" opacity=".75"/>`;
+    for(let i=0;i<5;i++){const px=x+70+i*(w*.48/5),b=Math.sin(t*4+i)*4;h+=`<circle cx="${px}" cy="${y+330+b}" r="22" fill="#1a0f14"/><rect x="${px-26}" y="${y+352+b}" width="52" height="80" rx="24" fill="#1a0f14"/>`;}
+    h+=[0,1,2,3,4,5].map(i=>`<circle cx="${x+20+i*(w-40)/5}" cy="${y-30}" r="9" fill="${[L,P,'#ffd36b'][i%3]}" opacity="${.5+.5*Math.abs(Math.sin(t*5+i))}"/>`).join('');}
+  else h+=T(x+60,y+330,34,'#4a4654','CERRADO… o casi','I','font-weight="800"');
+  return h;
+}
+function trineo(x,y,k,r=0){   // silueta con borde lima: renos + trineo + Viejito
+  const reno=(dx,f)=>`<g transform="translate(${dx} ${Math.sin(f)*8})"><ellipse cx="0" cy="0" rx="62" ry="24"/><path d="M48 -10 q24 -22 40 -16 l6 18 q-20 6 -34 10z"/><path d="M80 -24 l-8 -40 m8 40 l18 -38 m-22 4 l-18 -8 m30 0 l14 -14" stroke-width="7" fill="none"/><path d="M-38 16 l-14 ${44+Math.sin(f*2)*10} M-18 18 l-4 46 M26 18 l10 ${44-Math.sin(f*2)*10} M44 14 l18 40" stroke-width="9" fill="none"/></g>`;
+  return g(`translate(${x} ${y}) rotate(${r}) scale(${k})`,`<g fill="#0d0d0c" stroke="${L}" stroke-width="4" stroke-linejoin="round">${reno(260,x*.03)}${reno(110,x*.03+1.4)}<path d="M-20 -6 L60 -6" stroke-width="4" fill="none"/><path d="M-210 -50 h170 q30 0 30 40 v30 h-230 q-30 0 -20 -40z"/><path d="M-250 40 h260 q30 0 40 -24" stroke-width="10" fill="none"/><circle cx="-140" cy="-92" r="34"/><path d="M-176 -110 q36 -60 74 -4 l18 -40"/><circle cx="-80" cy="-150" r="12" fill="#fff" stroke="none"/><path d="M-200 -56 q-20 -60 30 -70 l20 22z"/></g>`);
+}
+function k1(t){
+  const a=ss('g1',0),b=ss('g1',1),c=ss('g1',2);
+  let h=R(0,0,1080,1920,0,'url(#cielo)')+est(t)+`<circle cx="800" cy="640" r="150" fill="#f6f2ea" opacity=".92"/><circle cx="800" cy="640" r="230" fill="#f6f2ea" opacity=".08"/>`;
+  h+=local(40,470,0,'TU NEGOCIO',t)+local(570,470,1,'LA COMPETENCIA',t)+R(0,1550,1080,370,0,'#1a1726')+R(0,1550,1080,26,0,'#e9e6f2');
+  // ruta: entra por la izquierda, se frena sobre TU NEGOCIO (duda) y en «siguió de largo» acelera hasta la competencia
+  let x,y;
+  if(t<b){const u=io(pr(t,0,b));x=-420+u*700;y=760+Math.sin(t*2.2)*14;}
+  else if(t<c){x=280+Math.sin((t-b)*3)*12;y=760+Math.sin(t*2.2)*14;}
+  else {const u=io(pr(t,c,1.1));x=280+u*560;y=760+u*150;}
+  h+=trineo(x,y,.92,t>c?6*io(pr(t,c,.5)):0);
+  if(t>c+.9){for(let i=0;i<4;i++){const u=pr(t,c+.9+i*.12,.5);h+=g(`translate(${760+i*60} ${890+out(u)*80})`,R(-22,-22,44,44,6,[P,L,'#ffd36b',WAG][i])+R(-4,-22,8,44,0,'#fff','opacity=".7"'),u>0?1:0)}}
+  if(t>b&&t<c)h+=pop(t,b+.1,250,920,R(-110,-50,220,100,50,'#fff')+cen(0,20,60,K,'¿…?','A'),.4);
+  h+=nieve(t)+REX(t,'explica',260,1880+(1-sp(t,.15,.7))*500,.6,-3);
+  h+=logo(t)+X(t,a,370,110,'#fff','EL VIEJITO PASCUERO')+g(`translate(${sacude(t,c,.35,12)} 0)`,X(t,c-.05,540,170,L,'SIGUIÓ DE LARGO'));
+  return h;
+}
+// --- 2 · EL PORQUÉ: REX se burla
+function k2(t){
+  const a=ss('g2',0),b=ss('g2',1),c=ss('g2',2);
+  let h=fondo(t,P)+nieve(t,30,.5)+logo(t)+Un(t,a-.05,340,64,'#fff','¿Y SABES POR QUÉ?')+X(t,b,560,170,'#fff','NO SUPO QUÉ')+g(`translate(${sacude(t,c+.3,.35,12)} 0)`,X(t,c+.05,760,210,P,'VENDÍAS.'));
+  return h+REX(t,'explica',560,1720+(1-sp(t,a-.1,.7))*700,1.05);
+}
+// --- 3 · DOLOR: redes sin nada claro y sin precio
+function perfil(t){
+  let h=R(0,0,600,1250,0,'#ffffff')+T(40,118,30,K,'tunegocio_oficial','I','font-weight="800"')+`<circle cx="100" cy="230" r="66" fill="#d7d3dc"/>`
+    +[['12','posts'],['48','seguidores'],['3','seguidos']].map(([n,l],i)=>cen(260+i*120,222,34,K,n,'I').replace('font-family:I"','font-family:I;font-weight:800"')+cen(260+i*120,258,22,'#8a8790',l,'I')).join('')
+    +T(40,350,26,K,'Hola!! Bienvenidos 🙂','I','font-weight="800"')+T(40,390,26,'#57535e','Hacemos de todo, consultas al DM','I')+T(40,430,26,'#57535e','Envíos?? pregunta nomás','I');
+  for(let i=0;i<9;i++){const cx=(i%3)*200,cy=480+Math.floor(i/3)*200;h+=R(cx+3,cy+3,194,194,0,['#cfc9c2','#b8b2bf','#d9d2c4'][i%3])+`<circle cx="${cx+100}" cy="${cy+90}" r="${36+i%3*8}" fill="#ffffff" opacity=".35"/>`+T(cx+40,cy+170,22,'#ffffffcc',['¡Feliz día!','foto','Llegó stock','???','buenos días','foto','oferta??','gracias','foto'][i],'I','font-weight="800"');}
+  return h;
+}
+function k3(t){
+  const a=ss('g3',0),b=ss('g3',1),c=ss('g3',2),e=ent(t,a-.2);
+  let h=fondo(t,ROJO)+logo(t)+X(t,a,350,120,'#fff','TE BUSCÓ EN REDES')+X(t,b,500,120,ROJO,'NADA CLARO.');
+  h+=cel(250,640+e*900,.66,'pf',perfil(t),-4);
+  h+=sello(t,b+.3,470,1000,-9,'¿QUÉ VENDE?',62)+g(`translate(${sacude(t,c+.2,.35,12)} 0)`,sello(t,c+.1,540,1260,6,'SIN PRECIO',90));
+  return h+REX(t,'explica',930,1740,.5,4);
+}
+const ent=(t,a,d=.9)=>(1-sp(t,a,d));
+// --- 4 · DOLOR: Google sin dirección ni página
+function google(t){
+  const q='tu negocio viña del mar',n=Math.round(cl((t-vv('g4')-.1)/.9)*q.length);
+  let h=R(0,0,600,1250,0,'#ffffff')+cen(300,150,62,'#4a4a4a','Google','I').replace('font-family:I"','font-family:I;font-weight:800"')+R(30,200,540,76,38,'#f1f3f4')+T(70,250,28,K,q.slice(0,n)+(n<q.length?'|':''),'I','font-weight="600"');
+  if(n>=q.length){const k=pr(t,vv('g4')+1.05,.3);
+    h+=g('',T(40,350,24,'#70757a','Cerca de 0 resultados','I')+R(30,380,540,300,20,'#e8eaed')+`<path d="M300 470 c-40 0 -60 30 -60 56 c0 40 60 96 60 96 s60 -56 60 -96 c0 -26 -20 -56 -60 -56z" fill="#c4c7cc"/>`+cen(300,540,52,'#fff','?','A')
+      +T(40,740,30,'#1a0dab','No encontramos','I','font-weight="800"')+T(40,782,30,'#1a0dab','«tu negocio» en el mapa','I','font-weight="800"')+R(40,830,520,18,9,'#e8eaed')+R(40,870,440,18,9,'#e8eaed')+R(40,910,480,18,9,'#e8eaed'),k);}
+  return h;
+}
+function k4(t){
+  const a=ss('g4',0),b=ss('g4',1),c=ss('g4',2),e=ent(t,a-.2);
+  let h=fondo(t,'#4285f4')+logo(t)+X(t,a,350,120,'#fff','TE BUSCÓ EN GOOGLE')+X(t,b,500,120,L,'Y NADA.');
+  h+=cel(250,640+e*900,.66,'gg',google(t),3);
+  h+=sello(t,b+.05,520,1040,-7,'SIN DIRECCIÓN',76)+g(`translate(${sacude(t,c+.25,.35,12)} 0)`,sello(t,c+.1,520,1270,5,'SIN WEB',96));
+  return h+REX(t,'explica',930,1740,.5,4);
+}
+// --- 5 · SOLUCIÓN: 3 pasos
+function paso(t,a,y,n,l1,l2){const k=sp(t,a,.6);if(t<a)return'';
+  return g(`translate(${(1-k)*-700} 0)`,R(60,y-110,960,200,40,'#ffffff','opacity=".08"')+`<circle cx="150" cy="${y-10}" r="62" fill="${L}"/>`+cen(150,y+18,80,K,n,'A')+T(250,y-26,64,'#fff',l1,'A')+T(250,y+52,46,L,l2,'A'))+(t>a+.45?ok(960,y-10,.75*Math.min(1,sp(t,a+.45,.5))):'');}
+function k5(t){
+  const s=S[I('g5')];
+  let h=fondo(t,L)+logo(t)+X(t,s[0]-.05,360,150,'#fff','ES SÚPER SIMPLE');
+  h+=paso(t,s[1],620,'1','PRECIO CLARO','EN TUS REDES')+paso(t,s[2],880,'2','GOOGLE MAPS','CON TU DIRECCIÓN')+paso(t,s[4],1140,'3','TU PÁGINA WEB','CON WHATSAPP DIRECTO');
+  return h+REX(t,'explica',820,1830+(1-sp(t,s[0]-.1,.7))*600,.72);
+}
+// --- 6 · CTA
+function k6(t){
+  const s=S[I('g6')],pul=1+.04*Math.sin(t*9);
+  let h=fondo(t,WAG)+logo(t)+X(t,s[0],330,96,'#fff','¿QUIERES QUE TE ENCUENTRE')+X(t,s[0]+.4,450,96,L,'EL PRÓXIMO AÑO?');
+  h+=X(t,s[1]-.05,660,170,'#fff','ESCRÍBEME “WEB”');
+  h+=pop(t,s[1]+.4,540,800,g(`scale(${pul})`,R(-430,-80,860,160,80,WAG)+cen(0,22,56,'#fff','WhatsApp +56 9 3561 3004','I').replace('font-family:I"','font-family:I;font-weight:800"')));
+  h+=seguir(t,s[2]+.2,1000)+sube(t,s[3],T(84,1180,52,'#fff','COMPÁRTELO CON ESE AMIGO','A')+T(84,1250,52,L,'QUE LO NECESITA','A'));
+  return h+REX(t,'llamame',820,1820+(1-sp(t,s[0]-.1,.7))*600,.62);
+}
+// --- 7 · CIERRE con la voz real: «Y por favor… deja de cagarla»
+const cierre2=(t,a,b)=>{const u=pr(t,b+1.0,.55),z=u*u,gol=t>b+.45&&t<b+.75?1+.08*Math.sin(pr(t,b+.45,.3)*Math.PI):1;return R(0,0,1080,1920,0,'#0d0d0c')+`<circle cx="540" cy="1230" r="${640+Math.sin(t*5)*20}" fill="${P}" opacity=".3"/><circle cx="540" cy="1230" r="440" fill="${P}" opacity=".4"/>`+nieve(t,30,.4)+Un(t,a-.1,330,72,'#fff','Y POR FAVOR,')+X(t,b-.05,560,230,L,'DEJA DE')+g(`translate(${540-540*gol} ${700-700*gol}) scale(${gol})`,X(t,b+.4,800,260,P,'CAGARLA.'))+sube(t,b+.6,T(84,892,40,'#fff','USUREX · Escríbeme WEB al +56 9 3561 3004','I','font-weight="800"'))+REX(t,'llamame',560,1600+(1-sp(t,a-.15,.6))*900,1.02)
+ +(u>0&&u<1?g(`translate(${300+z*260} ${1380-Math.sin(u*Math.PI)*260+z*500}) rotate(${u*620}) scale(${.5+z*5})`,R(-120,-20,200,40,6,'#ffb020')+R(-150,-20,34,40,8,'#ff8fcb')+`<path d="M80 -20 L130 0 L80 20z" fill="#f3d3a6"/><path d="M114 -7 L130 0 L114 7z" fill="${K}"/>`):'')};
+correr([0,vv('g2')-.12,vv('g3')-.12,vv('g4')-.12,vv('g5')-.12,vv('g6')-.12,vv('ci')-.25,FIN],
+  [k1,k2,k3,k4,k5,k6,t=>cierre2(t,ss('ci',0),ss('ci',1))],[P,ROJO,'#4285f4','#1b2410',WAG,'#0d0d0c','#0d0d0c']);
+</script>
