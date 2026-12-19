@@ -1,5 +1,6 @@
 """Mezcla del video 24-dic «El Viejito Pascuero siguió de largo»: voz de REX (diablo) + efectos con cola de sala. Uso: v24_sonido.py salida.wav"""
 import numpy as np,sys,json,re,soundfile as sf,subprocess
+from nivel_voz import nivel as nivel_ok
 from scipy.signal import butter,sosfilt,fftconvolve
 js=open('v24_datos.js').read()
 V=json.loads(re.search(r'const V=(.*?),S=',js).group(1));S=json.loads(re.search(r',S=(.*?),EN=',js).group(1))
@@ -13,7 +14,7 @@ def put(B,t,x,g=1,pan=0):
     B[i:i+n,0]+=x[:n]*g*np.sqrt((1-pan)/2)*1.414;B[i:i+n,1]+=x[:n]*g*np.sqrt((1+pan)/2)*1.414
 def nivel(f,lufs=-15):
     subprocess.run(['ffmpeg','-y','-loglevel','error','-i',f,'-af',f'loudnorm=I={lufs}:TP=-2:LRA=7','-ar','48000','-ac','1','/tmp/_v.wav'],check=True);return sf.read('/tmp/_v.wav')[0]
-for a,b,q,k in V:put(voz,a,nivel(f'voz/v24_{k}.wav'))
+for a,b,q,k in V:put(voz,a,nivel_ok(f'voz/v24_{k}.wav',-14+{'ci':2.8}.get(k,0)))
 I={x[3]:i for i,x in enumerate(V)};s=lambda k,j=0:S[I[k]][j];v=lambda k:V[I[k]][0]
 def golpe(d=.9):t=T(d);return sala(np.sin(2*np.pi*(48*t+3*(1-np.exp(-t*20))))*np.exp(-t*7)*np.minimum(1,t/.003)+fil(r.normal(size=len(t)),2000,8000)*np.exp(-t*40)*.25,.35)
 def barrido(d=.55,a=400,b=5000):
