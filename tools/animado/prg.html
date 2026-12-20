@@ -1,0 +1,55 @@
+<meta charset=utf-8><style>
+@font-face{font-family:A;src:url(../afv/fonts/anton-latin-400-normal.woff2)}@font-face{font-family:U;src:url(../afv/fonts/unbounded-latin-800-normal.woff2)}
+@font-face{font-family:I;font-weight:600;src:url(../afv/fonts/inter-tight-latin-600-normal.woff2)}@font-face{font-family:I;font-weight:800;src:url(../afv/fonts/inter-tight-latin-800-normal.woff2)}
+*{margin:0}body{width:1080px;height:1920px;overflow:hidden}svg{display:block}text{font-family:U;font-weight:800}</style>
+<div style="position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;opacity:0"><img src=rex/explica_fondo.png><img src=rex/explica_mandibula.png><img src=rex/explica_superior.png><img src=rex/llamame_fondo.png><img src=rex/llamame_mandibula.png><img src=rex/llamame_superior.png></div>
+<svg id=s width=1080 height=1920 viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<svg width="0" height="0" style="position:absolute"><defs><filter id="luz"><feGaussianBlur stdDeviation="18"/></filter><radialGradient id="cielo" cx=".7" cy=".2" r="1"><stop offset="0" stop-color="#2a1d4a"/><stop offset=".55" stop-color="#120d24"/><stop offset="1" stop-color="#07060f"/></radialGradient></defs></svg>
+<script src=prg_datos.js></script>
+<script src=lib.js></script>
+<script>
+// ===== CORTO «MARKETING BIZARRO» · El inventor del tarro de Pringles (REX, ~15 s) =====
+// Dato verificado: en 2008, a pedido suyo, parte de las cenizas de Fredric Baur se enterraron en un tarro de Pringles (Time, NPR, CBS). Tarro genérico, sin logo.
+const I=k=>V.findIndex(x=>x[3]==k),vv=k=>V[I(k)][0],ff=k=>V[I(k)][1],ss=(k,j=0)=>S[I(k)][j],FIN=ff('ci')+.8,WAG='#1fbf63',ROJO='#ff2d55';
+const fondo=(t,c=P)=>R(0,0,1080,1920,0,'#0d0d0c')+`<circle cx="${540+Math.sin(t*.8)*40}" cy="1350" r="${620+Math.sin(t*2)*14}" fill="${c}" opacity=".26"/><circle cx="540" cy="1350" r="430" fill="${c}" opacity=".32"/>`
+  +[...Array(14)].map((_,i)=>`<circle cx="${(i*331)%1080}" cy="${(i*197+t*40*(1+i%3))%1920}" r="${3+i%3*2}" fill="${[L,'#fff',P][i%3]}" opacity=".3"/>`).join('');
+const logo=t=>{mc.font='800 46px U';const w=mc.measureText('USU').width;return T(84,205,46,'#fff','USU')+T(84+w,205,46,L,'REX')};
+const sacude=(t,a,d=.35,m=10)=>t>a&&t<a+d?Math.sin((t-a)*70)*m*(1-(t-a)/d):0;
+const nieve=(t,n=60,o=.8)=>[...Array(n)].map((_,i)=>{const x=(i*173+Math.sin(t*.9+i)*30)%1080,y=(i*311+t*(70+i%5*25))%1980-40;return `<circle cx="${x}" cy="${y}" r="${2+i%4*1.6}" fill="#fff" opacity="${o*(.35+.15*(i%4))}"/>`}).join('');
+const cel=(x,y,k,id,inner,rot=0)=>g(`translate(${x} ${y}) rotate(${rot} 300 625) scale(${k})`,`<rect x="-22" y="-22" width="644" height="1294" rx="92" fill="#000" opacity=".35" transform="translate(18 26)"/><rect x="-22" y="-22" width="644" height="1294" rx="92" fill="#1b1a1f"/><rect x="-10" y="-10" width="620" height="1270" rx="82" fill="#33303a"/><clipPath id="${id}"><rect width="600" height="1250" rx="72"/></clipPath><g clip-path="url(#${id})">${inner}</g><rect x="232" y="20" width="136" height="36" rx="18" fill="#000"/>`);
+function sello(t,a,x,y,rot,tx,s=70){const k=pr(t,a,.28);if(k<=0)return'';mc.font=`${s}px A`;const w=mc.measureText(tx).width+70;
+  return g(`translate(${x} ${y}) rotate(${rot}) scale(${1.6-.6*out(k)})`,R(-w/2,-s*.83,w,s*1.66,20,'#ffffff','opacity=".94"')+R(-w/2,-s*.83,w,s*1.66,20,'none',`stroke="${ROJO}" stroke-width="11"`)+cen(0,s*.37,s,ROJO,tx,'A'),Math.min(1,k*2.5));}
+const leyenda=(t,a,y,tx,col,s=78)=>{mc.font=`${s}px A`;const w=mc.measureText(tx).width;return sube(t,a,R(50,y,w+68,s*1.5,s*.75,'#0d0d0c','opacity=".9"')+T(84,y+s*1.15,s,col,tx,'A'))};
+
+
+// tarro genérico de papas (sin marca)
+const tarro=(x,y,k,r=0)=>g(`translate(${x} ${y}) rotate(${r}) scale(${k})`,`<ellipse cx="0" cy="330" rx="150" ry="26" fill="#000" opacity=".35"/>`+R(-120,-300,240,620,30,'#c8102e')+R(-120,-300,60,620,30,'#ffffff','opacity=".12"')+R(-120,-120,240,170,0,'#f6f2ea')+cen(0,-20,64,'#c8102e','PAPAS','A')+cen(0,30,30,K,'APILADAS','I')+`<ellipse cx="0" cy="-300" rx="120" ry="24" fill="#e8e3da"/><ellipse cx="0" cy="-300" rx="100" ry="16" fill="#c9c2b6"/>`);
+const lapida=(x,y,k)=>g(`translate(${x} ${y}) scale(${k})`,`<path d="M-200 300 V-120 a200 200 0 0 1 400 0 V300z" fill="#4a4652"/><path d="M-200 300 V-120 a200 200 0 0 1 400 0 V300z" fill="none" stroke="#6c6876" stroke-width="10"/>`+cen(0,-90,70,'#cfc9d6','R.I.P.','A')+cen(0,0,40,'#cfc9d6','FREDRIC BAUR','A')+cen(0,60,40,'#cfc9d6','1918 – 2008','A')+cen(0,140,26,'#a9a3b2','Inventor del tarro','I'));
+const noche=t=>R(0,0,1080,1920,0,'url(#cielo)')+est(t)+`<circle cx="880" cy="1000" r="95" fill="#f6f2ea" opacity=".9"/>`+R(0,1450,1080,470,0,'#1a1726')+`<ellipse cx="540" cy="1460" rx="620" ry="60" fill="#262233"/>`;
+function k1(t){
+  const s=S[I('g1')];
+  let h=noche(t)+lapida(340,1250,.95)+g(`translate(0 ${(1-sp(t,s[2]-.1,.7))*700})`,tarro(760,1260,.66,8));
+  h+=logo(t)+chip(t,0,'MARKETING BIZARRO 🦖',P,'#fff').replace('y="150"','y="250"').replace(/y="195"/,'y="295"');
+  h+=X(t,s[0],460,110,'#fff','AL INVENTOR DEL TARRO')+X(t,s[1],580,110,'#fff','DE PRINGLES…')+g(`translate(${sacude(t,s[2]+.2,.35,14)} 0)`,X(t,s[2],770,170,L,'LO ENTERRARON')+X(t,s[2]+.25,975,190,L,'EN UNO.'));
+  return h+REX(t,'explica',150,1880,.42,-6);
+}
+function k2(t){
+  const s=S[I('g2')];
+  let h=noche(t)+lapida(340,1180,1.05)+tarro(760,1180,.72,8)+`<circle cx="760" cy="1180" r="${260+20*Math.sin(t*4)}" fill="${L}" opacity=".08"/>`;
+  h+=logo(t)+X(t,s[0],380,130,'#fff','PARTE DE SUS CENIZAS,')+X(t,s[1],520,130,L,'DENTRO DEL TARRO.');
+  if(t>s[2]-.1)h+=sube(t,s[2]-.1,R(50,610,980,150,30,P)+T(84,715,70,'#fff','ASÍ DE ORGULLOSO ESTABA','A'));
+  h+=sello(t,s[0]+.9,800,860,8,'REAL · 2008',70,);
+  return h+REX(t,'explica',150,1880,.42,-6);
+}
+function k3(t){
+  const s=S[I('g3')];
+  let h=fondo(t,P)+logo(t)+X(t,s[0]-.05,520,150,'#fff','SÍGUEME PA’ MÁS')+X(t,s[0]+.4,690,170,L,'DATOS RAROS');
+  h+=seguir(t,s[0]+.8,880);
+  return h+REX(t,'llamame',560,1700+(1-sp(t,s[0]-.2,.6))*600,.9);
+}
+// --- 7 · CIERRE con la voz real: «Y por favor… deja de cagarla»
+const cierre2=(t,a,b)=>{const u=pr(t,b+1.0,.55),z=u*u,gol=t>b+.45&&t<b+.75?1+.08*Math.sin(pr(t,b+.45,.3)*Math.PI):1;return R(0,0,1080,1920,0,'#0d0d0c')+`<circle cx="540" cy="1230" r="${640+Math.sin(t*5)*20}" fill="${P}" opacity=".3"/><circle cx="540" cy="1230" r="440" fill="${P}" opacity=".4"/>`+nieve(t,30,.4)+Un(t,a-.1,330,72,'#fff','Y POR FAVOR,')+X(t,b-.05,560,230,L,'DEJA DE')+g(`translate(${540-540*gol} ${700-700*gol}) scale(${gol})`,X(t,b+.4,800,260,P,'CAGARLA.'))+sube(t,b+.6,T(84,892,40,'#fff','USUREX · Escríbeme REX al +56 9 3561 3004','I','font-weight="800"'))+REX(t,'llamame',560,1600+(1-sp(t,a-.15,.6))*900,1.02)
+ +(u>0&&u<1?g(`translate(${300+z*260} ${1380-Math.sin(u*Math.PI)*260+z*500}) rotate(${u*620}) scale(${.5+z*5})`,R(-120,-20,200,40,6,'#ffb020')+R(-150,-20,34,40,8,'#ff8fcb')+`<path d="M80 -20 L130 0 L80 20z" fill="#f3d3a6"/><path d="M114 -7 L130 0 L114 7z" fill="${K}"/>`):'')};
+correr([0,vv('g2')-.12,vv('g3')-.12,vv('ci')-.25,FIN],
+  [k1,k2,k3,t=>cierre2(t,ss('ci',0),ss('ci',1))],['#120d24',P,'#0d0d0c','#0d0d0c']);
+</script>
