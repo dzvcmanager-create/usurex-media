@@ -1,0 +1,107 @@
+<meta charset=utf-8><style>
+@font-face{font-family:A;src:url(../afv/fonts/anton-latin-400-normal.woff2)}@font-face{font-family:U;src:url(../afv/fonts/unbounded-latin-800-normal.woff2)}
+@font-face{font-family:I;font-weight:600;src:url(../afv/fonts/inter-tight-latin-600-normal.woff2)}@font-face{font-family:I;font-weight:800;src:url(../afv/fonts/inter-tight-latin-800-normal.woff2)}
+*{margin:0}body{width:1080px;height:1920px;overflow:hidden}svg{display:block}text{font-family:U;font-weight:800}</style>
+<div style="position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;opacity:0"><img src=billy/duo_rex.png><img src=billy/base.png><img src=billy/a.png><img src=billy/e.png><img src=billy/o.png><img src=billy/blink.png><img src=rex/explica_fondo.png><img src=rex/explica_mandibula.png><img src=rex/explica_superior.png><img src=rex/llamame_fondo.png><img src=rex/llamame_mandibula.png><img src=rex/llamame_superior.png></div>
+<svg width="0" height="0" style="position:absolute"><defs><radialGradient id="cielo" cx=".7" cy=".2" r="1"><stop offset="0" stop-color="#2a1d4a"/><stop offset=".55" stop-color="#120d24"/><stop offset="1" stop-color="#07060f"/></radialGradient></defs></svg>
+<svg width="0" height="0" style="position:absolute"><defs><filter id="gris"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope=".8"/><feFuncG type="linear" slope=".75"/><feFuncB type="linear" slope=".6"/></feComponentTransfer></filter></defs></svg>
+<svg id=s width=1080 height=1920 viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src=trailer_datos.js></script>
+<script src=lib.js></script>
+<script>
+// ===== TRÁILER · «Billy & REX» presentación en formato tráiler de película (~42 s) =====
+// Video para fijar arriba del perfil. REX dice garabatos suaves en la voz; en pantalla van suavizados.
+const I=k=>V.findIndex(x=>x[3]==k),vv=k=>V[I(k)][0],ff=k=>V[I(k)][1],ss=(k,j=0)=>S[I(k)][j],FIN=ff('g12')+.8,WAG='#1fbf63',ROJO='#ff2d55';
+const en=(E,t)=>{for(const [a,e] of E){const i=(t-a)*30;if(i>=0&&i<e.length-1){const n=i|0;return e[n]+(e[n+1]-e[n])*(i-n)}}return 0};
+const bocaB=t=>en(EB,t),bocaE=t=>{const e=en(EM,t);return e>.12?.25+.75*e:0};
+function billy(t,x,y,k,mira=0){
+  const e=bocaB(t),pz=[1.4,5.2,9.6,13.9,18.4,22.7,27.1,31.3,36.2,41.5,46.8].some(p=>t>p&&t<p+.13);
+  const img=pz&&e<.15?'blink':e<.15?'base':e<.45?'o':(Math.floor(t*7)%2?'a':'e');
+  return g(`translate(${x} ${y+Math.sin(t*2.2)*5-e*6}) rotate(${Math.sin(t*1.7)*1.2+e*1.6+mira*4} 500 900) scale(${k})`,`<image href="billy/${img}.png" width="1000" height="1000"/>`);
+}
+const BOT=k=>1920-1000*k+60;
+const EMP=GEN[1];   // la emprendedora: pelo lacio, polerón naranjo
+const fondo=(t,c=P)=>R(0,0,1080,1920,0,'#0d0d0c')+`<circle cx="${540+Math.sin(t*.8)*40}" cy="1350" r="${620+Math.sin(t*2)*14}" fill="${c}" opacity=".26"/><circle cx="540" cy="1350" r="430" fill="${c}" opacity=".32"/>`
+  +[...Array(14)].map((_,i)=>`<circle cx="${(i*331)%1080}" cy="${(i*197+t*40*(1+i%3))%1920}" r="${3+i%3*2}" fill="${[L,'#fff',P][i%3]}" opacity=".3"/>`).join('');
+const logo=t=>{mc.font='800 46px U';const w=mc.measureText('USU').width;return T(84,205,46,'#fff','USU')+T(84+w,205,46,L,'REX')};
+const sacude=(t,a,d=.35,m=10)=>t>a&&t<a+d?Math.sin((t-a)*70)*m*(1-(t-a)/d):0;
+function sello(t,a,x,y,rot,tx,s=70,col=ROJO){const k=pr(t,a,.28);if(k<=0)return'';mc.font=`${s}px A`;const w=mc.measureText(tx).width+70;
+  return g(`translate(${x} ${y}) rotate(${rot}) scale(${1.6-.6*out(k)})`,R(-w/2,-s*.83,w,s*1.66,20,'#ffffff','opacity=".94"')+R(-w/2,-s*.83,w,s*1.66,20,'none',`stroke="${col}" stroke-width="11"`)+cen(0,s*.37,s,col,tx,'A'),Math.min(1,k*2.5));}
+// puesto de feria: todos iguales (gris) salvo el de ella cuando se diferencia
+function puesto(x,y,k,lit=0,t=0,tx='VENDO TORTAS'){
+  const c1=lit?P:'#4a4652',c2=lit?L:'#6c6876',lt=lit?'#fff':'#8d8997';
+  return g(`translate(${x} ${y}) scale(${k})`,`<path d="M-170 -150 h340 l30 70 h-400z" fill="${c1}"/>`+[0,1,2,3,4].map(i=>`<path d="M${-200+i*80} -80 q40 40 80 0z" fill="${i%2?c2:c1}"/>`).join('')+R(-160,-80,16,280,4,'#2a2730')+R(144,-80,16,280,4,'#2a2730')+R(-190,80,380,140,14,lit?'#3b1230':'#2f2c36')
+    +cen(0,-100,lit?40:44,lit?K:lt,tx,'A',300)+(lit?`<rect x="-190" y="80" width="380" height="140" rx="14" fill="${L}" opacity="${.15+.1*Math.sin(t*6)}"/>`:''));
+}
+function feria(t,lit=-1,lt=0){
+  let h='';const P2=[[180,760,.62],[540,700,.56],[900,760,.62],[120,1060,.72],[960,1060,.72],[360,960,.5],[720,960,.5]];
+  P2.forEach(([x,y,k],i)=>h+=puesto(x,y,k,i==lit?lt:0,t,i==lit&&lt>.5?'TORTAS PARA PERROS':'VENDO TORTAS'));return h;
+}
+const preg=(t,a,x,y)=>[0,1,2].map(i=>{const u=(t*.8+i/3)%1;return T(x+Math.sin(u*6+i*2)*90,y-u*160,70+u*30,[L,P,'#fff'][i],'?','A',`opacity="${Math.sin(u*Math.PI)*.9}"`)}).join('');
+
+// foto real de los dos (REX con el brazo sobre Billy)
+function duo(t,px,zoom,y0=0){const k=1.5*zoom;return `<image href="billy/duo_rex.png" width="${1214*k}" height="${1295*k}" x="${px}" y="${y0}" preserveAspectRatio="none"/>`}
+const sombraTop=`<rect width="1080" height="760" fill="url(#oscTop)"/>`,sombraBot=`<rect y="1250" width="1080" height="670" fill="url(#oscBot)"/>`;
+const defs=`<defs><linearGradient id="oscTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0d0c" stop-opacity=".92"/><stop offset="1" stop-color="#0d0d0c" stop-opacity="0"/></linearGradient><linearGradient id="oscBot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0d0c" stop-opacity="0"/><stop offset="1" stop-color="#0d0d0c" stop-opacity=".95"/></linearGradient></defs>`;
+const brillo=(t,a,x,y)=>t<a||t>a+1.2?'':[0,1,2].map(i=>{const u=pr(t,a+i*.15,.6),s=Math.sin(u*Math.PI)*36;return `<path d="M${x+i*70} ${y-s-i*40} L${x+i*70+s*.25} ${y-i*40} L${x+i*70} ${y+s-i*40} L${x+i*70-s*.25} ${y-i*40}z" fill="#fff"/>`}).join('');
+
+const barras=(t)=>R(0,0,1080,230,0,'#000')+R(0,1690,1080,230,0,'#000');
+const grano=t=>[...Array(40)].map((_,i)=>`<rect x="${(i*263+Math.floor(t*24)*97)%1080}" y="${(i*419+Math.floor(t*24)*53)%1920}" width="3" height="3" fill="#fff" opacity=".12"/>`).join('');
+const sub=(t,a,y,tx,c='#fff',s=64)=>{if(t<a)return'';const w=tx.split(' '),m=Math.ceil(w.length/2),l1=w.slice(0,m).join(' '),l2=w.slice(m).join(' ');return g('',cen(540,y-30,62,c,l1,'A',980)+cen(540,y+45,62,c,l2,'A',980),Math.min(1,(t-a)*4))};
+// 1 · GANCHO: el tatarabuelo de REX
+function k1(t){
+  const a=vv('g0'),b=vv('g0b'),sb=S[I('g0b')];
+  let h=R(0,0,1080,1920,0,'#0b0910')+`<circle cx="${980-t*70}" cy="${560+t*60}" r="40" fill="#ff8a1f"/><path d="M${980-t*70+30} ${560+t*60-30} l260 -260" stroke="#ff8a1f" stroke-width="30" opacity=".35"/>`;
+  h+=g('translate(540 900)',R(-300,-360,600,720,20,'#7a5a1c')+R(-270,-330,540,660,10,'#1a1520')+`<g filter="url(#gris)"><image href="rex/explica_fondo.png" x="-300" y="-330" width="600" height="700"/></g>`+R(-300,-360,600,720,20,'none','stroke="#c9a14a" stroke-width="22"')+R(-160,370,320,70,10,'#000')+cen(0,418,34,'#c9a14a','Q.E.P.D.','A'));
+  for(const x of [200,880])h+=R(x-22,1380,44,180,8,'#f6f2ea')+`<ellipse cx="${x}" cy="${1360+Math.sin(t*20+x)*4}" rx="${14+Math.sin(t*13+x)*3}" ry="30" fill="#ffb020"/><circle cx="${x}" cy="1370" r="80" fill="#ffb020" opacity=".12"/>`;
+  h+=logo(t)+X(t,a,330,96,'#fff','MI TATARABUELO MURIÓ')+X(t,a+1.1,450,96,'#ff8a1f','APLASTADO POR UN METEORITO…');
+  if(t>b){h=R(0,0,1080,1920,0,'#0d0d0c')+g(`translate(${sacude(t,b,.35,16)} 0)`,h.replace(/^/,''),.25);
+    h+=X(t,b,560,100,'#fff','TU NEGOCIO SE VA A MORIR')+X(t,b+.8,690,100,'#fff','POR ALGO MÁS W*ÓN:')+(t>sb[2]?g(`translate(0 ${(1-sp(t,sb[2],.5))*400})`,R(90,800,900,190,95,WAG)+cen(540,925,74,'#fff','NO CONTESTAR EL WHATSAPP','A')):'');
+    h+=REX(t,'explica',540,1880+(1-sp(t,b-.1,.6))*500,.85,0);}
+  return h;
+}
+// 2 · TRÁILER: «En un mundo…»
+function k2(t){
+  const [a1,a2,a3,a4]=['g1','g2','g3','g4'].map(vv);
+  let h=R(0,0,1080,1920,0,'#07060a');
+  if(t<a2){const k=pr(t,a1+1.6,.4);h+=g('translate(0 0)',R(170,650,560,140,40,'#202c33')+T(210,740,60,'#e9edef','¿precio?','I','font-weight="800"')+R(350,860,560,140,40,'#005c4b')+T(390,950,60,'#e9edef','por interno','I','font-weight="800"')+(k>0?`<path d="M300 620 l80 140 l-60 60 l120 140 l-40 90 l140 160" stroke="#fff" stroke-width="8" fill="none" opacity="${k}"/>`:''));}
+  else if(t<a3){h+=R(120,520,840,900,0,'#c0c0c0')+R(120,520,840,60,0,'#000080')+T(140,565,34,'#fff','Mi Empresa - Internet Explorer','I')+cen(540,720,96,'#ff00ff','¡¡BIENVENIDOS!!','U')+cen(540,820,40,'#0000ee','<<< haga click aqui >>>','I')+R(380,900,320,80,0,'#000')+cen(540,958,56,'#00ff00','000123','A')+cen(540,1060,34,K,'Visitas desde 2005','I')+T(120+((t*300)%840),1200,40,'#ff0000','OFERTA!!! OFERTA!!!','U')+cen(540,1330,40,'#555','en construcción 🚧'.replace(' 🚧',''),'I');}
+  else if(t<a4){h+=g(`translate(${-600+pr(t,a3,2.4)*1300} 1100)`,`<path d="M-320 60 h640 l-40 -110 h-160 l-60 -90 h-180 l-80 90 h-80z" fill="#ffd36b"/><circle cx="-200" cy="70" r="60" fill="#111"/><circle cx="200" cy="70" r="60" fill="#111"/>`);
+    h+=[...Array(10)].map((_,i)=>{const u=((t-a3)*.7+i/10)%1;return g(`translate(${100+i*90} ${300+u*1300}) rotate(${u*500})`,R(-60,-30,120,60,6,'#3fa35b')+cen(0,14,30,'#d9f2c7','$','A'))}).join('')+R(240,600,600,140,20,'#000','opacity=".7"')+cen(540,700,80,'#ffd36b','CURSO $500.000','A');}
+  else{const k=pr(t,a4+1.6,.5);h+=`<circle cx="540" cy="960" r="${k*1400}" fill="#ff8a1f" opacity="${1-k*.6}"/>`+REX(t,'explica',540,1900+(1-sp(t,a4+1.5,1.2))*400,1.15+pr(t,a4+1.5,3)*.1,0);}
+  h+=barras(t)+grano(t);
+  h+=sub(t,a1,1620,'EN UN MUNDO… DONDE LOS EMPRENDEDORES RESPONDEN','#fff',44)+(t>a2?R(0,1480,1080,210,0,'#07060a')+sub(t,a2,1620,'…DONDE LAS PÁGINAS WEB PARECEN DEL 2005…','#fff',48):'')+(t>a3?R(0,1480,1080,210,0,'#07060a')+sub(t,a3,1620,'…Y LOS FALSOS EXPERTOS COBRAN 500 LUCAS…','#fff',48):'')+(t>a4?R(0,1480,1080,210,0,'#07060a')+sub(t,a4,1620,'…SOLO UN DINOSAURIO SE ATREVIÓ A DECIR LA VERDAD.',L,46):'');
+  return h;
+}
+// 3 · REX explota
+function k3(t){const s=S[I('g5')];
+  let h=fondo(t,P)+X(t,s[0],420,130,'#fff','¿PRECIO POR INTERNO?')+g(`translate(${sacude(t,s[1]+.1,.4,18)} 0)`,X(t,s[1],620,170,L,'¡POR LA CH*CHA!'));
+  return h+barras(t)+REX(t,'explica',540,1690,1.0,0);}
+// 4 · el galán
+function k4(t){const a=vv('g6'),b=vv('g7');
+  let h=R(0,0,1080,1920,0,'#1b0f2e')+[...Array(12)].map((_,i)=>`<path d="M${-200+((t*900+i*190)%1500)} ${400+i*110} h260" stroke="#fff" stroke-width="4" opacity=".25"/>`).join('');
+  h+=billy(t,40,BOT(1.0)-40,1.0,-1)+brillo(t,a+1.0,560,700)+X(t,a+1.0,1180,130,'#fff','EL GALÁN');
+  if(t>b)h+=globo(t,b,ff('g7')+.5,600,1380,'¿Galán? Ya, claro…',K,'#fff',50,64)+REX(t,'llamame',900,1690,.5,8);
+  return h+barras(t)+grano(t);}
+// 5 · misión + título de película
+function k5(t){const a=vv('g8'),d=ff('g8')-a;
+  const cards=['EL VIEJITO PASCUERO SIGUIÓ DE LARGO','TORTAS PARA PERROS','TÚ CARRETEANDO','SE EXTINGUE'];
+  let h=R(0,0,1080,1920,0,'#07060a');
+  const u=(t-a)/d;
+  if(u<.7){const i=Math.floor(u/.7*cards.length);h+=R(80,640,920,640,24,[P,L,WAG,'#ff8a1f'][i%4],'opacity=".85"')+cen(540,1000,70,K,cards[i],'A',820);}
+  else{const k=pr(t,a+d*.7,.8);h+=g('',cen(540,860,190,'#fff','BILLY & REX','A')+cen(540,980,64,L,'MARKETING PARA NO CAGARLA','A')+cen(540,1080,40,'#8d8997','AHORA EN TU FEED','I'),k);}
+  h+=barras(t)+grano(t)+sub(t,a,1620,'JUNTOS… ENSEÑARÁN MARKETING GRATIS, REAL Y SIN HUMO',L,42);
+  return h;}
+function k6(t){const a=vv('g9');let h=fondo(t,P)+logo(t)+X(t,a,420,150,'#fff','SÍGUEME…')+X(t,a+.8,600,120,L,'O TE EXTINGUES')+X(t,a+1.6,740,90,'#ff8a1f','COMO MI ABUELO');
+  return h+seguir(t,a+.4,820)+REX(t,'llamame',560,1800,.95);}
+// 8 · escena post-créditos
+function k8(t){const a=vv('g10'),b=vv('g11'),c=vv('g12');
+  let h=R(0,0,1080,1920,0,'#000')+cen(540,300,34,'#8d8997','ESCENA POST-CRÉDITOS','I');
+  h+=billy(t,-230,BOT(.75),.75)+REX(t,'explica',800,1800,.75,-3);
+  h+=globo(t,a,ff('g10')+3,180,700,'Oye… ¿y a mí me pagan por esto?',K,'#fff',46,58)+(t>b?globo(t,b,ff('g11')+2,200,980,'No.',K,L,90,40):'')+(t>c?X(t,c,520,140,'#ff8a1f','AH, LA CRESTA.'):'');
+  return h;}
+const cierre2=(t,a,b)=>{const u=pr(t,b+1.0,.55),z=u*u,gol=t>b+.45&&t<b+.75?1+.08*Math.sin(pr(t,b+.45,.3)*Math.PI):1;return R(0,0,1080,1920,0,'#0d0d0c')+`<circle cx="540" cy="1230" r="${640+Math.sin(t*5)*20}" fill="${P}" opacity=".3"/><circle cx="540" cy="1230" r="440" fill="${P}" opacity=".4"/>`+Un(t,a-.1,330,72,'#fff','Y POR FAVOR,')+X(t,b-.05,560,230,L,'DEJA DE')+g(`translate(${540-540*gol} ${700-700*gol}) scale(${gol})`,X(t,b+.4,800,260,P,'CAGARLA.'))+sube(t,b+.6,T(84,892,40,'#fff','USUREX · Escríbeme REX al +56 9 3561 3004','I','font-weight="800"'))+REX(t,'llamame',560,1600+(1-sp(t,a-.15,.6))*900,1.02)
+ +(u>0&&u<1?g(`translate(${300+z*260} ${1380-Math.sin(u*Math.PI)*260+z*500}) rotate(${u*620}) scale(${.5+z*5})`,R(-120,-20,200,40,6,'#ffb020')+R(-150,-20,34,40,8,'#ff8fcb')+`<path d="M80 -20 L130 0 L80 20z" fill="#f3d3a6"/><path d="M114 -7 L130 0 L114 7z" fill="${K}"/>`):'')};
+correr([0,vv('g1')-.12,vv('g5')-.12,vv('g6')-.12,vv('g8')-.12,vv('g9')-.12,vv('ci')-.25,vv('g10')-.2,FIN],
+  [k1,k2,k3,k4,k5,k6,t=>cierre2(t,ss('ci',0),ss('ci',1)),k8],['#07060a',P,'#1b0f2e','#07060a',P,'#0d0d0c','#000','#000']);
+</script>

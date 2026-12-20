@@ -1,7 +1,8 @@
 """Nivel de voz parejo: mide la sonoridad integrada (EBU R128) de cada archivo, le aplica una ganancia fija hasta el objetivo y un limitador de picos (así una voz con picos altos, como el cierre real, no queda más baja)."""
 import subprocess,re,soundfile as sf
 def lufs(f):
-    o=subprocess.run(['ffmpeg','-hide_banner','-i',f,'-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr
+    # apad: R128 necesita bloques de 400 ms; sin relleno, una palabra corta («No.») mide -70 y queda muda
+    o=subprocess.run(['ffmpeg','-hide_banner','-i',f,'-af','apad=pad_dur=1,ebur128','-f','null','-'],capture_output=True,text=True).stderr
     return float(re.findall(r'I:\s+(-?[\d.]+) LUFS',o)[-1])
 def nivel(f,obj=-14):
     subprocess.run(['ffmpeg','-y','-loglevel','error','-i',f,'-ar','48000','-ac','1','/tmp/_n.wav'],check=True)
