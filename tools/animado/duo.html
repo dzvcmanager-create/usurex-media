@@ -73,18 +73,18 @@ function k3(t){
 }
 // 4 · qué es esto + gurú de humo
 function k4(t){
-  const b=vv('g7'),s=S[I('g8')];
+  const b=vv('g7'),s=S[I('g8')],FF8=V[I('g8')][1];
   let h=fondo(t,WAG)+logo(t);
   if(t<s[0]-.2){h+=X(t,b,360,120,'#fff','CONTENIDO GRATIS')+X(t,b+.5,500,120,L,'Y REAL')+sube(t,b+1.4,R(50,600,980,150,30,'#fff')+T(84,700,64,K,'PARA QUE TU NEGOCIO VENDA','A'));return h+billy(t,-160,BOT(.9),.9);}
-  const inf=1+pr(t,s[0],1.6)*.5,pop=t>s[1]+.75;
+  const inf=1+pr(t,s[0],1.6)*.5,pop=t>FF8+.05;
   h+=X(t,s[0],360,110,'#fff','NADA DE CURSOS')+X(t,s[0]+.3,480,110,'#fff','DE 500 LUCAS')+X(t,s[0]+1.4,610,110,'#ffb020','VENDIENDO HUMO');
   if(!pop)h+=g(`translate(540 1000) scale(${inf})`,`<ellipse cx="0" cy="0" rx="230" ry="260" fill="#ffd36b"/><rect x="-120" y="-70" width="240" height="60" rx="20" fill="${K}"/>`+cen(0,120,56,K,'CURSO $500.000','A')+`<path d="M-20 260 l20 40 l20 -40z" fill="#ffd36b"/>`);
-  else{const u=pr(t,s[1]+.75,.5);h+=[...Array(14)].map((_,i)=>{const a=i/14*6.28;return `<circle cx="${540+Math.cos(a)*u*420}" cy="${1000+Math.sin(a)*u*420}" r="${30-u*20}" fill="#cfc9d6" opacity="${1-u}"/>`}).join('')+sello(t,s[1]+.8,540,1000,-8,'HUMO',150);}
+  else{const u=pr(t,FF8+.05,.5);h+=[...Array(14)].map((_,i)=>{const a=i/14*6.28;return `<circle cx="${540+Math.cos(a)*u*420}" cy="${1000+Math.sin(a)*u*420}" r="${30-u*20}" fill="#cfc9d6" opacity="${1-u}"/>`}).join('')+sello(t,FF8+.1,540,1000,-8,'HUMO',150);}
   return h+REX(t,'explica',860,1820,.6,-3);
 }
 // 5 · ¿por qué un dinosaurio? meteorito sobre el local que no se adapta
 function k5(t){
-  const b=vv('g9'),s=S[I('g10')],c=s[1]+.45;
+  const b=vv('g9'),s=S[I('g10')],c=V[I('g10')][1]+.1;
   let h=R(0,0,1080,1920,0,'url(#cielo)')+est(t)+logo(t)+X(t,b,360,110,'#fff','¿Y POR QUÉ UN DINOSAURIO?');
   h+=g('translate(540 1300)',R(-260,-200,520,400,16,'#3a3642')+R(-280,-230,560,60,10,'#4a4652')+cen(0,-188,40,'#8d8997','CERRADO','A')+R(-200,-120,180,200,10,'#24212b')+R(40,-120,160,320,10,'#24212b'))+R(0,1500,1080,420,0,'#1a1726');
   if(t>s[0]){const u=pr(t,s[0],c-s[0]+.15);h+=g(`translate(${980-u*440} ${-100+u*1300})`,`<circle r="70" fill="#ff8a1f"/><circle r="44" fill="#ffd36b"/><path d="M50 -50 L320 -320 L-50 50z" fill="#ff8a1f" opacity=".5"/>`,u<1?1:0);}

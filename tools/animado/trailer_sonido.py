@@ -4,7 +4,7 @@ from nivel_voz import nivel as nivel_ok
 from scipy.signal import butter,sosfilt,fftconvolve
 js=open('trailer_datos.js').read()
 V=json.loads(re.search(r'const V=(.*?),S=',js).group(1));S=json.loads(re.search(r',S=(.*?),EN=',js).group(1))
-sr=48000;D=V[-1][1]+.8;N=int(sr*D);r=np.random.default_rng(31);T=lambda d:np.arange(int(sr*d))/sr
+sr=48000;D=V[-1][1]+2.2;N=int(sr*D);r=np.random.default_rng(31);T=lambda d:np.arange(int(sr*d))/sr
 voz=np.zeros((N,2));fx=np.zeros((N,2))
 def fil(x,lo,hi=None,o=2):return sosfilt(butter(o,[lo,hi] if hi else lo,'band' if hi else 'low',fs=sr,output='sos'),x)
 ir=r.normal(size=int(sr*1.1))*np.exp(-np.arange(int(sr*1.1))/sr*5.5);ir=fil(ir,300,7000);ir/=np.abs(ir).sum()**.5*8
@@ -38,13 +38,13 @@ def braam(d=1.6):tt=np.arange(int(sr*d))/sr;x=sum(np.sign(np.sin(2*np.pi*f*tt))*
 put(fx,v('g0')+.1,golpe(1.0),.25);put(fx,v('g0b'),golpe(.8),.35)
 for k in ('g1','g2','g3','g4'):put(fx,v(k)-.15,braam(),.18)
 g4=S[I['g4']];put(fx,v('g4')+1.6,golpe(1.4),.5);put(fx,v('g4')+1.6,fil(r.normal(size=int(sr*1.4)),60,3000)*np.exp(-np.arange(int(sr*1.4))/sr*3),.45)
-g5=S[I['g5']];put(fx,g5[1]+.1,golpe(.6),.2)
+put(fx,v('g5')+.9,golpe(.6),.2)
 put(fx,v('g6')+1.0,brillo(.6),.12);put(fx,v('g7'),toque(523,.2),.08)
 for j in range(4):put(fx,v('g8')+j*(ff8:=V[I['g8']][1]-V[I['g8']][0])*.7/4,golpe(.4),.22)
 put(fx,v('g8')+(V[I['g8']][1]-V[I['g8']][0])*.7,braam(2.2),.25)
 put(fx,v('g9')+.45,clic(),.3);put(fx,v('g9')+.5,toque(1175,.2),.1)
 for k in ('g1','g5','g6','g8','g9','ci','g10'):put(fx,v(k)-.38,barrido(),.1)
 put(fx,s('ci',1)+.45,golpe(.7),.35);put(fx,s('ci',1)+1.5,golpe(.5),.3)
-put(fx,v('g12')+.1,golpe(.5),.18)
+put(fx,V[I['g11']][1]+.45,golpe(.5),.2)
 mix=voz+fx
 sf.write(sys.argv[1],mix/max(1,np.abs(mix).max()/.95),sr,subtype='PCM_16');print('ok',round(D,2))

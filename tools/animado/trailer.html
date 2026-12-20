@@ -11,7 +11,7 @@
 <script>
 // ===== TRÁILER · «Billy & REX» presentación en formato tráiler de película (~42 s) =====
 // Video para fijar arriba del perfil. REX dice garabatos suaves en la voz; en pantalla van suavizados.
-const I=k=>V.findIndex(x=>x[3]==k),vv=k=>V[I(k)][0],ff=k=>V[I(k)][1],ss=(k,j=0)=>S[I(k)][j],FIN=ff('g12')+.8,WAG='#1fbf63',ROJO='#ff2d55';
+const I=k=>V.findIndex(x=>x[3]==k),vv=k=>V[I(k)][0],ff=k=>V[I(k)][1],ss=(k,j=0)=>S[I(k)][j],FIN=ff('g11')+2.2,WAG='#1fbf63',ROJO='#ff2d55';
 const en=(E,t)=>{for(const [a,e] of E){const i=(t-a)*30;if(i>=0&&i<e.length-1){const n=i|0;return e[n]+(e[n+1]-e[n])*(i-n)}}return 0};
 const bocaB=t=>en(EB,t),bocaE=t=>{const e=en(EM,t);return e>.12?.25+.75*e:0};
 function billy(t,x,y,k,mira=0){
@@ -52,11 +52,11 @@ const sub=(t,a,y,tx,c='#fff',s=64)=>{if(t<a)return'';const w=tx.split(' '),m=Mat
 function k1(t){
   const a=vv('g0'),b=vv('g0b'),sb=S[I('g0b')];
   let h=R(0,0,1080,1920,0,'#0b0910')+`<circle cx="${980-t*70}" cy="${560+t*60}" r="40" fill="#ff8a1f"/><path d="M${980-t*70+30} ${560+t*60-30} l260 -260" stroke="#ff8a1f" stroke-width="30" opacity=".35"/>`;
-  h+=g('translate(540 900)',R(-300,-360,600,720,20,'#7a5a1c')+R(-270,-330,540,660,10,'#1a1520')+`<g filter="url(#gris)"><image href="rex/explica_fondo.png" x="-300" y="-330" width="600" height="700"/></g>`+R(-300,-360,600,720,20,'none','stroke="#c9a14a" stroke-width="22"')+R(-160,370,320,70,10,'#000')+cen(0,418,34,'#c9a14a','Q.E.P.D.','A'));
+  h+=g('translate(540 900)',R(-300,-360,600,720,20,'#7a5a1c')+R(-270,-330,540,660,10,'#1a1520')+`<image href="billy/rex_abuelo.jpg" x="-270" y="-325" width="540" height="650" preserveAspectRatio="xMidYMid meet"/>`+R(-300,-360,600,720,20,'none','stroke="#c9a14a" stroke-width="22"')+R(-160,370,320,70,10,'#000')+cen(0,418,34,'#c9a14a','Q.E.P.D.','A'));
   for(const x of [200,880])h+=R(x-22,1380,44,180,8,'#f6f2ea')+`<ellipse cx="${x}" cy="${1360+Math.sin(t*20+x)*4}" rx="${14+Math.sin(t*13+x)*3}" ry="30" fill="#ffb020"/><circle cx="${x}" cy="1370" r="80" fill="#ffb020" opacity=".12"/>`;
   h+=logo(t)+X(t,a,330,96,'#fff','MI TATARABUELO MURIÓ')+X(t,a+1.1,450,96,'#ff8a1f','APLASTADO POR UN METEORITO…');
   if(t>b){h=R(0,0,1080,1920,0,'#0d0d0c')+g(`translate(${sacude(t,b,.35,16)} 0)`,h.replace(/^/,''),.25);
-    h+=X(t,b,560,100,'#fff','TU NEGOCIO SE VA A MORIR')+X(t,b+.8,690,100,'#fff','POR ALGO MÁS W*ÓN:')+(t>sb[2]?g(`translate(0 ${(1-sp(t,sb[2],.5))*400})`,R(90,800,900,190,95,WAG)+cen(540,925,74,'#fff','NO CONTESTAR EL WHATSAPP','A')):'');
+    h+=X(t,b,560,100,'#fff','TU NEGOCIO SE VA A MORIR')+X(t,b+.8,690,100,'#fff','POR ALGO MÁS…')+(t>sb[2]?g(`translate(0 ${(1-sp(t,sb[2],.5))*400})`,R(90,800,900,190,95,WAG)+cen(540,925,74,'#fff','NO CONTESTAR EL WHATSAPP','A')):'');
     h+=REX(t,'explica',540,1880+(1-sp(t,b-.1,.6))*500,.85,0);}
   return h;
 }
@@ -75,7 +75,7 @@ function k2(t){
 }
 // 3 · REX explota
 function k3(t){const s=S[I('g5')];
-  let h=fondo(t,P)+X(t,s[0],420,130,'#fff','¿PRECIO POR INTERNO?')+g(`translate(${sacude(t,s[1]+.1,.4,18)} 0)`,X(t,s[1],620,170,L,'¡POR LA CH*CHA!'));
+  let h=fondo(t,P)+X(t,s[0],420,130,'#fff','¿PRECIO POR INTERNO?')+g(`translate(${sacude(t,s[1]+.1,.4,18)} 0)`,X(t,s[0]+.9,640,120,L,'¿EN SERIO?'));
   return h+barras(t)+REX(t,'explica',540,1690,1.0,0);}
 // 4 · el galán
 function k4(t){const a=vv('g6'),b=vv('g7');
@@ -95,7 +95,7 @@ function k5(t){const a=vv('g8'),d=ff('g8')-a;
 function k6(t){const a=vv('g9');let h=fondo(t,P)+logo(t)+X(t,a,420,150,'#fff','SÍGUEME…')+X(t,a+.8,600,120,L,'O TE EXTINGUES')+X(t,a+1.6,740,90,'#ff8a1f','COMO MI ABUELO');
   return h+seguir(t,a+.4,820)+REX(t,'llamame',560,1800,.95);}
 // 8 · escena post-créditos
-function k8(t){const a=vv('g10'),b=vv('g11'),c=vv('g12');
+function k8(t){const a=vv('g10'),b=vv('g11'),c=ff('g11')+.45;
   let h=R(0,0,1080,1920,0,'#000')+cen(540,300,34,'#8d8997','ESCENA POST-CRÉDITOS','I');
   h+=billy(t,-230,BOT(.75),.75)+REX(t,'explica',800,1800,.75,-3);
   h+=globo(t,a,ff('g10')+3,180,700,'Oye… ¿y a mí me pagan por esto?',K,'#fff',46,58)+(t>b?globo(t,b,ff('g11')+2,200,980,'No.',K,L,90,40):'')+(t>c?X(t,c,520,140,'#ff8a1f','AH, LA CRESTA.'):'');
