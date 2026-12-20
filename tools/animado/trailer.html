@@ -56,7 +56,7 @@ function k1(t){
   for(const x of [200,880])h+=R(x-22,1380,44,180,8,'#f6f2ea')+`<ellipse cx="${x}" cy="${1360+Math.sin(t*20+x)*4}" rx="${14+Math.sin(t*13+x)*3}" ry="30" fill="#ffb020"/><circle cx="${x}" cy="1370" r="80" fill="#ffb020" opacity=".12"/>`;
   h+=logo(t)+X(t,a,330,96,'#fff','MI TATARABUELO MURIÓ')+X(t,a+1.1,450,96,'#ff8a1f','APLASTADO POR UN METEORITO…');
   if(t>b){h=R(0,0,1080,1920,0,'#0d0d0c')+g(`translate(${sacude(t,b,.35,16)} 0)`,h.replace(/^/,''),.25);
-    h+=X(t,b,560,100,'#fff','TU NEGOCIO SE VA A MORIR')+X(t,b+.8,690,100,'#fff','POR ALGO MÁS W*ÓN:')+(t>sb[2]?g(`translate(0 ${(1-sp(t,sb[2],.5))*400})`,R(90,800,900,190,95,WAG)+cen(540,925,74,'#fff','NO CONTESTAR EL WHATSAPP','A')):'');
+    h+=X(t,b,560,100,'#fff','TU NEGOCIO SE VA A MORIR')+X(t,b+.8,690,100,'#fff','POR ALGO MÁS…')+(t>sb[2]?g(`translate(0 ${(1-sp(t,sb[2],.5))*400})`,R(90,800,900,190,95,WAG)+cen(540,925,74,'#fff','NO CONTESTAR EL WHATSAPP','A')):'');
     h+=REX(t,'explica',540,1880+(1-sp(t,b-.1,.6))*500,.85,0);}
   return h;
 }

@@ -11,7 +11,7 @@ def trozo(n,quien):
     subprocess.run(['ffmpeg','-y','-loglevel','error','-i',f,'-af',af,'-ar','48000','-ac','1','/tmp/_t.wav'],check=True)
     y=sf.read('/tmp/_t.wav')[0];return y if y.ndim==1 else y.mean(1)
 G=[('g0','R',[('t1',0)],.15),
-   ('g0b','R',[('t2',0),('G:weon2',.06),('t2b',.22)],.25),
+   ('g0b','R',[('t2',0),('t2b',.3)],.25),
    ('g1','B',[('n1',0)],.45),
    ('g2','B',[('n2',0)],.3),
    ('g3','B',[('n3',0)],.3),
