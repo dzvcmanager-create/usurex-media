@@ -11,19 +11,20 @@ def trozo(n,quien):
     subprocess.run(['ffmpeg','-y','-loglevel','error','-i',f,'-af',af,'-ar','48000','-ac','1','/tmp/_t.wav'],check=True)
     y=sf.read('/tmp/_t.wav')[0];return y if y.ndim==1 else y.mean(1)
 G=[('g0','R',[('t1',0)],.15),
-   ('g0b','R',[('t2',0),('t2b',.3)],.25),
+   ('g0b','R',[('t2',0),('G:weon2',.06),('t2b',.22)],.25),
    ('g1','B',[('n1',0)],.45),
    ('g2','B',[('n2',0)],.3),
    ('g3','B',[('n3',0)],.3),
    ('g4','B',[('n4',0)],.35),
-   ('g5','R',[('t3',0)],.35),
+   ('g5','R',[('t3',0),('G:por_la_chucha2',.12)],.35),
    ('g6','B',[('n5',0)],.35),
    ('g7','R',[('t4',0)],.15),
    ('g8','B',[('n6',0)],.35),
    ('g9','R',[('t5',0)],.35),
    ('ci','R',[('CIERRE',0)],.3),
-   ('g10','R',[('t6',0)],1.0),
-   ('g11','B',[('b7',0)],.3)]
+   ('g10','R',[('G:pagan',0)],1.0),
+   ('g11','B',[('b7',0)],.3),
+   ('g12','R',[('G:reaccion',0)],.3)]
 def env(y):e=np.array([np.sqrt(np.mean(y[k:k+1600]**2)) for k in range(0,len(y),1600)]);return [round(float(z),2) for z in np.clip(e/np.percentile(e,90),0,1)]
 def frases(w,n):
     k=480;db=np.array([20*np.log10(np.sqrt(np.mean(w[i:i+k]**2))+1e-9) for i in range(0,len(w),k)]);on=np.where(db>-40)[0];runs=[];s=None
