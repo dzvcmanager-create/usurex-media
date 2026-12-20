@@ -1,0 +1,112 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:A;src:url(../afv/fonts/anton-latin-400-normal.woff2)}
+@font-face{font-family:U;src:url(../afv/fonts/unbounded-latin-800-normal.woff2)}
+@font-face{font-family:S;font-style:italic;src:url(../afv/fonts/instrument-serif-latin-400-italic.woff2)}
+@font-face{font-family:I;font-weight:600;src:url(../afv/fonts/inter-tight-latin-600-normal.woff2)}
+@font-face{font-family:I;font-weight:800;src:url(../afv/fonts/inter-tight-latin-800-normal.woff2)}
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;background:#000}
+.f{position:absolute;inset:0;overflow:hidden;display:none}
+.abs{position:absolute}
+.grain{position:absolute;inset:0;opacity:.16;mix-blend-mode:overlay;pointer-events:none}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse 75% 60% at 50% 45%,transparent 40%,rgba(0,0,0,.85) 100%)}
+.bars:before,.bars:after{content:"";position:absolute;left:0;right:0;height:210px;background:#000;z-index:20}.bars:before{top:0}.bars:after{bottom:0}
+.leak{position:absolute;border-radius:50%;filter:blur(90px);mix-blend-mode:screen}
+.ant{font-family:A;text-transform:uppercase;line-height:.92;letter-spacing:.5px}
+.ser{font-family:S;font-style:italic}
+.kick{font-family:I;font-weight:800;letter-spacing:10px;text-transform:uppercase;font-size:30px}
+.ca{text-shadow:-3px 0 rgba(255,0,80,.55),3px 0 rgba(0,220,255,.45)}
+/* teléfono */
+.ph{position:absolute;width:520px;height:1060px;border-radius:78px;background:#0b0b0e;border:14px solid #1d1d22;box-shadow:0 0 0 3px #3a3a42,0 60px 140px rgba(0,0,0,.9),0 0 160px rgba(80,200,140,.25)}
+.scr{position:absolute;inset:10px;border-radius:64px;overflow:hidden;background:linear-gradient(#10261d,#0b1712)}
+.top{height:170px;background:#17302a;display:flex;align-items:flex-end;padding:0 34px 26px;gap:18px;font:600 30px I;color:#e9fff4}
+.av{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,#ff8a1f,#ED0A84)}
+.b{position:absolute;max-width:380px;padding:20px 26px 34px;border-radius:30px;font:600 34px/1.2 I;color:#eef}
+.b small{position:absolute;right:20px;bottom:8px;font-size:20px;opacity:.6}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><filter id="gr"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.6 -.3"/></filter>
+<filter id="half"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="discrete" tableValues="0 .2 .55 1"/><feFuncG type="discrete" tableValues="0 .2 .55 1"/><feFuncB type="discrete" tableValues="0 .2 .55 1"/></feComponentTransfer></filter></svg>
+
+<!-- A1 · "En un mundo…" con teléfono real -->
+<div class="f bars" id="f0" style="background:radial-gradient(ellipse at 50% 40%,#0f2a22,#030806 70%)">
+  <div class="leak" style="left:-200px;top:300px;width:700px;height:700px;background:#ff8a1f;opacity:.35"></div>
+  <div class="leak" style="right:-260px;top:900px;width:800px;height:800px;background:#1fbf63;opacity:.28"></div>
+  <div class="ph" style="left:280px;top:330px;transform:rotate(-7deg)"><div class="scr">
+    <div class="top"><div class="av"></div><div>Clienta 🛍️<br><span style="font-size:22px;opacity:.6">en línea</span></div></div>
+    <div class="b" style="left:30px;top:240px;background:#1f2c34">Hola! ¿precio? 😊<small>21:14</small></div>
+    <div class="b" style="right:30px;top:400px;background:#1a6b4e">Por interno 😉<small>21:52 ✓✓</small></div>
+    <div class="b" style="left:30px;top:570px;background:#1f2c34">…ya compré en otro lado<small>21:53</small></div>
+  </div></div>
+  <div class="vig"></div>
+  <div class="abs" style="left:90px;top:1420px;z-index:21;width:900px">
+    <div class="ser" style="font-size:70px;color:#fff">En un mundo…</div>
+    <div class="ant ca" style="font-size:120px;color:#fff">donde el precio es</div>
+    <div class="ant" style="font-size:120px;color:#C6EA12">“por interno”</div>
+  </div>
+  <svg class="grain" width="1080" height="1920"><rect width="100%" height="100%" filter="url(#gr)"/></svg>
+</div>
+
+<!-- A2 · tarjeta de episodio cine -->
+<div class="f bars" id="f1" style="background:#050407">
+  <img src="billy/base.png" class="abs" style="left:200px;top:330px;width:1080px;filter:contrast(1.15) saturate(.85) brightness(.75)">
+  <div class="abs" style="inset:0;background:linear-gradient(90deg,#050407 8%,rgba(5,4,7,.55) 45%,transparent 75%),linear-gradient(0deg,#050407 12%,transparent 45%)"></div>
+  <div class="leak" style="right:-200px;top:380px;width:600px;height:900px;background:#ED0A84;opacity:.45"></div>
+  <div class="ant" style="position:absolute;left:40px;top:260px;font-size:560px;color:transparent;-webkit-text-stroke:3px rgba(255,255,255,.18)">03</div>
+  <div class="abs" style="left:90px;top:1180px;z-index:21">
+    <div class="kick" style="color:#C6EA12">Episodio 03 · Sábado</div>
+    <div class="ant ca" style="font-size:210px;color:#fff;margin-top:18px">Tú</div>
+    <div class="ser" style="font-size:190px;color:#ED0A84;line-height:.8;margin-top:-10px">carreteando…</div>
+    <div style="font:600 40px/1.3 I;color:#d9d4de;margin-top:30px;width:820px">…y tu negocio sin vender un peso.</div>
+  </div>
+  <div class="vig"></div>
+  <svg class="grain" width="1080" height="1920"><rect width="100%" height="100%" filter="url(#gr)"/></svg>
+</div>
+
+<!-- A3 · title card -->
+<div class="f bars" id="f2" style="background:radial-gradient(ellipse at 50% 55%,#1a1020,#020103 70%)">
+  <div class="leak" style="left:140px;top:700px;width:800px;height:500px;background:#ED0A84;opacity:.35"></div>
+  <div class="leak" style="left:300px;top:900px;width:500px;height:300px;background:#C6EA12;opacity:.22"></div>
+  <div class="abs" style="left:0;right:0;top:640px;text-align:center;z-index:21">
+    <div class="kick" style="color:#8d8997">Una producción USUREX</div>
+    <div class="ant ca" style="font-size:250px;color:#fff;margin-top:30px">Billy <span class="ser" style="text-transform:none;color:#C6EA12;font-size:230px">&amp;</span> Rex</div>
+    <div class="ser" style="font-size:86px;color:#fff;margin-top:10px">Marketing para no cagarla</div>
+    <div style="width:120px;height:4px;background:#C6EA12;margin:50px auto 30px"></div>
+    <div class="kick" style="color:#C6EA12;font-size:34px">Ahora en tu feed</div>
+  </div>
+  <div class="vig"></div>
+  <svg class="grain" width="1080" height="1920"><rect width="100%" height="100%" filter="url(#gr)"/></svg>
+</div>
+
+<!-- B2 · póster pop editorial -->
+<div class="f" id="f3" style="background:#ED0A84">
+  <div class="abs" style="inset:0;background:repeating-linear-gradient(-12deg,rgba(0,0,0,.06) 0 4px,transparent 4px 18px)"></div>
+  <div class="abs" style="left:-40px;top:250px;font:800 400px/0.8 U;color:#17131c;opacity:.12">03</div>
+  <img src="billy/base.png" class="abs" style="left:120px;top:520px;width:1050px;filter:url(#half) contrast(1.3);mix-blend-mode:multiply">
+  <div class="abs" style="left:0;right:0;bottom:0;height:780px;background:#17131c;clip-path:polygon(0 12%,8% 9%,17% 13%,29% 8%,41% 12%,55% 7%,68% 11%,80% 6%,92% 10%,100% 7%,100% 100%,0 100%)"></div>
+  <div class="abs" style="left:90px;top:300px;background:#C6EA12;color:#17131c;font:800 34px I;padding:14px 26px;transform:rotate(-4deg);letter-spacing:4px">EP. 03 · SÁBADO</div>
+  <div class="abs" style="left:90px;top:1270px">
+    <div style="font:800 150px/0.95 U;color:#fff">TÚ</div>
+    <div style="font:800 104px/0.95 U;color:#C6EA12">CARRETEAN-<br>DO</div>
+    <div style="font:600 40px/1.3 I;color:#fff;margin-top:28px;width:860px">…y tu negocio sin vender un peso.</div>
+  </div>
+</div>
+
+<!-- A4 · diálogo REX en verde -->
+<div class="f bars" id="f4" style="background:linear-gradient(160deg,#2a0d1c,#070308 60%)">
+  <div class="leak" style="left:-150px;top:500px;width:700px;height:700px;background:#ff8a1f;opacity:.4"></div>
+  <img src="billy/base.png" class="abs" style="left:-120px;top:720px;width:1000px;filter:contrast(1.1) brightness(.95)">
+  <div class="abs" style="left:520px;top:900px;width:620px;height:678px"><img src="rex/explica_fondo.png" class="abs" style="left:0;top:0;width:620px"><img src="rex/explica_mandibula.png" class="abs" style="left:0;top:0;width:620px"><img src="rex/explica_superior.png" class="abs" style="left:0;top:0;width:620px"></div>
+  <div class="abs" style="inset:0;background:linear-gradient(0deg,#070308 8%,transparent 40%)"></div>
+  <div class="abs" style="left:90px;top:330px;z-index:21">
+    <div class="kick" style="color:#fff;opacity:.7">El galán</div>
+    <div class="ant ca" style="font-size:190px;color:#fff;margin-top:10px">Centrado.<br>Simpático.</div>
+  </div>
+  <div class="abs" style="left:90px;top:1480px;z-index:21;width:900px">
+    <div class="kick" style="color:#C6EA12;font-size:26px">REX:</div>
+    <div class="ant" style="font-size:110px;color:#C6EA12">“¿Galán? Ya, claro…”</div>
+  </div>
+  <svg class="grain" width="1080" height="1920"><rect width="100%" height="100%" filter="url(#gr)"/></svg>
+</div>
+<script>
+function draw(n){document.querySelectorAll('.f').forEach((e,i)=>e.style.display=i==Math.round(n)?'block':'none')}
+draw(0);
+</script></body></html>
