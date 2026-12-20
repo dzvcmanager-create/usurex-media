@@ -1,7 +1,7 @@
 """Video de presentación Billy + REX. Arma las voces por grupo (Billy clonado con eq_billy_clon, REX diablo en frases completas, garabatos reales de Billy desde voz/garabatos/) y escribe duo_datos.js."""
 import soundfile as sf, numpy as np, json, subprocess
 SPL={'g4':4,'g11':2}  # cortes internos de frases largas de REX (para sincronizar textos)
-PICK={'R1':'r1_burl','R2':'r2_burl','R3':'r3_expl','R4':'r4_burl','R5':'r5b_expl','R6':'r6_expl','R7':'r7_burl','R8':'r8_indi','R9':'r9e_burl','R10':'r10_burl','R11':'r11_burl','R12':'r12_indi','R13':'r13b_expl','b3':'b3c','b4':'b4c','R14':'r14_burl'}
+PICK={'R1':'r1_burl','R2':'r2_burl','R3':'r3_expl','R4':'r4_burl','R5':'r5b_expl','R6':'r6_expl','R7':'r7_burl','R8':'r8_indi','R9':'r9e_burl','R10':'r10_burl','R11':'r11_burl','R12':'r12_indi','R13':'r13b_expl','b3':'nb3','b4':'nb4','R14':'r14_burl'}
 SR=48000;EQ=open('voz/pc/eq_billy_clon.txt').read().strip()  # el clonador le quita agudos a Billy: esta EQ se los devuelve
 def trozo(n,quien):
     f='voz/rex_diablo_cierre.wav' if n=='CIERRE' else (f'voz/garabatos/{n[2:]}.wav' if n.startswith('G:') else f'voz/duo/{PICK.get(n,n)}.wav')
@@ -10,18 +10,18 @@ def trozo(n,quien):
     else:af+=',loudnorm=I=-16:TP=-2:LRA=7'
     subprocess.run(['ffmpeg','-y','-loglevel','error','-i',f,'-af',af,'-ar','48000','-ac','1','/tmp/_t.wav'],check=True)
     y=sf.read('/tmp/_t.wav')[0];return y if y.ndim==1 else y.mean(1)
-G=[('g1','B',[('b1',0)],.1),
+G=[('g1','B',[('nb1',0)],.1),
    ('g2','R',[('x1_burl',0)],.1),
-   ('g3','B',[('b2',0)],.3),
+   ('g3','B',[('nb2',0)],.3),
    ('g4','R',[('x2_burl',0)],.15),
    ('g5','B',[('b3',0)],.3),
    ('g6','R',[('x3_expl',0)],.15),
    ('g7','B',[('b4',0)],.35),
    ('g8','R',[('x4_indi',0),('G:weon',.04)],.15),
-   ('g9','B',[('b5',0)],.35),
+   ('g9','B',[('nb5',0)],.35),
    ('g10','R',[('x5_indi',0),('G:chucha',.12)],.15),
    ('g11','R',[('x6_burl',0)],.4),
-   ('g12','B',[('b6',0)],.2),
+   ('g12','B',[('nb6',0)],.2),
    ('ci','R',[('CIERRE',0)],.4)]
 def env(y):e=np.array([np.sqrt(np.mean(y[k:k+1600]**2)) for k in range(0,len(y),1600)]);return [round(float(z),2) for z in np.clip(e/np.percentile(e,90),0,1)]
 def frases(w,n):

@@ -1,1 +1,1 @@
-highpass=f=110,equalizer=f=150:t=q:w=1:g=-8,equalizer=f=1200:t=q:w=1:g=5,equalizer=f=3000:t=q:w=1:g=8,equalizer=f=6000:t=q:w=1.4:g=10,treble=g=6:f=9000,acompressor=threshold=-22dB:ratio=3:attack=8:release=120:makeup=3
+highpass=f=90,equalizer=f=650:t=q:w=1.2:g=-5,equalizer=f=3000:t=q:w=1:g=4,equalizer=f=6000:t=q:w=1.4:g=6,acompressor=threshold=-22dB:ratio=2.5:attack=8:release=120:makeup=2
