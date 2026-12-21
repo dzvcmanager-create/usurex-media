@@ -41,7 +41,7 @@ for j in range(int(D*1.4)):
     i=int(r.uniform(0,D-.2)*sr);c=T(.12);y=np.sin(2*np.pi*4300*c)*(np.sin(2*np.pi*28*c)>0)*np.exp(-c*12)*.02;gr[i:i+len(y)]+=y[:len(gr)-i]
 A0=amb+gr
 # ACTO 1: golpe de tráiler en la tarjeta, braam en «24 de diciembre», sello, cuenta, delivery
-put(fx,.05,braam(2.2),.22);put(fx,v('g1')+1.0,golpe(1.2),.4)
+tt=T(.4);put(fx,0,sala(fil(r.normal(size=len(tt)),300,6000)*np.exp(-tt*9),.2),.35)
 put(fx,v('g2')-.3,barrido(),.1);put(fx,s('g2',2),sello(),.55);put(fx,s('g2',2),golpe(.5),.25)
 put(fx,v('g3')-.1,golpe(.5),.3);b3=s('g3',2);put(fx,b3,golpe(.8),.45);put(fx,b3,caja_reg(),.15)
 for j in range(5):put(fx,b3+.1+j*.06,clic(),.12)
@@ -86,6 +86,18 @@ put(fx,v('g17')+.2,brillo(1.6,2600),.07);put(fx,s('g17',2),campana(1568,1.5),.05
 put(fx,s('g18',2),brillo(1.4,1200),.1);put(fx,s('g18',2),campana(784,2),.08)
 a=v('g19');put(fx,a,campana(784,2),.1);put(fx,a+.6,campana(1046,2),.08);put(fx,s('g19',2),golpe(.6),.18)
 a=v('g20');put(fx,a+.7,clic(),.3);put(fx,a+.75,toque(1175,.2),.1);put(fx,a+1.5,clic(),.3);put(fx,a+1.55,toque(1568,.2),.1)
-for kk in ('g2','g3','g4','g7','g8','g9','g10','g16','g17','g18','g19'):put(fx,v(kk)-.3,barrido(.4,500,6000),.1)
-mix=voz+fx
+for kk in ('g2','g3','g4','g7','g8','g9','g10','g16','g17','g18','g19'):put(fx,v(kk)-.3,barrido(.4,500,6000),.07)
+# música (orquesta real CC0) con ducking: baja ~9 dB cuando hay voz
+import subprocess
+mus,_=sf.read('/tmp/musica3.wav');mus=mus[:N] if len(mus)>=N else np.pad(mus,((0,N-len(mus)),(0,0)))
+sf.write('/tmp/_m.wav',mus,sr);o=subprocess.run(['ffmpeg','-hide_banner','-i','/tmp/_m.wav','-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr
+lm=float(re.findall(r'I:\s+(-?[\d.]+) LUFS',o)[-1]);mus*=10**((-20-lm)/20)
+mono=voz.mean(1);fr=int(sr*.02);nf=len(mono)//fr;e=np.sqrt((mono[:nf*fr].reshape(nf,fr)**2).mean(1))+1e-9;ed=20*np.log10(e)
+gd=-9.5*np.clip((ed+48)/14,0,1)
+sm=np.zeros(nf);c=0
+for i in range(nf):
+    k=.55 if gd[i]<c else .06
+    c=c+(gd[i]-c)*k;sm[i]=c
+gl=np.repeat(10**(sm/20),fr);gl=np.pad(gl,(0,N-len(gl)),constant_values=gl[-1])
+mix=voz+fx+mus*gl[:,None]
 sf.write(sys.argv[1],mix/max(1,np.abs(mix).max()/.95),sr,subtype='PCM_16');print('ok',round(D,2))
