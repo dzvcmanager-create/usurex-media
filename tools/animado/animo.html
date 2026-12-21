@@ -1,0 +1,163 @@
+<meta charset=utf-8><style>
+@font-face{font-family:A;src:url(../afv/fonts/anton-latin-400-normal.woff2)}@font-face{font-family:U;src:url(../afv/fonts/unbounded-latin-800-normal.woff2)}
+@font-face{font-family:I;font-weight:600;src:url(../afv/fonts/inter-tight-latin-600-normal.woff2)}@font-face{font-family:I;font-weight:800;src:url(../afv/fonts/inter-tight-latin-800-normal.woff2)}
+*{margin:0}body{width:1080px;height:1920px;overflow:hidden}svg{display:block}text{font-family:U;font-weight:800}</style>
+<div style="position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;opacity:0"><img src=billy/duo_rex.png><img src=billy/base.png><img src=billy/a.png><img src=billy/e.png><img src=billy/o.png><img src=billy/blink.png><img src=rex/explica_fondo.png><img src=rex/explica_mandibula.png><img src=rex/explica_superior.png><img src=rex/llamame_fondo.png><img src=rex/llamame_mandibula.png><img src=rex/llamame_superior.png></div>
+<svg width="0" height="0" style="position:absolute"><defs>
+<linearGradient id="noche" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050816"/><stop offset=".6" stop-color="#101a3c"/><stop offset="1" stop-color="#23284f"/></linearGradient>
+<linearGradient id="alba" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2a5c"/><stop offset=".45" stop-color="#b8527a"/><stop offset=".75" stop-color="#ff9a4d"/><stop offset="1" stop-color="#ffd27a"/></linearGradient>
+<radialGradient id="haz" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#bfffe0" stop-opacity=".75"/><stop offset="1" stop-color="#7bffc0" stop-opacity="0"/></radialGradient>
+<radialGradient id="luna"><stop offset="0" stop-color="#fffbe8"/><stop offset=".8" stop-color="#f3e9c6"/><stop offset="1" stop-color="#e2d3a3"/></radialGradient>
+<radialGradient id="halo"><stop offset="0" stop-color="#fff6d8" stop-opacity=".5"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient>
+<radialGradient id="sol"><stop offset="0" stop-color="#fff7d6"/><stop offset=".35" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff9a4d" stop-opacity="0"/></radialGradient>
+<radialGradient id="calido"><stop offset="0" stop-color="#ffb35c" stop-opacity=".55"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></radialGradient>
+<filter id="gris"><feColorMatrix type="saturate" values="0.12"/><feComponentTransfer><feFuncR type="linear" slope=".8"/><feFuncG type="linear" slope=".8"/><feFuncB type="linear" slope=".85"/></feComponentTransfer></filter>
+</defs></svg>
+<svg id=s width=1080 height=1920 viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src=animo_datos.js></script>
+<script src=lib.js></script>
+<script src=vfx.js></script>
+<script>
+// ===== «No estás solo» · video de ánimo de Navidad y Año Nuevo (Billy + REX, ~62 s) =====
+const I=k=>V.findIndex(x=>x[3]==k),vv=k=>V[I(k)][0],ff=k=>V[I(k)][1],ss=(k,j=0)=>S[I(k)][j]??vv(k),FIN=ff('g10')+1.8;
+const en=(E,t)=>{for(const [a,e] of E){const i=(t-a)*30;if(i>=0&&i<e.length-1){const n=i|0;return e[n]+(e[n+1]-e[n])*(i-n)}}return 0};
+const bocaB=t=>en(EB,t);
+function billy(t,x,y,k,mira=0){
+  const e=bocaB(t),pz=[2.1,6.4,15.1,19.2,26.2,29.8,33.4].some(p=>t>p&&t<p+.13);
+  const img=pz&&e<.15?'blink':e<.15?'base':e<.45?'o':(Math.floor(t*7)%2?'a':'e');
+  return g(`translate(${x} ${y+Math.sin(t*2.2)*5-e*6}) rotate(${Math.sin(t*1.7)*1.2+e*1.6+mira*4} 500 900) scale(${k})`,`<image href="billy/${img}.png" width="1000" height="1000"/>`);
+}
+const BOT=k=>1920-1000*k+60;
+const sacude=(t,a,d=.35,m=10)=>t>a&&t<a+d?Math.sin((t-a)*70)*m*(1-(t-a)/d):0;
+const logo=t=>{mc.font='800 46px U';const w=mc.measureText('USU').width;return T(84,205,46,'#fff','USU')+T(84+w,205,46,L,'REX')};
+const cielo=(t,f='url(#noche)')=>R(0,0,1080,1920,0,f)+est(t);
+// cordillera y cerros con luces de casas (Valparaíso/Viña)
+const cordillera=(c='#0b1029',y=1260)=>`<path d="M0 ${y} L140 ${y-150} L230 ${y-90} L360 ${y-260} L470 ${y-120} L590 ${y-300} L720 ${y-140} L840 ${y-230} L960 ${y-110} L1080 ${y-190} V1920 H0z" fill="${c}"/>`;
+const cerros=(t,c='#070a1c',luces=1)=>`<path d="M0 1380 Q160 1250 330 1330 Q470 1230 640 1320 Q820 1210 1080 1300 V1920 H0z" fill="${c}"/>`+(luces?[...Array(70)].map((_,i)=>{const x=Hs(i,3)*1080,y=1330+Hs(i,4)*420;return `<rect x="${x}" y="${y}" width="7" height="7" fill="${['#ffd27a','#ffe9b0','#ff9a4d'][i%3]}" opacity="${.45+.4*Math.abs(Math.sin(t*.8+i))}"/>`}).join(''):'');
+const nieve=(t,n=40)=>[...Array(n)].map((_,i)=>{const x=(Hs(i,7)*1100+Math.sin(t*.9+i)*30)%1100,y=(Hs(i,8)*2000+t*(60+Hs(i,9)*60))%2000-40;return `<circle cx="${x}" cy="${y}" r="${3+Hs(i,10)*5}" fill="#fff" opacity="${.35+Hs(i,11)*.4}"/>`}).join('');
+// extraterrestre original (cabezón, verde menta, ojos negros grandes)
+function alien(t,x,y,k,triste=0,mira=0){const b=Math.sin(t*3)*6,ojo=t%3.1<.12?.15:1;
+  return g(`translate(${x} ${y+b}) scale(${k})`,
+   `<ellipse cx="0" cy="250" rx="110" ry="22" fill="#000" opacity=".35"/>`
+  +`<path d="M-40 120 Q-48 230 -60 245 M40 120 Q48 230 60 245" stroke="#5fd39a" stroke-width="26" stroke-linecap="round" fill="none"/>`
+  +`<path d="M-70 10 Q-80 140 0 150 Q80 140 70 10 Z" fill="#5fd39a"/><path d="M-62 20 Q-140 ${60+triste*50} -150 ${110+triste*60}" stroke="#5fd39a" stroke-width="22" stroke-linecap="round" fill="none"/><path d="M62 20 Q140 ${60+triste*50} 150 ${110+triste*60}" stroke="#5fd39a" stroke-width="22" stroke-linecap="round" fill="none"/>`
+  +`<path d="M-30 -150 Q-60 -250 -90 -270 M30 -150 Q60 -250 90 -270" stroke="#4bbd85" stroke-width="10" fill="none"/><circle cx="-90" cy="-272" r="16" fill="${L}"/><circle cx="90" cy="-272" r="16" fill="${L}"/>`
+  +`<ellipse cx="0" cy="-70" rx="150" ry="130" fill="#7be0b0"/><ellipse cx="-40" cy="-120" rx="60" ry="30" fill="#a8f0cc" opacity=".6"/>`
+  +g(`translate(${mira*14} 0)`,`<ellipse cx="-58" cy="-60" rx="42" ry="${56*ojo}" fill="#0b0a12" transform="rotate(${-18-triste*10} -58 -60)"/><ellipse cx="58" cy="-60" rx="42" ry="${56*ojo}" fill="#0b0a12" transform="rotate(${18+triste*10} 58 -60)"/><circle cx="-46" cy="-80" r="10" fill="#fff"/><circle cx="70" cy="-80" r="10" fill="#fff"/>`)
+  +`<path d="M-28 ${10+triste*6} Q0 ${10-triste*22+(1-triste)*18} 28 ${10+triste*6}" stroke="#0b0a12" stroke-width="7" fill="none" stroke-linecap="round"/>`
+  +(triste>.5?`<ellipse cx="-62" cy="${0+((t*90)%60)}" rx="8" ry="12" fill="#8fd6ff" opacity=".9"/>`:''));}
+function ovni(t,x,y,k=1,rayo=0){const lu=[0,1,2,3,4,5,6].map(i=>`<circle cx="${-150+i*50}" cy="18" r="11" fill="${(Math.floor(t*6)+i)%3?'#ffe27a':L}"/>`).join('');
+  return (rayo>0?`<path d="M${x-60} ${y+30} L${x+60} ${y+30} L${x+260} 1560 L${x-260} 1560Z" fill="url(#haz)" opacity="${rayo*(.75+.25*Math.sin(t*14))}"/>`:'')
+   +g(`translate(${x} ${y+Math.sin(t*2)*10}) rotate(${Math.sin(t*1.3)*3}) scale(${k})`,`<ellipse cx="0" cy="40" rx="260" ry="60" fill="#7bffc0" opacity=".18" filter="url(#vB20)"/><ellipse cx="0" cy="-20" rx="110" ry="80" fill="#bfeaff" opacity=".85"/><ellipse cx="-30" cy="-50" rx="40" ry="20" fill="#fff" opacity=".7"/><ellipse cx="0" cy="10" rx="230" ry="52" fill="#8a93a6"/><ellipse cx="0" cy="0" rx="230" ry="34" fill="#c3cad8"/>`+lu);}
+const chip2=(t,a,x,y,tx,bg,c)=>{const k=sp(t,a,.5);if(t<a)return'';mc.font='800 48px I';const w=mc.measureText(tx).width+70;return g(`translate(${x} ${y}) scale(${k}) rotate(${Math.sin(a*7)*4})`,R(-w/2,-50,w,100,50,bg)+T(0,17,48,c,tx,'I','text-anchor="middle" font-weight="800"'));};
+
+// 1 · GANCHO: llega un extraterrestre a Chile, mira lo que pasa y se quiere ir
+function k1(t){const a=vv('g1'),d=ff('g1')-a,u=(t-a)/d;
+  const baja=io(pr(t,0,1.6)),bajo=pr(t,a+.9,1.1),sube2=io(pr(t,ff('g1')-1.6,1.6)),ty=1390-sube2*700;
+  let e=cielo(t)+`<circle cx="870" cy="930" r="95" fill="url(#luna)" opacity=".9"/><circle cx="870" cy="930" r="280" fill="url(#halo)"/>`+cordillera()+cerros(t);
+  e+=ovni(t,540,-300+baja*950,1,t>.9?1:0);
+  if(t>a+.9)e+=alien(t,540,lerp(1000,ty,out(bajo)),.95*Math.min(1,.4+bajo),u>.4?1:0,Math.sin(t*1.1));
+  e+=chip2(t,a+d*.36,270,1160,'FALTA PEGA',P,'#fff')+chip2(t,a+d*.5,790,1240,'BOLSILLO APRETADO',L,K)+chip2(t,a+d*.64,300,1330,'RÍOS SUCIOS','#3aa0ff','#fff');
+  const zz=1+t*.012;let h=g(`translate(540 960) scale(${zz}) translate(-540 -960)`,e)+destello(t,a+.9,.25,'#bfffe0',.5);
+  h+=logo(t)+X(t,.15,330,104,'#fff','ESTE AÑO LLEGÓ')+X(t,.45,450,104,'#7be0b0','UN EXTRATERRESTRE A CHILE…');
+  if(u>.82)h+=X(t,a+d*.82,580,64,'#fff','…Y SE QUISO DEVOLVER A SU PLANETA');
+  return h;}
+// 2 · REX lo ataja (meteorito al fondo: guiño a su tatarabuelo)
+function k2(t){const a=vv('g2'),s=S[I('g2')];
+  let e=cielo(t)+cordillera()+cerros(t)+meteoro(t,a+.2,a+2.2,1300,-200,-300,1100,.9);
+  e+=alien(t,250,1180,.62,1-pr(t,s[2]||a+2,1),.8)+ovni(t,250,520,.55,.5);
+  e+=REX(t,'explica',700,1720+(1-sp(t,a-.1,.6))*600,1.0,-4);
+  let h=corte(t,a,e)+X(t,a,380,180,L,'¡ESPÉRATE!');
+  h+=X(t,s[2]||a+1.5,520,74,'#fff','SI SOBREVIVIMOS A UN METEORITO…')+X(t,s[3]||a+3,640,90,L,'TÚ VAS A SOBREVIVIR')+X(t,(s[3]||a+3)+.35,760,120,L,'A DICIEMBRE');
+  return h;}
+// 3 · Billy, cercano, con luces de Navidad
+function k3(t){const a=vv('g3'),s=S[I('g3')],z=1+(t-a)*.012;
+  let e=R(0,0,1080,1920,0,'#120a12')+`<circle cx="540" cy="1300" r="1000" fill="url(#calido)"/>`+polvo(t,30,'url(#vBok)',13)+[...Array(16)].map((_,i)=>`<circle cx="${40+i*68}" cy="${250+Math.sin(i*.7)*40}" r="12" fill="${[P,L,'#ffd27a','#6d7dff'][i%4]}" opacity="${.5+.5*Math.abs(Math.sin(t*2+i))}" filter="url(#vB3)"/>`).join('')+`<path d="M0 250 ${[...Array(17)].map((_,i)=>`Q${i*68+34} ${290+Math.sin(i*.7)*40} ${i*68+68} ${250+Math.sin((i+1)*.7)*40}`).join(' ')}" stroke="#2b2230" stroke-width="4" fill="none"/>`;
+  e+=billy(t,40,BOT(1.0),1.0);
+  e+=`<rect y="1320" width="1080" height="600" fill="url(#oscBotA)"/>`;
+  let h=corte(t,a,g(`translate(540 960) scale(${z}) translate(-540 -960)`,e));
+  h+=X(t,a,420,70,'#fff','SI ESTE AÑO VENDISTE POCO,')+X(t,s[1],510,70,'#fff','SI EL NEGOCIO NO DESPEGÓ…');
+  h+=X(t,s[3]||s[2],1360,150,'#fff','NO ESTÁS SOLO.')+X(t,(s[3]||s[2])+.9,1510,150,P,'NO ESTÁS SOLA.');
+  return h;}
+// 4 · el Viejito Pascuero cruza la luna; REX pidió un deseo para ti
+function trineo(t,x,y,k){const pat=i=>`<path d="M${i*120} 0 l20 -40 l30 0 l10 -30 l12 0 l-4 30 l40 0 l10 40 m-90 0 l-10 50 m60 -50 l10 50" stroke="#0a0d22" stroke-width="10" fill="none" stroke-linecap="round"/>`;
+  return g(`translate(${x} ${y}) scale(${k}) rotate(-8)`,[0,1,2].map(i=>g(`translate(${i*130} ${Math.sin(t*6+i)*8})`,`<ellipse cx="60" cy="-10" rx="58" ry="26" fill="#0a0d22"/><circle cx="120" cy="-38" r="18" fill="#0a0d22"/>`+pat(0))).join('')
+   +`<path d="M-30 -10 L-300 -10" stroke="#0a0d22" stroke-width="5"/><path d="M-470 -60 H-300 Q-280 0 -330 20 H-480 Q-500 0 -470 -60z" fill="#0a0d22"/><path d="M-500 32 H-300 q30 0 40 -20" stroke="#0a0d22" stroke-width="9" fill="none"/><circle cx="-420" cy="-110" r="36" fill="#0a0d22"/><path d="M-450 -130 L-400 -190 L-380 -126z" fill="#0a0d22"/><path d="M-470 -80 Q-420 -150 -370 -80z" fill="#0a0d22"/>`);}
+function regalo(x,y,k,c,c2){return g(`translate(${x} ${y}) scale(${k})`,R(-80,-60,160,140,10,c)+R(-90,-90,180,40,8,c)+R(-14,-90,28,170,4,c2)+`<path d="M0 -90 Q-60 -150 -50 -100 Q-40 -86 0 -90 Q40 -86 50 -100 Q60 -150 0 -90z" fill="${c2}"/>`);}
+function k4(t){const a=vv('g4'),s=S[I('g4')],u=pr(t,a-.3,ff('g4')-a+1.2);
+  let e=cielo(t)+`<circle cx="540" cy="960" r="330" fill="url(#luna)"/><circle cx="540" cy="960" r="700" fill="url(#halo)"/>`+trineo(t,lerp(1750,-350,u),lerp(1060,840,u),1.15)+cordillera('#0b1029',1450)+cerros(t,'#070a1c')+nieve(t,46);
+  e+=REX(t,'llamame',760,1800+(1-sp(t,a,.6))*500,.86,6)+regalo(250,1560,1.1+.05*Math.sin(t*5),P,L);
+  let h=corte(t,a,e)+X(t,a,300,72,'#fff','LE PEDÍ AL VIEJITO PASCUERO')+X(t,s[1]||a+1.3,410,92,L,'QUE ESTE AÑO TE FUERA')+X(t,(s[1]||a+1.3)+.4,530,130,L,'MEJOR A TI');
+  return h;}
+// 5 · amanece: un mal año no es una mala vida
+function k5(t){const a=vv('g5'),s=S[I('g5')],u=pr(t,a-.2,ff('g5')-a+.6),sy=lerp(1500,1050,io(u));
+  let e=R(0,0,1080,1920,0,'url(#alba)')+g('',est(t),1-u)+`<circle cx="540" cy="${sy}" r="${520}" fill="url(#sol)"/>`+`<circle cx="540" cy="${sy}" r="130" fill="#fff4cf"/>`
+   +[...Array(12)].map((_,i)=>`<path d="M540 ${sy} L${540+Math.cos(i/12*6.28+t*.05)*1400} ${sy+Math.sin(i/12*6.28+t*.05)*1400} L${540+Math.cos(i/12*6.28+.05+t*.05)*1400} ${sy+Math.sin(i/12*6.28+.05+t*.05)*1400}z" fill="#fff4cf" opacity="${.08*u}"/>`).join('')
+   +cordillera('#2a1d3f',1280)+cerros(t,'#160f24',0)+polvo(t,14,'url(#vBok)',21);
+  let h=corte(t,a,e,'#ffd27a')+X(t,a,360,150,'#fff','UN MAL AÑO')+X(t,a+.85,520,120,'#fff','NO ES UNA')+X(t,a+1.25,660,150,K,'MALA VIDA.');
+  h+=g('',X(t,s[2]||a+2.6,820,58,'#fff','LO QUE HOY NO RESULTÓ,')+X(t,(s[2]||a+2.6)+.4,900,58,'#fff','EL PRÓXIMO AÑO SE PUEDE'),1)+X(t,(s[2]||a+2.6)+.8,1000,86,K,'INTENTAR DE NUEVO');
+  return h;}
+// 6 · si te pesa demasiado, habla con alguien: *4141
+function k6(t){const a=vv('g6'),s=S[I('g6')],b=s[2]||a+2.5,gl=.6+.4*Math.sin(t*2.4);
+  let e=R(0,0,1080,1920,0,'#0c0a14')+`<circle cx="540" cy="1000" r="900" fill="url(#vAzul)"/>`+polvo(t,20,'url(#vBok)',24);
+  let h=corte(t,a,e)+X(t,a,330,74,'#fff','Y SI TE PESA DEMASIADO,')+X(t,a+1,430,96,L,'HABLA CON ALGUIEN.');
+  if(t>b){const k=sp(t,b,.6);h+=g(`translate(540 860) scale(${k})`,`<rect x="-420" y="-180" width="840" height="420" rx="60" fill="#6d7dff" opacity="${.25*gl}" filter="url(#vB45)"/>`+R(-400,-160,800,380,56,'#fff')+cen(0,110,240,K,'*4141','A')+cen(0,190,36,P,'LÍNEA GRATUITA · 24 HORAS','I').replace('font-family:I"','font-family:I;font-weight:800"'));
+    h+=sube(t,b+.5,cen(540,1210,48,'#fff','Te escucha un psicólogo.','I').replace('font-family:I"','font-family:I;font-weight:800"')+cen(540,1280,38,'#cfc8d6','Gratis y confidencial, a cualquier hora.','I'));}
+  return h;}
+// 7 · fuegos artificiales → SCRATCH: se congela todo y REX para la fiesta
+const FW0=()=>ff('g6')+.5,SCR=()=>vv('g7')-.85;
+function fuegos(t,t0){let h='';for(let j=0;j<14;j++){const tl=t0-.35+j*.17,x=180+Hs(j,50)*720,y=380+Hs(j,51)*520,c=[P,L,'#ffd27a','#6d7dff','#fff'][j%5],ag=t-tl;
+  if(ag<0)continue;if(ag<.45){const u=ag/.45;h+=`<circle cx="${x}" cy="${lerp(1500,y,out(u))}" r="7" fill="#ffe9b0"/><path d="M${x} ${lerp(1500,y,out(u))} L${x} ${lerp(1500,y,out(u))+90}" stroke="#ffe9b0" stroke-width="4" opacity=".6"/>`;continue}
+  const k=ag-.45,R0=out(Math.min(1,k/.8))*(280+Hs(j,52)*170),o=Math.max(0,1-k/1.6);if(o<=0)continue;
+  h+=`<circle cx="${x}" cy="${y}" r="${R0*1.3}" fill="${c}" opacity="${.18*o}" filter="url(#vB45)"/>`;
+  h+=[...Array(28)].map((_,i)=>{const an=i/28*6.283,px=x+Math.cos(an)*R0,py=y+Math.sin(an)*R0+k*k*60;return `<circle cx="${px}" cy="${py}" r="${6*o+2}" fill="${c}" opacity="${o}"/><path d="M${x+Math.cos(an)*R0*.6} ${y+Math.sin(an)*R0*.6+k*k*40} L${px} ${py}" stroke="${c}" stroke-width="3" opacity="${o*.5}"/>`}).join('')}
+  return h;}
+const fiesta=(t)=>cielo(t)+`<circle cx="540" cy="700" r="900" fill="url(#vRosa)" opacity=".35"/>`+fuegos(t,FW0())+cerros(t,'#070a1c');
+function perro(x,y,k){return g(`translate(${x} ${y}) scale(${k})`,`<ellipse cx="0" cy="40" rx="70" ry="44" fill="#c98a5f"/><circle cx="0" cy="-30" r="56" fill="#d79b6c"/><ellipse cx="-50" cy="-30" rx="22" ry="44" fill="#8a5a38" transform="rotate(20 -50 -30)"/><ellipse cx="50" cy="-30" rx="22" ry="44" fill="#8a5a38" transform="rotate(-20 50 -30)"/><circle cx="-20" cy="-40" r="8" fill="${K}"/><circle cx="20" cy="-40" r="8" fill="${K}"/><ellipse cx="0" cy="-12" rx="14" ry="10" fill="${K}"/><path d="M-12 8 q12 -8 24 0" stroke="${K}" stroke-width="4" fill="none"/>`)}
+function pajaro(x,y,k){return g(`translate(${x} ${y}) scale(${k})`,`<ellipse cx="0" cy="0" rx="70" ry="54" fill="#3aa0ff"/><circle cx="46" cy="-40" r="38" fill="#3aa0ff"/><path d="M80 -40 l34 10 l-34 10z" fill="#ffb020"/><circle cx="56" cy="-48" r="7" fill="${K}"/><path d="M-20 -10 q-40 -40 -80 -10 q40 10 80 10z" fill="#1f6fd0"/><path d="M-10 54 v26 M14 54 v26" stroke="#ffb020" stroke-width="6"/>`)}
+function audifonos(x,y,k){return g(`translate(${x} ${y}) scale(${k})`,`<path d="M-70 20 Q-70 -80 0 -80 Q70 -80 70 20" stroke="#fff" stroke-width="16" fill="none"/>`+R(-96,0,52,90,20,P)+R(44,0,52,90,20,P))}
+function k7(t){const a=vv('g7'),s=S[I('g7')],sc=SCR();
+  if(t<sc){const ax=t-FW0();let h=fiesta(t)+X(t,FW0()+.1,1180,170,'#fff','¡FELIZ')+X(t,FW0()+.35,1360,170,'#ffd27a','AÑO NUEVO!');return h;}
+  // congelado: el último cuadro de la fiesta, desaturado, con líneas de pausa
+  const fr=fiesta(sc-.02),k=pr(t,sc,.35);let e=`<g filter="url(#gris)">${fr}</g>`;
+  e+=`<rect width="1080" height="1920" fill="#000" opacity="${.35*k}"/>`+[...Array(6)].map((_,i)=>`<rect y="${(i*347+t*900)%1920}" width="1080" height="${4+i%3*3}" fill="#fff" opacity=".07"/>`).join('');
+  let h=g(`translate(${sacude(t,sc,.3,16)} 0)`,e)+destello(t,sc,.12,'#fff',.6);
+  if(t<a)h+=g('',R(470,830,40,160,8,'#fff')+R(570,830,40,160,8,'#fff'),pr(t,sc+.1,.15));
+  if(t>a-.05){h+=REX(t,'explica',560,1820+(1-sp(t,a-.1,.55))*700,1.02,0)+g(`translate(${sacude(t,a,.4,20)} 0)`,grito(t,a,420,250,'#fff','¡ALTO!'));
+    h+=X(t,s[1]||a+1.6,560,76,L,'¿FUEGOS ARTIFICIALES?')+X(t,(s[1]||a+1.6)+.5,680,110,L,'NI AHÍ.');
+    const b=s[2]||a+3.6;
+    h+=pop(t,b,210,930,perro(0,0,.95)+cen(0,150,40,'#fff','PERRITOS','A'))+pop(t,b+.9,540,930,pajaro(0,0,.95)+cen(0,150,40,'#fff','PÁJAROS','A'))+pop(t,(s[3]||b+2.2),870,930,audifonos(0,0,1)+cen(0,150,40,'#fff','PERSONAS','A')+cen(0,196,40,'#fff','CON AUTISMO','A'));}
+  return h;}
+// 8 · celebremos con luces, no con ruido (show de luces en silencio)
+function k8(t){const a=vv('g8'),u=io(pr(t,a+.2,1.6));
+  const est5=i=>{const an=i/40*6.283,r=(Math.floor(i/4)%2?150:330)*1;return [Math.cos(an-1.57)*r,Math.sin(an-1.57)*r]};
+  const cor=i=>{const q=i/40*6.283;return [16*Math.sin(q)**3*20,-(13*Math.cos(q)-5*Math.cos(2*q)-2*Math.cos(3*q)-Math.cos(4*q))*20]};
+  const v2=pr(t,a+1.9,1.2);
+  let e=cielo(t)+cordillera()+cerros(t)+[...Array(40)].map((_,i)=>{const p0=[Hs(i,60)*1080-540,Hs(i,61)*800-200],p1=est5(i),p2=cor(i),q=v2>0?[lerp(p1[0],p2[0],io(v2)),lerp(p1[1],p2[1],io(v2))]:[lerp(p0[0],p1[0],u),lerp(p0[1],p1[1],u)],c=v2>.5?P:L;
+    return `<circle cx="${540+q[0]}" cy="${780+q[1]}" r="9" fill="${c}"/><circle cx="${540+q[0]}" cy="${780+q[1]}" r="26" fill="${c}" opacity=".25" filter="url(#vB8)"/>`}).join('');
+  let h=corte(t,a,e)+X(t,a,320,80,L,'ESTE AÑO NUEVO,')+X(t,a+.5,430,96,L,'CELEBREMOS CON LUCES…')+X(t,a+1.6,1260,170,'#fff','NO CON RUIDO.');
+  return h;}
+// 9 · Billy y REX juntos: Feliz Navidad y Año Nuevo
+function k9(t){const a=vv('g9'),s=S[I('g9')],z=1+(t-a)*.015;
+  let e=R(0,0,1080,1920,0,'#0d0a12')+`<circle cx="540" cy="1100" r="950" fill="url(#calido)"/>`+polvo(t,28,'url(#vBok)',33)+nieve(t,30)
+   +g(`translate(540 960) scale(${z}) translate(-540 -960)`,`<image href="billy/duo_rex.png" x="40" y="${1920-1295*.83+60}" width="${1214*.83}" height="${1295*.83}"/>`)+`<rect y="700" width="1080" height="420" fill="url(#oscTopA)"/>`;
+  const s1=s[1]||a+2.5,f1=1-pr(t,s1-.2,.25);let h=corte(t,a,e,'#ffd27a')+logo(t)+g('',X(t,a,330,120,'#fff','FELIZ NAVIDAD')+X(t,a+.6,460,104,'#ffd27a','Y FELIZ AÑO NUEVO'),f1);
+  if(t>s1-.2)h+=X(t,s1,330,100,L,'LOS DINOSAURIOS')+X(t,s1+.3,450,100,L,'NO NOS RENDIMOS.')+X(t,s[2]||a+4.5,620,150,P,'Y TÚ TAMPOCO.');
+  return h;}
+// 10 · CTA: compártelo con alguien que lo necesite
+function k10(t){const a=vv('g10'),pu=t>a+1.1&&t<a+1.35?1-.08*Math.sin(pr(t,a+1.1,.25)*Math.PI):1;
+  let e=R(0,0,1080,1920,0,'#0d0a12')+`<circle cx="540" cy="1250" r="850" fill="url(#vRosa)" opacity=".7"/>`+polvo(t,22,'url(#vBok)',44)+REX(t,'llamame',560,1800,.95);
+  let h=corte(t,a,e)+logo(t)+X(t,a,360,96,'#fff','MÁNDALE ESTO')+X(t,a+.35,490,80,L,'A ALGUIEN QUE')+X(t,a+.6,600,80,L,'LO NECESITE');
+  h+=pop(t,a+.8,540,770,g(`scale(${pu})`,R(-330,-66,660,132,66,L)+cen(0,22,58,K,'COMPARTIR','A')))+seguir(t,a+1.6,930);
+  return h;}
+correr([0,vv('g2')-.15,vv('g3')-.15,vv('g4')-.15,vv('g5')-.15,vv('g6')-.15,ff('g6')+.35,vv('g8')-.12,vv('g9')-.15,vv('g10')-.15,FIN],[k1,k2,k3,k4,k5,k6,k7,k8,k9,k10],[]);
+document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="oscTopA" x1="0" y1="0" x2="0" y2="1"><stop offset=".35" stop-color="#0d0a12"/><stop offset="1" stop-color="#0d0a12" stop-opacity="0"/></linearGradient><linearGradient id="oscBotA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0a12" stop-opacity="0"/><stop offset="1" stop-color="#0d0a12" stop-opacity=".95"/></linearGradient></defs></svg>`);
+function draw(t){let i=E.findIndex((e,k)=>t<E[k+1]);if(i<0)i=SC.length-1;let h=SC[i](t);const n=E[i+1],p=E[i];let z=1,f='';
+  const noZ=i==6; // la entrada a la fiesta y el scratch tienen su propio corte
+  if(i<SC.length-1&&t>n-.2&&i!=5){const k=pr(t,n-.2,.2);z=1+.24*k*k;f=k>.66?'vZ3':k>.33?'vZ2':'vZ1';}
+  if(i>0&&t<p+.26&&!noZ){const k=1-pr(t,p,.26);z=1+.16*k*k;f=k>.66?'vZ3':k>.33?'vZ2':k>.12?'vZ1':'';}
+  if(z!=1)h=`<g transform="translate(540 960) scale(${z}) translate(-540 -960)"${f?` filter="url(#${f})"`:''}>${h}</g>`;
+  if(i>0&&t<p+.16&&!noZ)h+=`<rect width="1080" height="1920" fill="#fff" opacity="${.8*(1-pr(t,p,.16))}"/>`;
+  if(i==6&&t<p+.5)h+=`<rect width="1080" height="1920" fill="#000" opacity="${1-pr(t,p,.5)}"/>`;
+  h+=granoCine(t)+vineta(.7);document.getElementById('s').innerHTML=h}
+</script>
