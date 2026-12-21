@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuéntanos qué página necesitas · USUREX</title>
+<meta name="claude:search" content="Formulario de solicitud de página web para clientes de USUREX. La persona elige el tipo de página, cuenta de su negocio, su objetivo y plazo, revisa un resumen y lo envía por WhatsApp o por correo. Estilo oscuro con verde lima y rosado, pensado para celular. También se puede ver como brief de cotización o formulario de contacto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--k:#17131c;--k2:#211b2a;--k3:#2b2336;--line:#3d3349;--p:#ED0A84;--l:#C6EA12;--t:#F6F3EE;--mut:#A99FB6;--err:#ff6b8a;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--k);color:var(--t);font:500 17px/1.45 "Inter Tight",system-ui,sans-serif;min-height:100vh;padding-bottom:64px}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em}
+button,input,textarea{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:rgba(23,19,28,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-in{max-width:640px;margin:0 auto;padding:12px 20px 10px;display:flex;align-items:center;gap:14px}
+.brand{font:700 13px/1 Unbounded,sans-serif;letter-spacing:.08em}
+.brand b{color:var(--p)}
+.bar{flex:1;height:6px;border-radius:6px;background:var(--k3);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--l);border-radius:6px;transition:width .35s ease}
+.cnt{font:700 12px/1 Unbounded,sans-serif;color:var(--l);min-width:42px;text-align:right}
+.hero{max-width:640px;margin:0 auto;padding:34px 20px 8px}
+.hero .tag{display:inline-block;font:700 11px/1 Unbounded,sans-serif;letter-spacing:.12em;color:var(--k);background:var(--l);padding:7px 10px;border-radius:6px}
+.hero h1{font-size:clamp(46px,13vw,72px);line-height:.98;margin:16px 0 12px}
+.hero h1 em{font-style:normal;color:var(--p)}
+.hero p{color:var(--mut);font-size:18px;max-width:30em}
+</style>
+<header class="top"><div class="top-in"><span class="brand">USU<b>REX</b></span><div class="bar" aria-hidden="true"><i id="barfill"></i></div><span class="cnt" id="cnt">0/4</span></div></header>
+<section class="hero">
+  <span class="tag">3 MINUTOS · SIN COMPROMISO</span>
+  <h1>Cuéntanos qué <em>página</em> necesitas</h1>
+  <p>Responde esto y te escribimos con una propuesta clara. Sin vueltas.</p>
+</section>
+
+<style>
+main{max-width:640px;margin:0 auto;padding:0 20px}
+.sec{margin-top:40px}
+.sec h2{font-size:34px;line-height:1;display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.sec h2 span{font:700 13px/1 Unbounded,sans-serif;color:var(--k);background:var(--p);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none}
+.sub{color:var(--mut);font-size:16px;margin-bottom:16px}
+.q{font:700 14px/1.3 Unbounded,sans-serif;margin:26px 0 12px;letter-spacing:.01em}
+.q small{font:500 13px "Inter Tight",sans-serif;color:var(--mut);letter-spacing:0}
+.cards{display:grid;gap:10px}
+.card{position:relative;display:flex;gap:14px;align-items:center;padding:16px 16px;background:var(--k2);border:2px solid var(--line);border-radius:14px;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+.card:active{transform:scale(.985)}
+.card input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.card .ic{font-size:26px;width:46px;height:46px;border-radius:12px;background:var(--k3);display:grid;place-items:center;flex:none}
+.card b{display:block;font:700 15px/1.2 Unbounded,sans-serif;margin-bottom:3px}
+.card span.d{display:block;color:var(--mut);font-size:15px;line-height:1.3}
+.card:has(input:checked){border-color:var(--l);background:#262012;background:linear-gradient(0deg,rgba(198,234,18,.10),rgba(198,234,18,.10)),var(--k2)}
+.card:has(input:checked) .ic{background:var(--l)}
+.card:has(input:focus-visible){outline:3px solid var(--p);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{position:relative;padding:11px 15px;background:var(--k2);border:2px solid var(--line);border-radius:999px;font-weight:600;font-size:16px;cursor:pointer;transition:border-color .15s,background .15s}
+.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.chip:has(input:checked){background:var(--l);border-color:var(--l);color:var(--k)}
+.chip:has(input:focus-visible){outline:3px solid var(--p);outline-offset:2px}
+.f{margin-bottom:16px}
+.f label.l{display:block;font-weight:700;font-size:15px;margin-bottom:7px}
+.f label.l small{font-weight:500;color:var(--mut)}
+.f input[type=text],.f input[type=tel],.f input[type=email],.f textarea{width:100%;background:var(--k2);border:2px solid var(--line);border-radius:12px;padding:14px 15px;font-size:17px;outline:none;transition:border-color .15s}
+.f textarea{min-height:104px;resize:vertical}
+.f input::placeholder,.f textarea::placeholder{color:#7d7389}
+.f input:focus,.f textarea:focus{border-color:var(--l)}
+.f.bad input,.f.bad textarea{border-color:var(--err)}
+.err{display:none;color:var(--err);font-size:14px;font-weight:600;margin-top:6px}
+.bad>.err,.bad .err{display:block}
+.cards.bad{border-radius:14px;outline:2px solid var(--err);outline-offset:6px}
+.go{margin-top:38px;width:100%;border:0;border-radius:14px;background:var(--p);color:#fff;font:700 16px/1 Unbounded,sans-serif;padding:20px 18px;cursor:pointer;transition:transform .12s,filter .15s}
+.go:hover{filter:brightness(1.08)}
+.go:active{transform:scale(.985)}
+.priv{color:var(--mut);font-size:14px;text-align:center;margin-top:12px}
+</style>
+<main>
+<form id="form" novalidate autocomplete="on">
+
+<div class="sec" id="s1">
+  <h2><span>1</span> ¿Qué necesitas?</h2>
+  <p class="sub">Elige la que más se parezca. Si dudas, marca la última y te orientamos.</p>
+  <div class="cards" id="g-tipo" role="radiogroup" aria-label="Tipo de página">
+    <label class="card"><input type="radio" id="t1" name="tipo" value="Landing de venta (1 página)"><span class="ic">🎯</span><span><b>Landing de venta</b><span class="d">1 página enfocada en que te escriban o compren</span></span></label>
+    <label class="card"><input type="radio" id="t2" name="tipo" value="Sitio web completo"><span class="ic">🌐</span><span><b>Sitio web completo</b><span class="d">Varias secciones: servicios, nosotros, contacto</span></span></label>
+    <label class="card"><input type="radio" id="t3" name="tipo" value="Tienda online"><span class="ic">🛒</span><span><b>Tienda online</b><span class="d">Vende y cobra desde tu página</span></span></label>
+    <label class="card"><input type="radio" id="t4" name="tipo" value="Rediseñar mi página actual"><span class="ic">🔄</span><span><b>Rediseñar la que tengo</b><span class="d">Mejorar mi sitio para que venda más</span></span></label>
+    <label class="card"><input type="radio" id="t5" name="tipo" value="No lo sé, necesito orientación"><span class="ic">🤔</span><span><b>No sé cuál me conviene</b><span class="d">Asesórame según mi negocio</span></span></label>
+  </div>
+  <p class="err" id="e-tipo">Elige una opción para seguir.</p>
+</div>
+
+<div class="sec" id="s2">
+  <h2><span>2</span> Tu negocio</h2>
+  <p class="sub">Para entender qué vendes y a quién.</p>
+  <div class="f" id="f-negocio"><label class="l" for="negocio">Nombre del negocio</label><input type="text" id="negocio" name="negocio" placeholder="Ej: Barbería El Corte" autocomplete="organization"><p class="err">Escribe el nombre de tu negocio.</p></div>
+  <div class="f" id="f-rubro"><label class="l" for="rubro">¿Qué vendes o qué haces?</label><input type="text" id="rubro" name="rubro" placeholder="Ej: cortes de pelo y barba para hombres"><p class="err">Cuéntanos en pocas palabras qué haces.</p></div>
+  <div class="f"><label class="l" for="ciudad">Ciudad <small>(opcional)</small></label><input type="text" id="ciudad" name="ciudad" placeholder="Ej: Viña del Mar"></div>
+  <div class="f"><label class="l" for="actual">Tu web o Instagram actual <small>(opcional)</small></label><input type="text" id="actual" name="actual" placeholder="@tunegocio o www.tunegocio.cl" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+</div>
+
+<div class="sec" id="s3">
+  <h2><span>3</span> ¿Qué quieres lograr?</h2>
+  <p class="sub">Una página sirve cuando tiene un solo trabajo claro.</p>
+  <div class="chips" id="g-obj" role="radiogroup" aria-label="Objetivo principal">
+    <label class="chip"><input type="radio" id="o1" name="obj" value="Que me escriban por WhatsApp">Que me escriban por WhatsApp</label>
+    <label class="chip"><input type="radio" id="o2" name="obj" value="Vender online">Vender online</label>
+    <label class="chip"><input type="radio" id="o3" name="obj" value="Mostrar mi trabajo">Mostrar mi trabajo</label>
+    <label class="chip"><input type="radio" id="o4" name="obj" value="Recibir reservas">Recibir reservas</label>
+    <label class="chip"><input type="radio" id="o5" name="obj" value="Verme más profesional y dar confianza">Dar confianza</label>
+  </div>
+
+  <p class="q">¿Qué más necesitas? <small>(marca todo lo que sirva)</small></p>
+  <div class="chips" aria-label="Extras">
+    <label class="chip"><input type="checkbox" id="x1" name="extra" value="Botón de WhatsApp">Botón de WhatsApp</label>
+    <label class="chip"><input type="checkbox" id="x2" name="extra" value="Reservas o agenda">Reservas o agenda</label>
+    <label class="chip"><input type="checkbox" id="x3" name="extra" value="Pagos online">Pagos online</label>
+    <label class="chip"><input type="checkbox" id="x4" name="extra" value="Galería de fotos">Galería de fotos</label>
+    <label class="chip"><input type="checkbox" id="x5" name="extra" value="Que USUREX redacte los textos">Que redacten los textos</label>
+    <label class="chip"><input type="checkbox" id="x6" name="extra" value="Necesito logo o identidad de marca">Necesito logo</label>
+  </div>
+
+  <p class="q">¿Para cuándo la quieres?</p>
+  <div class="chips" role="radiogroup" aria-label="Plazo">
+    <label class="chip"><input type="radio" id="p1" name="plazo" value="Lo antes posible">Lo antes posible</label>
+    <label class="chip"><input type="radio" id="p2" name="plazo" value="En 2 a 4 semanas">En 2 a 4 semanas</label>
+    <label class="chip"><input type="radio" id="p3" name="plazo" value="Sin apuro">Sin apuro</label>
+  </div>
+
+  <p class="q">Presupuesto aproximado <small>(opcional)</small></p>
+  <div class="chips" role="radiogroup" aria-label="Presupuesto">
+    <label class="chip"><input type="radio" id="b1" name="presu" value="Hasta $150.000">Hasta $150.000</label>
+    <label class="chip"><input type="radio" id="b2" name="presu" value="$150.000 a $400.000">$150.000 a $400.000</label>
+    <label class="chip"><input type="radio" id="b3" name="presu" value="Más de $400.000">Más de $400.000</label>
+    <label class="chip"><input type="radio" id="b4" name="presu" value="Prefiero que me orienten">Prefiero que me orienten</label>
+  </div>
+
+  <div class="f" style="margin-top:26px"><label class="l" for="notas">Referencias o algo que quieras contarnos <small>(opcional)</small></label><textarea id="notas" name="notas" placeholder="Páginas que te gustan, colores, lo que te preocupa…"></textarea></div>
+</div>
+
+<div class="sec" id="s4">
+  <h2><span>4</span> ¿Cómo te escribimos?</h2>
+  <p class="sub">Respondemos por WhatsApp, rápido.</p>
+  <div class="f" id="f-nombre"><label class="l" for="nombre">Tu nombre</label><input type="text" id="nombre" name="nombre" placeholder="Nombre y apellido" autocomplete="name"><p class="err">Escribe tu nombre.</p></div>
+  <div class="f" id="f-wa"><label class="l" for="wa">Tu WhatsApp</label><input type="tel" id="wa" name="wa" placeholder="+56 9 1234 5678" inputmode="tel" autocomplete="tel"><p class="err">Revisa tu número: debe tener al menos 8 dígitos.</p></div>
+  <div class="f" id="f-mail"><label class="l" for="mail">Correo <small>(opcional)</small></label><input type="email" id="mail" name="mail" placeholder="tu@correo.cl" autocomplete="email" autocapitalize="off"><p class="err">Ese correo no parece válido.</p></div>
+  <p class="q">Mejor horario para escribirte <small>(opcional)</small></p>
+  <div class="chips" role="radiogroup" aria-label="Horario">
+    <label class="chip"><input type="radio" id="h1" name="hora" value="Mañana">Mañana</label>
+    <label class="chip"><input type="radio" id="h2" name="hora" value="Tarde">Tarde</label>
+    <label class="chip"><input type="radio" id="h3" name="hora" value="Noche">Noche</label>
+  </div>
+</div>
+
+<button type="submit" class="go" id="review">REVISAR Y ENVIAR →</button>
+<p class="priv">Usamos tus datos solo para responder esta solicitud.</p>
+</form>
+
+<style>
+.sum{display:none;margin-top:44px;background:var(--k2);border:2px solid var(--l);border-radius:18px;padding:24px 20px}
+.sum.on{display:block}
+.sum h2{font-size:38px;line-height:1;margin-bottom:4px}
+.sum .sub{margin-bottom:18px}
+.rows{display:grid;gap:0;margin-bottom:22px}
+.row{display:grid;grid-template-columns:118px 1fr;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:16px}
+.row:first-child{border-top:0}
+.row dt{color:var(--mut);font-weight:600;font-size:14px;padding-top:2px}
+.row dd{margin:0;font-weight:600;word-break:break-word}
+.act{display:grid;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;text-decoration:none;border:0;border-radius:14px;font:700 15px/1.1 Unbounded,sans-serif;padding:19px 16px;cursor:pointer;transition:transform .12s,filter .15s}
+.btn:active{transform:scale(.985)}
+.btn.wa{background:var(--p);color:#fff}
+.btn.mail{background:var(--l);color:var(--k)}
+.btn.cp{background:var(--k3);color:var(--t);border:2px solid var(--line)}
+.btn:hover{filter:brightness(1.08)}
+.mailnote{color:var(--mut);font-size:14px;margin-top:2px;text-align:center}
+.mailnote b{color:var(--t);user-select:all}
+.msg{margin-top:18px}
+.msg label{display:block;font:700 12px/1 Unbounded,sans-serif;letter-spacing:.06em;color:var(--mut);margin-bottom:8px}
+.msg textarea{width:100%;min-height:150px;background:var(--k);border:2px solid var(--line);border-radius:12px;padding:12px;font:500 14px/1.5 "Inter Tight",sans-serif;color:var(--t);resize:vertical}
+.back{display:inline-block;margin-top:18px;background:none;border:0;color:var(--mut);font-weight:600;font-size:15px;text-decoration:underline;cursor:pointer;padding:6px 0}
+.ok{color:var(--l);font-weight:700;font-size:14px;text-align:center;min-height:20px;margin-top:6px}
+.foot{max-width:640px;margin:46px auto 0;padding:0 20px;color:#7d7389;font-size:13px;text-align:center}
+</style>
+<section class="sum" id="sum" aria-live="polite">
+  <h2>Casi listo</h2>
+  <p class="sub">Revisa que esté todo bien y elige cómo enviarlo.</p>
+  <dl class="rows" id="rows"></dl>
+  <div class="act">
+    <a class="btn wa" id="send-wa" href="#" target="_blank" rel="noopener">ENVIAR POR WHATSAPP</a>
+    <a class="btn mail" id="send-mail" href="#" target="_blank" rel="noopener">ENVIAR POR CORREO</a>
+    <p class="mailnote">¿No se abre tu correo? Escribe a <b id="mailaddr"></b> y pega el resumen.</p>
+    <button type="button" class="btn cp" id="copy">COPIAR RESUMEN</button>
+    <p class="ok" id="ok"></p>
+  </div>
+  <div class="msg"><label for="msg">MENSAJE LISTO PARA PEGAR</label><textarea id="msg" readonly></textarea></div>
+  <button type="button" class="back" id="back">← Volver y editar</button>
+</section>
+</main>
+<p class="foot">USUREX · Unidad de Intervención Comercial Digital · Viña del Mar</p>
+
+<script>
+(function(){
+  // ====== CONFIGURACIÓN (lo único que hay que tocar al instalarlo en el sitio) ======
+  var CONFIG = {
+    whatsapp: '56935613004',          // número con código de país, sin + ni espacios
+    email: 'marketing@usurex.cl',     // correo de respaldo
+    endpoint: ''                      // opcional: URL de Netlify Forms / Formspree / webhook para guardar cada solicitud
+  };
+  // ================================================================================
+  var $ = function(id){return document.getElementById(id)};
+  var form = $('form'), sum = $('sum');
+  function radio(n){var e=form.querySelector('input[name="'+n+'"]:checked');return e?e.value:''}
+  function checks(n){return [].map.call(form.querySelectorAll('input[name="'+n+'"]:checked'),function(e){return e.value})}
+  function txt(id){return ($(id).value||'').trim()}
+  function digits(s){return (s||'').replace(/\D/g,'')}
+
+  function progress(){
+    var n=0;
+    if(radio('tipo'))n++;
+    if(txt('negocio')&&txt('rubro'))n++;
+    if(radio('obj'))n++;
+    if(txt('nombre')&&digits(txt('wa')).length>=8)n++;
+    $('barfill').style.width=(n*25)+'%';
+    $('cnt').textContent=n+'/4';
+  }
+  form.addEventListener('input',progress);
+  form.addEventListener('change',function(e){
+    progress();
+    var g=$('g-tipo');if(radio('tipo')){g.classList.remove('bad');$('e-tipo').style.display='none'}
+  });
+
+  function bad(id,on){var f=$(id);if(f)f.classList.toggle('bad',on);return on}
+  function validate(){
+    var first=null,miss=function(el){if(!first)first=el};
+    var tipoBad=!radio('tipo');
+    $('g-tipo').classList.toggle('bad',tipoBad);$('e-tipo').style.display=tipoBad?'block':'none';
+    if(tipoBad)miss($('g-tipo'));
+    if(bad('f-negocio',!txt('negocio')))miss($('f-negocio'));
+    if(bad('f-rubro',!txt('rubro')))miss($('f-rubro'));
+    if(bad('f-nombre',!txt('nombre')))miss($('f-nombre'));
+    if(bad('f-wa',digits(txt('wa')).length<8))miss($('f-wa'));
+    var m=txt('mail');
+    if(bad('f-mail',!!m&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)))miss($('f-mail'));
+    if(first){first.scrollIntoView({behavior:'smooth',block:'center'});return false}
+    return true;
+  }
+
+  function origen(){
+    try{var p=new URLSearchParams(location.search);return p.get('origen')||p.get('utm_source')||''}catch(e){return ''}
+  }
+  function data(){
+    return {
+      tipo:radio('tipo'),negocio:txt('negocio'),rubro:txt('rubro'),ciudad:txt('ciudad'),actual:txt('actual'),
+      objetivo:radio('obj'),extras:checks('extra'),plazo:radio('plazo'),presupuesto:radio('presu'),notas:txt('notas'),
+      nombre:txt('nombre'),whatsapp:txt('wa'),correo:txt('mail'),horario:radio('hora'),origen:origen()
+    };
+  }
+  function pairs(d){
+    var p=[['Tipo de página',d.tipo],['Negocio',d.negocio],['Qué hace',d.rubro],['Ciudad',d.ciudad],['Web / Instagram',d.actual],
+      ['Objetivo',d.objetivo],['Extras',d.extras.join(', ')],['Plazo',d.plazo],['Presupuesto',d.presupuesto],['Comentarios',d.notas],
+      ['Nombre',d.nombre],['WhatsApp',d.whatsapp],['Correo',d.correo],['Mejor horario',d.horario],['Origen',d.origen]];
+    return p.filter(function(x){return x[1]});
+  }
+  function message(d,bold){
+    var b=function(s){return bold?'*'+s+'*':s};
+    var out=['Hola Billy 👋 Soy '+d.nombre+' ('+d.negocio+'). Quiero cotizar una página web.',''];
+    pairs(d).forEach(function(x){if(x[0]==='Nombre'||x[0]==='Negocio')return;out.push(b(x[0]+':')+' '+x[1])});
+    return out.join('\n');
+  }
+
+  function build(){
+    var d=data(),rows=$('rows');rows.innerHTML='';
+    pairs(d).forEach(function(x){
+      var r=document.createElement('div');r.className='row';
+      var dt=document.createElement('dt');dt.textContent=x[0];
+      var dd=document.createElement('dd');dd.textContent=x[1];
+      r.appendChild(dt);r.appendChild(dd);rows.appendChild(r);
+    });
+    var plain=message(d,false);
+    $('msg').value=plain;
+    $('send-wa').href='https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(message(d,true));
+    $('send-mail').href='mailto:'+CONFIG.email+'?subject='+encodeURIComponent('Cotización de página web · '+d.negocio)+'&body='+encodeURIComponent(plain);
+    $('mailaddr').textContent=CONFIG.email;
+    $('ok').textContent='';
+    return d;
+  }
+  function save(d){
+    if(!CONFIG.endpoint)return;
+    try{fetch(CONFIG.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d),keepalive:true}).catch(function(){})}catch(e){}
+  }
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!validate())return;
+    var d=build();save(d);
+    sum.classList.add('on');
+    sum.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  $('back').addEventListener('click',function(){
+    sum.classList.remove('on');
+    $('s1').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  $('copy').addEventListener('click',function(){
+    var t=$('msg').value,ok=$('ok');
+    function done(){ok.textContent='Copiado ✓ Pégalo en WhatsApp o en tu correo'}
+    function fallback(){
+      try{var m=$('msg');m.removeAttribute('readonly');m.focus();m.select();var r=document.execCommand('copy');m.setAttribute('readonly','');if(r){done();return}}catch(e){}
+      ok.textContent='Selecciona el texto de abajo y cópialo';
+    }
+    try{navigator.clipboard.writeText(t).then(done,fallback)}catch(e){fallback()}
+  });
+  progress();
+})();
+</script>
+
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
